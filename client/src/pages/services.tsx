@@ -207,7 +207,7 @@ export default function Services() {
           </p>
         </Band>
 
-        <Band tone="cream">
+        <Band tone="cream" tight>
           <ClientLogoStrip />
 {!A && (
           <Link
