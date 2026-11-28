@@ -52,7 +52,6 @@ export const AR_LIVE: readonly string[] = [
   "/guides/office-size-guide",
   "/guides/office-fit-out-costs-cairo",
   "/why-places",
-  "/glossary",
   "/resources/market-report",
   "/privacy-policy",
   "/terms-of-service",

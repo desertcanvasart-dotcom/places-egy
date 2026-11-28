@@ -360,7 +360,6 @@ function Router() {
       <Route path="/ar/contact" component={Contact} />
       <Route path="/ar/guides" component={GuidesIndexPage} />
       <Route path="/ar/why-places" component={WhyPlaces} />
-      <Route path="/ar/glossary" component={GlossaryPage} />
       <Route path="/ar/resources/market-report" component={MarketReportPage} />
       <Route path="/ar/saved" component={SavedListingsPage} />
       <Route path="/ar/privacy-policy" component={PrivacyPolicyAr} />

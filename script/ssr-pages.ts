@@ -43,7 +43,6 @@ export const STATIC_PAGE_COMPONENTS: Record<string, string> = {
   "/ar/services": "services",
   "/ar/guides": "guides/index",
   "/ar/why-places": "why-places",
-  "/ar/glossary": "resources/glossary",
   "/ar/resources/market-report": "resources/market-report",
   "/ar/privacy-policy": "privacy-policy-ar",
   "/ar/terms-of-service": "terms-of-service-ar",

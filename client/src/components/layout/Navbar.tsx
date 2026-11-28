@@ -42,8 +42,8 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const [location] = useLocation();
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
   const { t, href, isAr } = useLang();
-  // No Arabic FAQ section (29 Nov): Arabic menus leave it out.
-  const resources = isAr ? RESOURCES.filter((r) => r.key !== "faqs") : RESOURCES;
+  // No Arabic FAQ section or glossary (29 Nov): Arabic menus leave them out.
+  const resources = isAr ? RESOURCES.filter((r) => r.key !== "faqs" && r.key !== "glossary") : RESOURCES;
   // The Arabic blog lives on WordPress: its own switcher sits on the page.
   const blogPage = /^\/(ar\/)?blog(\/|$)/.test(location);
   const enLocation = englishPath(location);

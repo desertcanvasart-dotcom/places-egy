@@ -36,6 +36,8 @@ export function registerSeoRoutes(app: Express, distPath: string): void {
     };
 
   app.get(["/", "/index.html"], send(() => renderHome()));
+  // The Arabic glossary was dropped (29 Nov); its address goes to the Arabic guides.
+  app.get("/ar/glossary", (_req, res) => res.redirect(301, "/ar/guides"));
   // Arabic home (29 Nov).
   app.get("/ar", send(() => renderHomeAr()));
   // Cloudflare's page rule rewrites /listings to /listings/index.html at the edge.
