@@ -65,7 +65,7 @@ export default function OfficeSizeGuidePage() {
 
       <p>
         In Cairo offices, per-seat allocations typically fall into
-        three tiers:
+        five layout types:
       </p>
 
       <div style={{ overflowX: "auto" }}>
