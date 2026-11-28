@@ -181,6 +181,10 @@ export default function PrivacyPolicyAr() {
               <p className="mb-3">
                 لأي أسئلة بشأن سياسة الخصوصية هذه أو لممارسة حقوقك، تواصل معنا عبر:
               </p>
+              <p>
+                الهاتف / واتساب:{" "}
+                <a href="tel:+201063618217" dir="ltr" className="text-accent hover:underline">+20 106 361 8217</a>
+              </p>
             </section>
           </div>
         </div>

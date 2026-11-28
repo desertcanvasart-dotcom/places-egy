@@ -170,6 +170,10 @@ export default function PrivacyPolicy() {
               <p className="mb-3">
                 For any questions about this Privacy Policy or to exercise your rights, contact us at:
               </p>
+              <p>
+                Phone / WhatsApp:{" "}
+                <a href="tel:+201063618217" dir="ltr" className="text-accent hover:underline">+20 106 361 8217</a>
+              </p>
             </section>
           </div>
         </div>
