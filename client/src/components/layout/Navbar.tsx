@@ -87,7 +87,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
 
         {/* Column 2 — nav (center column, auto-sized, mathematically centered) */}
         <div className="hidden lg:flex items-center gap-2 justify-self-center">
-          <NavigationMenu delayDuration={0} skipDelayDuration={0}>
+          <NavigationMenu delayDuration={0} skipDelayDuration={0} dir={isAr ? "rtl" : "ltr"}>
             <NavigationMenuList className="gap-0">
               {/* Properties */}
               <NavigationMenuItem>
