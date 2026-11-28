@@ -43,6 +43,19 @@ export const AR_LIVE: readonly string[] = [
   "/services/property-resale",
   "/services/investment-consultation",
   "/services/income-generating-property",
+  // 29 Nov: guides, why PLACES, glossary, market report page and the legal
+  // pages. (/saved stays out: it is per visitor and never indexed.)
+  "/guides",
+  "/guides/office-rental-prices-cairo-2026",
+  "/guides/how-to-rent-office-cairo",
+  "/guides/buy-vs-rent-office-cairo",
+  "/guides/office-size-guide",
+  "/guides/office-fit-out-costs-cairo",
+  "/why-places",
+  "/glossary",
+  "/resources/market-report",
+  "/privacy-policy",
+  "/terms-of-service",
 ];
 
 /** "/ar/rent" → "/rent", "/ar" → "/", English paths unchanged. */
