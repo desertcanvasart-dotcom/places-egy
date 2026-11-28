@@ -420,8 +420,11 @@ export function articleSchema(opts: {
   imageUrl?: string;
   section?: string; // e.g. "Renting", "Costs"
   readMinutes?: number;
+  /** Page path when not /guides/{slug} (the Arabic guides live at /ar/guides/{slug}). */
+  path?: string;
+  inLanguage?: "en" | "ar";
 }) {
-  const url = `${BASE_URL}/guides/${opts.slug}`;
+  const url = `${BASE_URL}${opts.path ?? `/guides/${opts.slug}`}`;
   const image = opts.imageUrl
     ? opts.imageUrl.startsWith("http")
       ? opts.imageUrl
@@ -437,7 +440,7 @@ export function articleSchema(opts: {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
-    inLanguage: "en",
+    inLanguage: opts.inLanguage ?? "en",
     ...(opts.wordCount && { wordCount: opts.wordCount }),
     ...(opts.readMinutes && { timeRequired: `PT${opts.readMinutes}M` }),
     ...(opts.section && { articleSection: opts.section }),

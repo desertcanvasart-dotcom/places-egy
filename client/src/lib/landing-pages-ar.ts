@@ -39,7 +39,7 @@ export const medianLabelAr = (deal: DealSlug, median: number) =>
 
 /**
  * Arabic count + noun with correct number agreement:
- * 1 مكتب، 2 مكتبان، 3–10 مكاتب، 11–99 مكتبًا، 100+ (ending 00–02) مكتب.
+ * 1 مكتب، 2 مكتبان، 3-10 مكاتب، 11-99 مكتبًا، 100+ (ending 00-02) مكتب.
  */
 export function countAr(n: number, forms: { one: string; two: string; few: string; many: string; hundred: string }): string {
   if (n === 1) return forms.one;

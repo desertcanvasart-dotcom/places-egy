@@ -189,7 +189,7 @@ export function Footer() {
               <li><Link href={isAr ? "/ar/blog" : "/blog"} className="hover:text-white transition-colors">{t.blog}</Link></li>
               <li><Link href={isAr ? "/blog" : "/ar/blog"} lang={isAr ? "en" : "ar"} className="hover:text-white transition-colors">{t.otherBlog}</Link></li>
               <li><Link href={href("/guides")} className="hover:text-white transition-colors">{t.guides}</Link></li>
-              <li><Link href={href("/faqs")} className="hover:text-white transition-colors">{t.faqs}</Link></li>
+              {!isAr && <li><Link href={href("/faqs")} className="hover:text-white transition-colors">{t.faqs}</Link></li>}
               <li><Link href={href("/glossary")} className="hover:text-white transition-colors">{t.glossary}</Link></li>
             </ul>
           </div>

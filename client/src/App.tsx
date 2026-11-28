@@ -36,7 +36,15 @@ const GuideHowToRentPage = lazy(() => import("@/pages/guides/how-to-rent-office-
 const GuideBuyVsRentPage = lazy(() => import("@/pages/guides/buy-vs-rent-office-cairo"));
 const GuideSizePage = lazy(() => import("@/pages/guides/office-size-guide"));
 const GuideFitOutPage = lazy(() => import("@/pages/guides/office-fit-out-costs-cairo"));
+// Arabic guides (29 Nov): same layout, translated bodies.
+const GuideRentalPricesPageAr = lazy(() => import("@/pages/guides/ar/office-rental-prices-cairo-2026"));
+const GuideHowToRentPageAr = lazy(() => import("@/pages/guides/ar/how-to-rent-office-cairo"));
+const GuideBuyVsRentPageAr = lazy(() => import("@/pages/guides/ar/buy-vs-rent-office-cairo"));
+const GuideSizePageAr = lazy(() => import("@/pages/guides/ar/office-size-guide"));
+const GuideFitOutPageAr = lazy(() => import("@/pages/guides/ar/office-fit-out-costs-cairo"));
 const SavedListingsPage = lazy(() => import("@/pages/saved"));
+const PrivacyPolicyAr = lazy(() => import("@/pages/privacy-policy-ar"));
+const TermsOfServiceAr = lazy(() => import("@/pages/terms-of-service-ar"));
 const TenantRepresentationPage = lazy(() => import("@/pages/services/tenant-representation"));
 const PrimaryProperty = lazy(() => import("@/pages/services/primary-property"));
 const PropertyResale = lazy(() => import("@/pages/services/property-resale"));
@@ -350,6 +358,18 @@ function Router() {
       <Route path="/ar/services/investment-consultation" component={InvestmentConsultation} />
       <Route path="/ar/services/income-generating-property" component={IncomeGeneratingProperty} />
       <Route path="/ar/contact" component={Contact} />
+      <Route path="/ar/guides" component={GuidesIndexPage} />
+      <Route path="/ar/why-places" component={WhyPlaces} />
+      <Route path="/ar/glossary" component={GlossaryPage} />
+      <Route path="/ar/resources/market-report" component={MarketReportPage} />
+      <Route path="/ar/saved" component={SavedListingsPage} />
+      <Route path="/ar/privacy-policy" component={PrivacyPolicyAr} />
+      <Route path="/ar/terms-of-service" component={TermsOfServiceAr} />
+      <Route path="/ar/guides/office-rental-prices-cairo-2026" component={GuideRentalPricesPageAr} />
+      <Route path="/ar/guides/how-to-rent-office-cairo" component={GuideHowToRentPageAr} />
+      <Route path="/ar/guides/buy-vs-rent-office-cairo" component={GuideBuyVsRentPageAr} />
+      <Route path="/ar/guides/office-size-guide" component={GuideSizePageAr} />
+      <Route path="/ar/guides/office-fit-out-costs-cairo" component={GuideFitOutPageAr} />
       <Route path="/ar/rent" component={DealHubPage} />
       <Route path="/ar/buy" component={DealHubPage} />
       <Route path="/ar/income-property" component={DealHubPage} />

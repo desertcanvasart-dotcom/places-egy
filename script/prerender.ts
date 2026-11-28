@@ -3,6 +3,7 @@ import path from "path";
 import ts from "typescript";
 import { arabicSkipNav, attr, esc, injectBody, injectMeta } from "../server/seo/html";
 import { AR_PAGE_META, STATIC_PAGE_META } from "../client/src/lib/page-meta";
+import { GUIDES_AR } from "../client/src/lib/guides-ar";
 import { alternatesFor, hasArabicTwin } from "../client/src/lib/i18n";
 import { renderDeveloperBodies } from "./ssr-developers";
 import { renderStaticPageBodies } from "./ssr-pages";
@@ -743,6 +744,24 @@ export async function prerender() {
   // (hreflang) once listed in AR_LIVE; until then reachable but noindex.
   for (const [route, m] of Object.entries(AR_PAGE_META)) {
     const meta: RouteMeta = { route, ...m };
+    // /ar/saved is per visitor (saved offices live in the browser): never indexed.
+    const live = hasArabicTwin(route) && route !== "/ar/saved";
+    let html = injectMeta(shell, { ...meta, ...(live ? {} : { robots: "noindex, follow" }) }, { lang: "ar", alternates: alternatesFor(route, SITE) });
+    html = arabicSkipNav(html);
+    html = injectBody(html, pageBodies[route] ?? simpleBody(meta), "ar");
+    const outPath = path.join(DIST, `${route}.html`);
+    await mkdir(path.dirname(outPath), { recursive: true });
+    await writeFile(outPath, html, "utf8");
+    indexWritten++;
+  }
+
+  const guideMetaBySlug = new Map((await collectGuideMeta()).map((m) => [m.route.replace(/^\/guides\//, ""), m]));
+  // Arabic guides (/ar/guides/{slug}, 29 Nov): Arabic meta, RTL, Arabic body
+  // (rendered from guides/ar/*), paired with the English guide once live.
+  for (const [slug, g] of Object.entries(GUIDES_AR)) {
+    const route = `/ar/guides/${slug}`;
+    const en = guideMetaBySlug.get(slug);
+    const meta: RouteMeta = { route, title: `${g.title} | PLACES`, description: g.description, url: `${SITE}${route}`, ...(en?.image ? { image: en.image } : {}) };
     const live = hasArabicTwin(route);
     let html = injectMeta(shell, { ...meta, ...(live ? {} : { robots: "noindex, follow" }) }, { lang: "ar", alternates: alternatesFor(route, SITE) });
     html = arabicSkipNav(html);
@@ -767,7 +786,7 @@ export async function prerender() {
   let guideWritten = 0;
   for (const meta of guideMetas) {
     const body = pageBodies[meta.route];
-    let html = injectBody(injectMeta(shell, meta), body ?? simpleBody(meta));
+    let html = injectBody(injectMeta(shell, meta, { alternates: alternatesFor(meta.route, SITE) }), body ?? simpleBody(meta));
     // The rendered guide carries its own Article + BreadcrumbList blocks; only
     // add the build-time copy when falling back to the meta-only body.
     if (!body?.includes("application/ld+json")) html = injectJsonLd(html, buildGuideJsonLd(meta));

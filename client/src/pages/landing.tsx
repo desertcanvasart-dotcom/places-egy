@@ -27,6 +27,7 @@ import {
   type DealSlug,
 } from "@/lib/landing-pages";
 import { landingFaqTopics } from "@/lib/landing-related";
+import { beforeGuidesAr } from "@/lib/guides-ar";
 import NotFound from "@/pages/not-found";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { ListingCardAr } from "@/components/listings/ListingCardAr";
@@ -91,7 +92,8 @@ export default function LandingPage() {
     const st = landingStats(rows, loc.name);
     return st.perSqm ? (isAr ? medianLabelAr(dealSlug, st.perSqm[1]) : medianLabel(dealSlug, st.perSqm[1])) : null;
   }, [rows, loc, dealSlug, isAr]);
-  const faqTopics = deal ? landingFaqTopics(dealSlug) : [];
+  // Arabic pages: the Arabic guides (there is no Arabic FAQ section).
+  const faqTopics = deal ? (isAr ? beforeGuidesAr(dealSlug) : landingFaqTopics(dealSlug)) : [];
 
   useDocumentMeta({
     title: (isAr ? copyAr?.title : copy?.title) ?? "Offices | PLACES",
@@ -120,7 +122,7 @@ export default function LandingPage() {
         guideSub: "المشروعات والمطورون وتكلفة المكاتب هنا",
         allAreas: `${dealHeadingAr(dealSlug, CAIRO_AR)}، كل المناطق`,
         before: dealSlug === "rent" ? "قبل أن توقّع عقد الإيجار" : "قبل أن تشتري",
-        beforeSub: "إجابات مباشرة من الأسئلة الشائعة",
+        beforeSub: "إجابات مباشرة من أدلة PLACES",
         cantFind: "لم تجد المساحة المناسبة؟",
         tellUs: "قل لنا المساحة والميزانية",
         shortlist: "وسنرسل لك قائمة مختصرة.",
@@ -322,7 +324,7 @@ export default function LandingPage() {
                 {faqTopics.map((t) => (
                   <li key={t.path}>
                     <Link href={L(t.path)} className="group flex items-center justify-between gap-3 py-3 text-base font-medium text-white hover:text-accent transition-colors">
-                      <span>{isAr ? FAQ_TOPIC_LABELS_AR[t.path.split("/").pop() ?? ""] ?? t.label : t.label}</span>
+                      <span>{t.label}</span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden />
                     </Link>
                   </li>

@@ -2,6 +2,8 @@
 // crawlers see before JS matches what renders after. Keep free of "@/" imports:
 // the build script imports this file directly.
 
+import { GUIDES_HUB_AR } from "./guides-ar";
+
 const SITE = "https://places-egy.com";
 
 export interface StaticPageMeta {
@@ -101,6 +103,44 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
     description:
       "اعثر على مكاتب ووحدات تجارية تحقق دخلًا إيجاريًا ثابتًا في مصر: نتحقق من طلب المستأجرين ونحسب العائد الصافي ونراجع عقد الإيجار قبل أن تشتري.",
     url: `${SITE}/ar/services/income-generating-property`,
+  },
+  "/ar/guides": {
+    title: GUIDES_HUB_AR.title,
+    description: GUIDES_HUB_AR.description,
+    url: `${SITE}/ar/guides`,
+  },
+  "/ar/why-places": {
+    title: "لماذا PLACES | متخصصون في المكاتب الإدارية في مصر",
+    description:
+      "تعرّف على فريق PLACES ومهمته: شريكك المتخصص في المكاتب الإدارية في مصر، بيعًا وإيجارًا واستشارة، في التجمع الخامس والشيخ زايد و6 أكتوبر ووسط البلد وشيراتون والمعادي.",
+    url: `${SITE}/ar/why-places`,
+  },
+  "/ar/glossary": {
+    title: "قاموس المصطلحات العقارية: إيجار المكاتب والاستثمار | PLACES",
+    description:
+      "معاني أهم المصطلحات العقارية في سوق المكاتب الإدارية في مصر: كور آند شل، والتشطيب، ورسوم الخدمات، والعائد، وإعادة البيع، وغيرها، بالعربية مع المصطلح الإنجليزي.",
+    url: `${SITE}/ar/glossary`,
+  },
+  "/ar/resources/market-report": {
+    title: "تقرير سوق المكاتب في القاهرة 2026: تحميل مجاني | PLACES",
+    description:
+      "أسعار المكاتب الإدارية والمعروض القادم وأهم المطورين وتحليل العوائد في أنشط ست مناطق أعمال بالقاهرة. تقرير PDF مجاني من فريق PLACES الاستشاري.",
+    url: `${SITE}/ar/resources/market-report`,
+  },
+  "/ar/saved": {
+    title: "مكاتبك المحفوظة | PLACES",
+    description: "المكاتب الإدارية التي حفظتها على PLACES: راجعها، وشاركها مع مستشار، أو تصفح المزيد.",
+    url: `${SITE}/ar/saved`,
+  },
+  "/ar/privacy-policy": {
+    title: "سياسة الخصوصية | PLACES",
+    description: "كيف تجمع PLACES البيانات التي تقدمها عند استخدام موقع places-egy.com وتستخدمها وتحميها.",
+    url: `${SITE}/ar/privacy-policy`,
+  },
+  "/ar/terms-of-service": {
+    title: "شروط الاستخدام | PLACES",
+    description: "الشروط التي تحكم استخدامك لموقع places-egy.com وخدمات الاستشارات والوساطة العقارية التي تقدمها PLACES في مصر.",
+    url: `${SITE}/ar/terms-of-service`,
   },
   "/ar/contact": {
     title: "تواصل مع PLACES | استشارة في إيجار وشراء المكاتب الإدارية",

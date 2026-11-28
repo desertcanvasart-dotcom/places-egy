@@ -37,7 +37,7 @@ const CONTACT_AR = {
   successTitle: "شكرًا، وصلتنا رسالتك.",
   successBody: "سيتواصل معك أحد مستشاري PLACES قريبًا بوحدات تناسبك. للأمور العاجلة، راسلنا على واتساب.",
   messageLabel: "ما الذي تبحث عنه؟",
-  messagePlaceholder: "مثال: 200–300 م²، متشطب، إيجار، ميزانية 250 ألف ج.م شهريًا، الانتقال قبل مارس",
+  messagePlaceholder: "مثال: 200-300 م²، متشطب، إيجار، ميزانية 250 ألف ج.م شهريًا، الانتقال قبل مارس",
   whatsappText: "مرحبًا، أود معرفة المزيد عن PLACES والوحدات المتاحة.",
   schemaName: "تواصل مع PLACES",
 };
@@ -163,11 +163,13 @@ export default function Contact() {
                     {A ? A.browse : "Browse Listings"}
                   </Button>
                 </Link>
+{!A && (
                 <Link href={L("/faqs")} className="block">
                   <Button variant="outline" className="w-full h-12 border-primary/20 text-primary hover:bg-primary hover:text-white">
-                    {A ? A.faqs : "Read FAQs"}
+                    Read FAQs
                   </Button>
                 </Link>
+                )}
               </div>
             </div>
           </div>

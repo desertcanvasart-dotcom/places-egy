@@ -319,18 +319,7 @@ export default function PropertyResale() {
             title={A ? A.faqTitle : "Property resale FAQs"}
             faqs={faqs}
             footer={
-              A ? (
-                <>
-                  {C.moreFaqs}
-                  {A.faqLinks.map((slug) => (
-                    <span key={slug}>
-                      <Link href={L(`/faqs/${slug}`)} className="text-accent font-medium hover:underline">{FAQ_TOPIC_LABELS_AR[slug]}</Link>
-                      {" · "}
-                    </span>
-                  ))}
-                  <Link href={L("/faqs")} className="text-accent font-medium hover:underline">{C.allFaqs}</Link>
-                </>
-              ) : (
+              A ? undefined : (
               <>
                 More FAQs:{" "}
                 <Link href="/faqs/rent-buy-resale" className="text-accent font-medium hover:underline">Rent vs buy vs resale</Link>

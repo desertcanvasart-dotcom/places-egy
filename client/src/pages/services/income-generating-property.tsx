@@ -228,18 +228,7 @@ export default function IncomeGeneratingProperty() {
             title={A ? A.faqTitle : "Income generating property FAQs"}
             faqs={faqs}
             footer={
-              A ? (
-                <>
-                  {C.moreFaqs}
-                  {A.faqLinks.map((slug) => (
-                    <span key={slug}>
-                      <Link href={L(`/faqs/${slug}`)} className="text-accent font-medium hover:underline">{FAQ_TOPIC_LABELS_AR[slug]}</Link>
-                      {" · "}
-                    </span>
-                  ))}
-                  <Link href={L("/faqs")} className="text-accent font-medium hover:underline">{C.allFaqs}</Link>
-                </>
-              ) : (
+              A ? undefined : (
               <>
                 More FAQs:{" "}
                 <Link href="/faqs/investment-income" className="text-accent font-medium hover:underline">Investment &amp; income-generating properties</Link>

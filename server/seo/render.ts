@@ -35,6 +35,7 @@ import { arabicPath, hasArabicTwin, localHref } from "../../client/src/lib/i18n"
 import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, hubCopyAr, medianLabelAr, projectLineAr, unitsAr } from "../../client/src/lib/landing-pages-ar";
 import { arabicListingTitle, areaAr } from "../../client/src/lib/listing-text-ar";
 import { HOME_AR, SERVICES_AR } from "../../client/src/lib/home-ar";
+import { beforeGuidesAr } from "../../client/src/lib/guides-ar";
 
 // Service pages linked from the homepage's server render (crawlers had no
 // path from / to any service page).
@@ -335,7 +336,7 @@ export async function renderLandingAr(dealSlug: string, locSlug: string): Promis
         : "") +
       `<p><a href="${ar(`/${deal}`)}">${esc(dealHeadingAr(deal, CAIRO_AR))}</a> · <a href="${ar(`/locations/${loc.slug}`)}">${esc(`دليل منطقة ${place}`)}</a></p>` +
       `<h2>${esc(deal === "rent" ? "قبل أن توقّع عقد الإيجار" : "قبل أن تشتري")}</h2><ul>` +
-      landingFaqTopics(deal).map((t) => `<li><a href="${ar(t.path)}">${esc(FAQ_TOPIC_LABELS_AR[t.path.split("/").pop() ?? ""] ?? t.label)}</a></li>`).join("") +
+      beforeGuidesAr(deal).map((t) => `<li><a href="${ar(t.path)}">${esc(t.label)}</a></li>`).join("") +
       `</ul>`,
     "ar",
   );

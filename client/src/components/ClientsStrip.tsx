@@ -9,6 +9,7 @@
 // New logos added via the admin dashboard are uploaded to Supabase Storage
 // and stored as full https:// URLs. Both formats render identically.
 
+import { useLang } from "@/lib/ui-text";
 import { useQuery } from "@tanstack/react-query";
 import { type ClientLogo } from "@/lib/client-logos";
 
@@ -19,6 +20,7 @@ async function fetchClientLogos(): Promise<ClientLogo[]> {
 }
 
 export function ClientsStrip() {
+  const { isAr } = useLang();
   const { data: clients = [] } = useQuery<ClientLogo[]>({
     queryKey: ["client-logos"],
     queryFn: fetchClientLogos,
@@ -32,7 +34,7 @@ export function ClientsStrip() {
       <div className="container mx-auto px-4 md:px-10 max-w-7xl">
         <div className="text-center mb-10 md:mb-12">
           <span className="text-sm font-bold uppercase tracking-widest text-accent">
-            Our Customers
+            {isAr ? "عملاؤنا" : "Our Customers"}
           </span>
         </div>
 

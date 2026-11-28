@@ -274,10 +274,12 @@ export default function TenantRepresentation() {
                   ? A.freeText
                   : "When PLACES represents you, the landlord pays our fee once the lease is signed. You get your own advisor negotiating on your side, at no cost to your company."}
               </p>
-              <Link href={L("/faqs/advisors-brokers")} className="group mt-5 inline-flex items-center text-accent font-semibold hover:underline">
-                {A ? A.freeLink : "Read the advisors & brokers FAQs"}{" "}
+{!A && (
+              <Link href="/faqs/advisors-brokers" className="group mt-5 inline-flex items-center text-accent font-semibold hover:underline">
+                Read the advisors &amp; brokers FAQs{" "}
                 <ArrowRight className="ms-1.5 w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
               </Link>
+              )}
             </div>
             {/* How the fee flows: landlord → PLACES → your company */}
             <ol className="mt-10 flex flex-col md:flex-row items-stretch gap-2 md:gap-0" aria-label={A ? A.feeAria : "Who pays for tenant representation"}>
@@ -350,12 +352,7 @@ export default function TenantRepresentation() {
             title={A ? A.faqTitle : "Tenant representation FAQs"}
             faqs={faqs}
             footer={
-              A ? (
-                <>
-                  {A.faqFooter}
-                  <Link href={L("/faqs/contracts-legal")} className="text-accent font-medium hover:underline">{A.faqFooterLink}</Link>
-                </>
-              ) : (
+              A ? undefined : (
                 <>
                   More on leases:{" "}
                   <Link href="/faqs/contracts-legal" className="text-accent font-medium hover:underline">Contracts &amp; legal FAQs</Link>

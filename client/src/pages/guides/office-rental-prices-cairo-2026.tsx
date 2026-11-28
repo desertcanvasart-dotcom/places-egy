@@ -431,13 +431,6 @@ export default function OfficeRentalPricesCairo2026Guide() {
           fee for <Link href="/services/tenant-representation">tenant representation</Link>.
         </li>
       </ol>
-
-      <p>
-        Prices update whenever the Egyptian pound moves or a large
-        speculative building delivers into a district. We refresh this guide
-        quarterly — last update:{" "}
-        <strong>August 2026</strong>.
-      </p>
     </GuideLayout>
   );
 }

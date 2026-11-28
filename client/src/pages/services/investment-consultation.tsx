@@ -220,13 +220,15 @@ export default function InvestmentConsultation() {
             compact
           />
           <ComparisonTable usLabel={A ? A.usLabel : "Independent advisor (PLACES)"} themLabel={A ? A.themLabel : "Developer's sales agent"} rows={A ? A.comparison : COMPARISON} />
+{!A && (
           <p className="mt-10 text-muted-foreground">
-            {A ? A.advisorsBefore : <>More on choosing an advisor in our{" "}</>}
-            <Link href={L("/faqs/advisors-brokers")} className="text-accent font-semibold hover:underline">
-              {A ? A.advisorsLink : <>advisors &amp; brokers FAQs</>}
+            More on choosing an advisor in our{" "}
+            <Link href="/faqs/advisors-brokers" className="text-accent font-semibold hover:underline">
+              advisors &amp; brokers FAQs
             </Link>
             .
           </p>
+          )}
         </Band>
 
         <Band tone="white">
@@ -234,18 +236,7 @@ export default function InvestmentConsultation() {
             title={A ? A.faqTitle : "Investment consultation FAQs"}
             faqs={faqs}
             footer={
-              A ? (
-                <>
-                  {C.moreFaqs}
-                  {A.faqLinks.map((slug) => (
-                    <span key={slug}>
-                      <Link href={L(`/faqs/${slug}`)} className="text-accent font-medium hover:underline">{FAQ_TOPIC_LABELS_AR[slug]}</Link>
-                      {" · "}
-                    </span>
-                  ))}
-                  <Link href={L("/faqs")} className="text-accent font-medium hover:underline">{C.allFaqs}</Link>
-                </>
-              ) : (
+              A ? undefined : (
               <>
                 More FAQs:{" "}
                 <Link href="/faqs/early-thinking" className="text-accent font-medium hover:underline">Early thinking &amp; understanding the decision</Link>

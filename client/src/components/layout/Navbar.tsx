@@ -42,6 +42,8 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const [location] = useLocation();
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
   const { t, href, isAr } = useLang();
+  // No Arabic FAQ section (29 Nov): Arabic menus leave it out.
+  const resources = isAr ? RESOURCES.filter((r) => r.key !== "faqs") : RESOURCES;
   // The Arabic blog lives on WordPress: its own switcher sits on the page.
   const blogPage = /^\/(ar\/)?blog(\/|$)/.test(location);
   const enLocation = englishPath(location);
@@ -131,7 +133,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
                 <NavigationMenuTrigger className="bg-transparent text-base text-white hover:text-accent hover:bg-white/10 px-3.5">{t.resources}</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-55 gap-1.5 p-3">
-                    {RESOURCES.map((item) => (
+                    {resources.map((item) => (
                       <li key={item.key}>
                         <Link href={item.key === "blog" && isAr ? "/ar/blog" : href(item.href)} className="flex items-center gap-2.5 select-none rounded-md px-3 py-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
                           <item.icon className="w-4 h-4 shrink-0" />
@@ -273,7 +275,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             </button>
             {openMobileSection === "resources" && (
               <div className="pb-3 ps-4 flex flex-col gap-2">
-                {RESOURCES.map((item) => (
+                {resources.map((item) => (
                   <Link key={item.key} href={item.key === "blog" && isAr ? "/ar/blog" : href(item.href)} onClick={closeMobile} className="text-sm hover:text-accent inline-flex items-center gap-2">
                     <item.icon className="w-4 h-4" /> {t.resourcesItems[item.key]}
                   </Link>

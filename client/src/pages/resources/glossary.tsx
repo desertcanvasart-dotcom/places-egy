@@ -12,9 +12,30 @@ import { breadcrumbSchema, glossarySchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
 import { STATIC_PAGE_META } from "@/lib/page-meta";
 import { trackEvent } from "@/lib/analytics";
+import { useLang } from "@/lib/ui-text";
+import { AR_PAGE_META } from "@/lib/page-meta";
+import { GLOSSARY_AR, GLOSSARY_PAGE_AR, arabicLetter } from "@/lib/glossary-ar";
+
+// Arabic twin /ar/glossary (29 Nov): Arabic term + definition with the English
+// term underneath, grouped by Arabic letter.
+type ShownTerm = GlossaryTerm & { en?: string };
 
 export default function GlossaryPage() {
-  useDocumentMeta(STATIC_PAGE_META["/glossary"]);
+  const { isAr, href: L } = useLang();
+  const A = isAr ? GLOSSARY_PAGE_AR : null;
+  useDocumentMeta(isAr ? AR_PAGE_META["/ar/glossary"] : STATIC_PAGE_META["/glossary"]);
+  const allTerms: ShownTerm[] = useMemo(
+    () =>
+      isAr
+        ? GLOSSARY_TERMS.map((t) => {
+            const a = GLOSSARY_AR[t.term];
+            return a
+              ? { ...t, en: t.term, term: a.term, definition: a.definition, category: arabicLetter(a.term), link: t.link && { href: L(t.link.href), label: a.linkLabel ?? t.link.label } }
+              : t;
+          })
+        : GLOSSARY_TERMS,
+    [isAr],
+  );
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
@@ -38,16 +59,19 @@ export default function GlossaryPage() {
     }
   }, [selectedLetter]);
 
-  const alphabet = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const alphabet = isAr
+    ? Array.from(new Set(allTerms.map((t) => t.category))).sort((a, b) => a.localeCompare(b, "ar"))
+    : "#ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
   const filteredTerms = useMemo(() => {
-    let terms = GLOSSARY_TERMS;
+    let terms = allTerms;
 
     if (searchQuery) {
       terms = terms.filter(
         (t) =>
           t.term.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          t.definition.toLowerCase().includes(searchQuery.toLowerCase())
+          t.definition.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          (t.en ?? "").toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
 
@@ -59,7 +83,7 @@ export default function GlossaryPage() {
     }
 
     // Group by category for display
-    const grouped: Record<string, GlossaryTerm[]> = {};
+    const grouped: Record<string, ShownTerm[]> = {};
     terms.forEach((t) => {
       const cat = t.category;
       if (!grouped[cat]) grouped[cat] = [];
@@ -67,42 +91,55 @@ export default function GlossaryPage() {
     });
     
     // Sort categories alphabetically
-    const sortedCategories = Object.keys(grouped).sort();
+    const sortedCategories = Object.keys(grouped).sort((a, b) => a.localeCompare(b, isAr ? "ar" : "en"));
     
     return { grouped, sortedCategories };
-  }, [searchQuery, selectedLetter]);
+  }, [searchQuery, selectedLetter, allTerms, isAr]);
 
   return (
-    <div className="min-h-screen font-sans flex flex-col bg-white">
+    <div className="min-h-screen font-sans flex flex-col bg-white" lang={isAr ? "ar" : undefined}>
       <SchemaMarkup
-        schema={breadcrumbSchema([
-          { name: "Home", url: "/" },
-          { name: "Glossary", url: "/glossary" },
-        ])}
+        schema={breadcrumbSchema(
+          A
+            ? [
+                { name: A.home, url: L("/") },
+                { name: A.crumb, url: "/ar/glossary" },
+              ]
+            : [
+                { name: "Home", url: "/" },
+                { name: "Glossary", url: "/glossary" },
+              ],
+        )}
       />
-      <SchemaMarkup schema={glossarySchema(GLOSSARY_TERMS)} />
+      <SchemaMarkup
+        schema={
+          A
+            ? { ...glossarySchema(allTerms), name: A.schemaName, url: "https://places-egy.com/ar/glossary", inLanguage: "ar" }
+            : glossarySchema(GLOSSARY_TERMS)
+        }
+      />
       <Navbar />
 
       {/* Hero Header */}
       <div className="bg-primary pt-32 pb-20 px-4 text-center relative overflow-hidden">
         {/* Abstract shape for visual interest */}
-        <div className="absolute top-[-50%] left-[-10%] w-[50%] h-[200%] bg-white/5 rotate-12 rounded-[100px]" />
+        <div className="absolute top-[-50%] start-[-10%] w-[50%] h-[200%] bg-white/5 rotate-12 rounded-[100px]" />
         
         <div className="relative z-10 max-w-4xl mx-auto">
           
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-8 tracking-tight font-serif">
-            Real Estate Glossary
+            {A ? A.h1 : "Real Estate Glossary"}
           </h1>
 
           {/* Search Bar */}
           <div className="relative max-w-2xl mx-auto mb-12">
             <Input 
-              className="h-14 pl-6 pr-14 rounded-full bg-white border-0 shadow-xl text-lg placeholder:text-gray-400 text-foreground"
-              placeholder="What are you looking for?"
+              className="h-14 ps-6 pe-14 rounded-full bg-white border-0 shadow-xl text-lg placeholder:text-gray-400 text-foreground"
+              placeholder={A ? A.search : "What are you looking for?"}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <div className="absolute right-2 top-2 h-10 w-10 bg-primary rounded-full flex items-center justify-center text-white">
+            <div className="absolute end-2 top-2 h-10 w-10 bg-primary rounded-full flex items-center justify-center text-white">
               <Search className="w-5 h-5" />
             </div>
           </div>
@@ -113,7 +150,7 @@ export default function GlossaryPage() {
               <button
                 key={char}
                 onClick={() => setSelectedLetter(selectedLetter === char ? null : char)}
-                className={`hover:text-white transition-colors uppercase ${selectedLetter === char ? "text-accent font-bold scale-125" : ""}`}
+                className={`hover:text-white transition-colors uppercase${isAr ? " font-sans" : ""} ${selectedLetter === char ? "text-accent font-bold scale-125" : ""}`}
               >
                 {char}
               </button>
@@ -143,6 +180,9 @@ export default function GlossaryPage() {
                       <h3 className="font-bold text-lg text-foreground mb-2 group-hover:text-primary transition-colors cursor-pointer">
                         {item.term}
                       </h3>
+                      {item.en && (
+                        <p dir="ltr" className="-mt-1 mb-2 text-xs font-medium text-primary/50 text-end">{item.en}</p>
+                      )}
                       <p className="text-muted-foreground text-sm leading-relaxed">
                         {item.definition}
                       </p>
@@ -151,7 +191,7 @@ export default function GlossaryPage() {
                           href={item.link.href}
                           className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
                         >
-                          {item.link.label} <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+                          {item.link.label} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />
                         </Link>
                       )}
                     </div>
@@ -162,12 +202,12 @@ export default function GlossaryPage() {
           </div>
         ) : (
           <div className="text-center py-20 text-gray-500">
-            <p className="text-xl">No terms found matching your search.</p>
+            <p className="text-xl">{A ? A.none : "No terms found matching your search."}</p>
             <button 
               onClick={() => { setSearchQuery(""); setSelectedLetter(null); }}
               className="text-primary mt-4 hover:underline"
             >
-              Clear filters
+              {A ? A.clear : "Clear filters"}
             </button>
           </div>
         )}
@@ -175,7 +215,7 @@ export default function GlossaryPage() {
 
       <Footer />
 
-      <CornerSlideMagnet />
+      {!isAr && <CornerSlideMagnet />}
     </div>
   );
 }

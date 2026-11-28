@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLang } from "@/lib/ui-text";
 
 // ─── Guide image ─────────────────────────────────────────────────────────
 // Full-width editorial photo inside a guide article. Uses images from the
@@ -130,11 +131,13 @@ export function StatCallout({
 //   </KeyInsight>
 export function KeyInsight({
   children,
-  label = "Key insight",
+  label,
 }: {
   children: ReactNode;
   label?: string;
 }) {
+  const { isAr } = useLang();
+  label = label ?? (isAr ? "نقطة مهمة" : "Key insight");
   return (
     // Editorial aside — no left accent bar (that language belongs to the
     // promotional magnet CTA now). Instead: subtle top border in accent,
@@ -208,6 +211,7 @@ export function PriceRangeBar({
   unit: string;
   format?: (n: number) => string;
 }) {
+  const { isAr } = useLang();
   const globalMin = Math.min(...rows.map((r) => r.min));
   const globalMax = Math.max(...rows.map((r) => r.max));
   const span = globalMax - globalMin || 1;
@@ -216,7 +220,7 @@ export function PriceRangeBar({
     <div className="not-prose my-6 md:my-8 rounded-2xl border border-border/60 bg-white p-4 sm:p-6 md:p-7 shadow-sm">
       <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
         <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-primary/60">
-          Rental range · by district
+          {isAr ? "نطاق الإيجار · حسب المنطقة" : "Rental range · by district"}
         </p>
         <p
           className="text-[10px] sm:text-xs text-primary/60 font-medium"
@@ -240,14 +244,15 @@ export function PriceRangeBar({
                   className="text-[11px] sm:text-xs font-medium text-primary/70 whitespace-nowrap"
                   style={{ fontVariantNumeric: "tabular-nums" }}
                 >
-                  {format(row.min)} – {format(row.max)}
+                  {/* dir="ltr": keeps "700 – 1,400" in order on Arabic pages */}
+                  <bdi dir="ltr">{format(row.min)} – {format(row.max)}</bdi>
                 </p>
               </div>
               <div className="relative h-2.5 rounded-full bg-primary/5 overflow-hidden">
                 <div
                   className="absolute inset-y-0 rounded-full bg-gradient-to-r from-accent/70 to-accent"
                   style={{
-                    left: `${leftPct}%`,
+                    insetInlineStart: `${leftPct}%`,
                     width: `${Math.max(widthPct, 2)}%`,
                   }}
                 />
@@ -396,11 +401,12 @@ export function BudgetBreakdown({
   rows: { label: string; pct: number; color?: string }[];
 }) {
   const palette = ["#E8404A", "#171717", "#4A4A4A", "#8A6C50", "#B8956B", "#6B7A88", "#A85A66"];
+  const { isAr } = useLang();
   return (
     <div className="not-prose my-6 md:my-8 rounded-2xl border border-border/60 bg-white p-4 sm:p-6 md:p-7 shadow-sm">
       <div className="flex items-baseline justify-between gap-3 mb-4 flex-wrap">
         <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-primary/60">
-          Budget breakdown
+          {isAr ? "توزيع الميزانية" : "Budget breakdown"}
         </p>
         <p
           className="text-[11px] sm:text-xs font-medium text-primary"
