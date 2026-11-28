@@ -49,6 +49,12 @@ export const STATIC_PAGE_META = {
       "A working glossary of administrative real estate terms — leasing, financing, contracts, unit specs — used by PLACES and Egypt's office market professionals.",
     url: `${SITE}/glossary`,
   },
+  "/resources/market-report": {
+    title: "Cairo Office Market Report 2026 — Free Download | PLACES",
+    description:
+      "Pricing trends, supply pipeline, top developers, and yield analysis across Cairo's six most active office districts. Free PDF report from the PLACES advisory team.",
+    url: `${SITE}/resources/market-report`,
+  },
   "/privacy-policy": {
     title: "Privacy Policy | PLACES",
     description:
