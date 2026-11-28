@@ -41,7 +41,7 @@ export default function BusinessBuilding() {
       <SchemaMarkup
         schema={breadcrumbSchema([
           { name: "Home", url: "/" },
-          { name: "Admin", url: "/admin/business-building" },
+          { name: "Admin", url: "/admin" },
           { name: "Business Buildings", url: "/admin/business-building" },
         ])}
       />

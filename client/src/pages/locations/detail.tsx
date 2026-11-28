@@ -35,6 +35,39 @@ import { useDocumentMeta } from "@/lib/use-document-meta";
 import NotFound from "@/pages/not-found";
 import { DEALS, eligibleLandingPages } from "@/lib/landing-pages";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
+import { ListingCardAr } from "@/components/listings/ListingCardAr";
+import { LOCATION_CONTENT_AR } from "@/lib/location-content-ar";
+import { useLang } from "@/lib/ui-text";
+import { areaAr, subtypeAr } from "@/lib/listing-text-ar";
+
+// Arabic area guides (/ar/locations/{slug}, 29 Nov): same template, Arabic
+// content from lib/location-content-ar.ts, Arabic labels below.
+const LOC_AR = {
+  home: "الرئيسية",
+  locations: "المناطق",
+  tabs: { rent: "للإيجار", sale: "للبيع", "income-property": "عقارات مدرة للدخل" } as Record<string, string>,
+  nouns: { rent: "المكاتب للإيجار", sale: "المكاتب للبيع", "income-property": "العقارات المدرة للدخل" } as Record<string, string>,
+  browse: (n: string) => `تصفح الوحدات المتاحة في ${n}`,
+  about: (n: string) => `عن ${n}`,
+  glance: "نظرة سريعة",
+  available: (n: string) => `الوحدات المتاحة في ${n}`,
+  seeAll: (what: string, n: string) => `كل ${what} في ${n}`,
+  dealType: "نوع الصفقة",
+  topProjects: (n: string) => `أهم المشروعات في ${n}`,
+  all: "الكل",
+  why: (n: string) => `لماذا تختار مكتبًا في ${n}؟`,
+  forBusinesses: "للشركات",
+  forInvestors: "للمستثمرين",
+  types: (n: string) => `أنواع العقارات المتاحة في ${n}`,
+  admin: "إداري",
+  lookingTitle: (n: string) => `تبحث عن مكتب في ${n}؟`,
+  lookingText: "نعرف هذا السوق جيدًا. تحدث مع أحد مستشاري PLACES قبل أن تلتزم بأي شيء.",
+  speak: "تحدث مع مستشار من PLACES",
+  title: (n: string) => `مكاتب إدارية في ${n}: المشروعات والأسعار | PLACES`,
+};
+/** Arabic page for an office type, once it exists. */
+const OFFICE_TYPE_PAGES = new Set(["business-park", "business-building", "mixed-use"]);
+const DEAL_FOR_TX: Record<string, string> = { rent: "rent", sale: "buy", "income-property": "income-property" };
 
 const UNIT_TABS = [
   { tx: "rent", label: "For rent", noun: "offices for rent" },
@@ -80,13 +113,20 @@ function propertyTypeIcon(_type: string): LucideIcon {
 
 export default function LocationDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const { isAr, href: L } = useLang();
+  const A = isAr ? LOC_AR : null;
   // Wait one frame for wouter's params to settle before deciding this is a
   // 404. Without this guard the component would flash <NotFound /> for a
   // frame when it renders before the router has populated `slug`, which
   // users perceive as "the page 404'd then loaded". Simple two-tick gate:
   // render a matched cream background while we wait, then render either
   // the real content or NotFound depending on whether the slug matched.
-  const content = slug ? LOCATION_CONTENT[slug] : undefined;
+  const contentEn = slug ? LOCATION_CONTENT[slug] : undefined;
+  const ar = isAr && slug ? LOCATION_CONTENT_AR[slug] : undefined;
+  const content = contentEn && ar ? { ...contentEn, ...ar } : contentEn;
+  // Shown name: Arabic area name on /ar pages (the data's displayName stays the
+  // English value used to query listings).
+  const placeName = content ? (isAr ? areaAr(content.slug) : content.displayName) : "";
   if (!slug) {
     return <div className="min-h-screen w-full bg-background" aria-hidden />;
   }
@@ -97,13 +137,15 @@ export default function LocationDetail() {
   // (invalid slug hits the NotFound fallback below).
   useDocumentMeta({
     title: content
-      ? `${content.displayName} Business District: Projects & Prices | PLACES`
+      ? A
+        ? A.title(placeName)
+        : `${content.displayName} Business District: Projects & Prices | PLACES`
       : "Location — PLACES",
     description: content
       ? content.subtitle
       : "Browse admin offices across Egypt's top business districts.",
     url: content
-      ? `https://places-egy.com/locations/${content.slug}`
+      ? `https://places-egy.com${L(`/locations/${content.slug}`)}`
       : "https://places-egy.com/locations",
   });
 
@@ -205,6 +247,16 @@ export default function LocationDetail() {
     return UNIT_TABS.map((tab) => {
       const count = allMeta.filter((l) => l.transaction_type === tab.tx && l.rental_status !== "rented").length;
       const page = landing.find((p) => DEALS[p.deal].tx === tab.tx);
+      // Arabic: the Arabic area page when it exists, else the Arabic hub for that deal.
+      if (A) {
+        return {
+          ...tab,
+          label: A.tabs[tab.tx],
+          count,
+          href: page ? L(page.path) : L(`/${DEAL_FOR_TX[tab.tx]}`),
+          linkText: A.seeAll(A.nouns[tab.tx], placeName),
+        };
+      }
       return {
         ...tab,
         count,
@@ -212,28 +264,28 @@ export default function LocationDetail() {
         linkText: page ? `See all ${DEALS[page.deal].heading(content.displayName)}` : `See all ${tab.noun} in ${content.displayName}`,
       };
     }).filter((t) => t.count > 0 && (newestByDeal[t.tx]?.length ?? 0) > 0);
-  }, [allMeta, content, newestByDeal]);
+  }, [allMeta, content, newestByDeal, A, placeName]);
   const [unitTab, setUnitTab] = useState<string | null>(null);
   const activeTab = unitTabs.find((t) => t.tx === unitTab) ?? unitTabs[0];
 
   if (!content) return <NotFound />;
 
-  const listingsHref = `/listings?location=${content.slug}`;
+  const listingsHref = A ? L("/rent") : `/listings?location=${content.slug}`;
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-background">
+    <div className="min-h-screen flex flex-col font-sans bg-background" lang={isAr ? "ar" : undefined}>
       <SchemaMarkup
         schema={breadcrumbSchema([
-          { name: "Home", url: "/" },
-          { name: "Locations", url: "/locations" },
-          { name: content.displayName, url: `/locations/${content.slug}` },
+          { name: A ? A.home : "Home", url: L("/") },
+          { name: A ? A.locations : "Locations", url: L("/locations") },
+          { name: placeName, url: L(`/locations/${content.slug}`) },
         ])}
       />
       <SchemaMarkup
         schema={placeSchema({
-          name: content.displayName,
+          name: placeName,
           description: content.subtitle,
-          url: `/locations/${content.slug}`,
+          url: L(`/locations/${content.slug}`),
         })}
       />
       <Navbar />
@@ -243,7 +295,7 @@ export default function LocationDetail() {
         <div className="absolute inset-0 z-0">
           <img
             src={content.heroImage}
-            alt={`${content.displayName} business district`}
+            alt={ar ? ar.heroAlt : `${content.displayName} business district`}
             fetchPriority="high"
             decoding="async"
             className="w-full h-full object-cover"
@@ -253,11 +305,11 @@ export default function LocationDetail() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <nav className="flex items-center gap-1.5 text-sm text-white/70 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/locations" className="hover:text-white transition-colors">Locations</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-white">{content.displayName}</span>
+            <Link href={L("/")} className="hover:text-white transition-colors">{A ? A.home : "Home"}</Link>
+            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+            <Link href={L("/locations")} className="hover:text-white transition-colors">{A ? A.locations : "Locations"}</Link>
+            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+            <span className="text-white">{placeName}</span>
           </nav>
           <div className="inline-flex w-12 h-12 bg-accent/20 rounded-full items-center justify-center text-accent mb-4">
             <MapPin className="w-6 h-6" />
@@ -273,8 +325,8 @@ export default function LocationDetail() {
               size="lg"
               className="bg-accent hover:bg-accent/90 text-white font-bold px-8 h-12 text-base shadow-xl shadow-accent/30 transition-all hover:scale-105"
             >
-              Browse available units in {content.displayName}{" "}
-              <ArrowRight className="ml-2 w-4 h-4" />
+              {A ? A.browse(placeName) : `Browse available units in ${content.displayName}`}{" "}
+              <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
             </Button>
           </a>
         </div>
@@ -286,7 +338,7 @@ export default function LocationDetail() {
           <div className="mb-6">
             <span className="text-xs font-bold uppercase tracking-wider text-accent inline-flex items-center gap-2">
               <Info className="w-3.5 h-3.5" />
-              About {content.displayName}
+              {A ? A.about(placeName) : `About ${content.displayName}`}
             </span>
           </div>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
@@ -294,9 +346,9 @@ export default function LocationDetail() {
           </p>
 
           {content.highlights && content.highlights.length > 0 && (
-            <div className="bg-secondary/50 rounded-2xl border-l-4 border-accent p-6 md:p-8 max-w-4xl">
+            <div className="bg-secondary/50 rounded-2xl border-s-4 border-accent p-6 md:p-8 max-w-4xl">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">
-                At a glance
+                {A ? A.glance : "At a glance"}
               </span>
               <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3 mt-4">
                 {content.highlights.map((item, i) => (
@@ -320,17 +372,17 @@ export default function LocationDetail() {
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5">
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary flex items-center gap-3">
                 <Home className="w-6 h-6 md:w-7 md:h-7 text-accent shrink-0" />
-                <span>Available units in {content.displayName}</span>
+                <span>{A ? A.available(placeName) : `Available units in ${content.displayName}`}</span>
               </h2>
               <Link
                 href={activeTab.href}
                 className="hidden md:inline-flex items-center text-primary font-medium hover:text-accent transition-colors"
               >
-                {activeTab.linkText} ({activeTab.count}) <ArrowRight className="ml-2 w-4 h-4" />
+                {activeTab.linkText} ({activeTab.count}) <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
               </Link>
             </div>
             {unitTabs.length > 1 && (
-              <div role="tablist" aria-label="Deal type" className="flex flex-wrap gap-2 mb-6">
+              <div role="tablist" aria-label={A ? A.dealType : "Deal type"} className="flex flex-wrap gap-2 mb-6">
                 {unitTabs.map((t) => (
                   <button
                     key={t.tx}
@@ -351,14 +403,14 @@ export default function LocationDetail() {
             )}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
               {(newestByDeal[activeTab.tx] ?? []).map((listing) => (
-                <ListingCard key={listing.id} listing={listing} compact hideSubtype />
+                isAr ? <ListingCardAr key={listing.id} listing={listing} /> : <ListingCard key={listing.id} listing={listing} compact hideSubtype />
               ))}
             </div>
             <Link
               href={activeTab.href}
               className="md:hidden mt-6 flex w-full items-center justify-center rounded-full bg-primary text-white font-medium px-5 py-3 text-sm"
             >
-              {activeTab.linkText} ({activeTab.count}) <ArrowRight className="ml-2 w-4 h-4" />
+              {activeTab.linkText} ({activeTab.count}) <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
             </Link>
           </div>
         </section>
@@ -371,7 +423,7 @@ export default function LocationDetail() {
             <div className="mb-8">
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary flex items-center gap-3">
                 <Landmark className="w-6 h-6 md:w-7 md:h-7 text-accent shrink-0" />
-                <span>Top projects in {content.displayName}</span>
+                <span>{A ? A.topProjects(placeName) : `Top projects in ${content.displayName}`}</span>
               </h2>
             </div>
 
@@ -386,7 +438,7 @@ export default function LocationDetail() {
                       : "bg-white text-primary border border-border/60 hover:border-primary"
                   }`}
                 >
-                  All
+                  {A ? A.all : "All"}
                 </button>
                 {developersInLocation.map((devSlug) => (
                   <button
@@ -434,7 +486,7 @@ export default function LocationDetail() {
                         </h3>
                         <div className="flex items-center gap-1.5 text-sm text-white/80">
                           <MapPin className="w-3.5 h-3.5 text-accent" />
-                          {project.location}
+                          {A ? project.location.split("·").map((p) => areaAr(p.trim())).join(" · ") : project.location}
                         </div>
                       </div>
                     </div>
@@ -452,18 +504,18 @@ export default function LocationDetail() {
           <div className="mb-10">
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary flex items-center gap-3">
               <Lightbulb className="w-6 h-6 md:w-7 md:h-7 text-accent shrink-0" />
-              <span>Why choose an office in {content.displayName}</span>
+              <span>{A ? A.why(placeName) : `Why choose an office in ${content.displayName}`}</span>
             </h2>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             {/* For businesses — light cream, navy stat */}
-            <div className="bg-secondary/60 rounded-2xl border-l-4 border-primary p-8 md:p-10 flex flex-col">
+            <div className="bg-secondary/60 rounded-2xl border-s-4 border-primary p-8 md:p-10 flex flex-col">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
                   <Briefcase className="w-5 h-5" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-primary/70">
-                  For businesses
+                  {A ? A.forBusinesses : "For businesses"}
                 </span>
               </div>
               <div className="mb-6">
@@ -490,13 +542,13 @@ export default function LocationDetail() {
             </div>
 
             {/* For investors — light cream, accent stat */}
-            <div className="bg-secondary/60 rounded-2xl border-l-4 border-accent p-8 md:p-10 flex flex-col">
+            <div className="bg-secondary/60 rounded-2xl border-s-4 border-accent p-8 md:p-10 flex flex-col">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 bg-accent/15 rounded-full flex items-center justify-center text-accent">
                   <TrendingUp className="w-5 h-5" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-accent">
-                  For investors
+                  {A ? A.forInvestors : "For investors"}
                 </span>
               </div>
               <div className="mb-6">
@@ -532,7 +584,7 @@ export default function LocationDetail() {
             <div className="mb-8">
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary flex items-center gap-3">
                 <LayoutGrid className="w-6 h-6 md:w-7 md:h-7 text-accent shrink-0" />
-                <span>Property types available in {content.displayName}</span>
+                <span>{A ? A.types(placeName) : `Property types available in ${content.displayName}`}</span>
               </h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -541,21 +593,25 @@ export default function LocationDetail() {
                 return (
                   <a
                     key={`${property_type}-${subtype}`}
-                    href={`/listings?location=${content.slug}&type=${encodeURIComponent(property_type)}&subtype=${encodeURIComponent(subtype)}`}
-                    className="group flex items-center gap-4 bg-white rounded-xl border border-border/40 border-l-4 border-l-accent px-5 py-4 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                    href={
+                      A && OFFICE_TYPE_PAGES.has(subtype)
+                        ? L(`/admin/${subtype}`)
+                        : `/listings?location=${content.slug}&type=${encodeURIComponent(property_type)}&subtype=${encodeURIComponent(subtype)}`
+                    }
+                    className="group flex items-center gap-4 bg-white rounded-xl border border-border/40 border-s-4 border-s-accent px-5 py-4 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <span className="block text-[10px] font-bold uppercase tracking-wider text-accent mb-0.5">
-                        {formatLabel(property_type)}
+                        {A ? (property_type === "admin" ? A.admin : formatLabel(property_type)) : formatLabel(property_type)}
                       </span>
                       <span className="block text-base font-serif font-bold text-primary truncate">
-                        {formatLabel(subtype)}
+                        {A ? subtypeAr(subtype) || formatLabel(subtype) : formatLabel(subtype)}
                       </span>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-all shrink-0" />
                   </a>
                 );
               })}
@@ -567,7 +623,7 @@ export default function LocationDetail() {
       {/* Tenant representation */}
       <section className="py-8">
         <div className="container mx-auto px-6 md:px-10">
-          <TenantRepCallout variant="rent" />
+          <TenantRepCallout variant="rent" lang={isAr ? "ar" : "en"} />
         </div>
       </section>
 
@@ -577,17 +633,17 @@ export default function LocationDetail() {
           <div className="bg-primary rounded-3xl p-12 md:p-20 text-center">
             <h2 className="text-2xl md:text-4xl font-serif font-bold text-white mb-4 flex items-center justify-center gap-3">
               <MessageCircle className="w-7 h-7 md:w-8 md:h-8 text-accent shrink-0" />
-              <span>Looking for an office in {content.displayName}?</span>
+              <span>{A ? A.lookingTitle(placeName) : `Looking for an office in ${content.displayName}?`}</span>
             </h2>
             <p className="text-base md:text-lg text-white/70 mb-10 max-w-2xl mx-auto leading-relaxed">
-              We know this market well. Talk to a PLACES advisor before you commit to anything.
+              {A ? A.lookingText : "We know this market well. Talk to a PLACES advisor before you commit to anything."}
             </p>
-            <Link href="/contact">
+            <Link href={L("/contact")}>
               <Button
                 size="lg"
                 className="bg-accent hover:bg-accent/90 text-white px-6 md:px-10 h-12 md:h-14 text-base md:text-lg font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105"
               >
-                Speak with a PLACES advisor <ArrowRight className="ml-2 w-4 h-4" />
+                {A ? A.speak : "Speak with a PLACES advisor"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
               </Button>
             </Link>
           </div>

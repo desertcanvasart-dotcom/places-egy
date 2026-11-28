@@ -655,3 +655,9 @@
   .guide-content h3 { font-size: 1.1rem; }       /* 19.2 → 17.6px */
   .guide-content p.lead { font-size: 1.0625rem; } /* 18.4 → 17px */
 }
+
+/* Arabic is a joined script: letter-spacing (tracking-*) pulls the letters of a
+   word apart. Arabic pages keep normal spacing whatever the utility classes say. */
+:lang(ar) {
+  letter-spacing: normal !important;
+}

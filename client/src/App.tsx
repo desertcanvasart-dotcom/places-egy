@@ -95,6 +95,11 @@ const WealthPage = lazy(() => import("@/pages/developers/wealth"));
 const Locations = lazy(() => import("@/pages/locations"));
 const ProjectsPage = lazy(() => import("@/pages/projects"));
 const LocationDetail = lazy(() => import("@/pages/locations/detail"));
+// Arabic office-type pages (29 Nov).
+const AdminOfficesAr = lazy(() => import("@/pages/admin/ar/index"));
+const BusinessParkAr = lazy(() => import("@/pages/admin/ar/business-park"));
+const BusinessBuildingAr = lazy(() => import("@/pages/admin/ar/business-building"));
+const MixedUseAr = lazy(() => import("@/pages/admin/ar/mixed-use"));
 const LandingPage = lazy(() => import("@/pages/landing"));
 const DealHubPage = lazy(() => import("@/pages/deal-hub"));
 const AdminPage = lazy(() => import("@/pages/dashboard"));
@@ -360,6 +365,12 @@ function Router() {
       <Route path="/ar/contact" component={Contact} />
       <Route path="/ar/guides" component={GuidesIndexPage} />
       <Route path="/ar/why-places" component={WhyPlaces} />
+      <Route path="/ar/admin" component={AdminOfficesAr} />
+      <Route path="/ar/admin/business-park" component={BusinessParkAr} />
+      <Route path="/ar/admin/business-building" component={BusinessBuildingAr} />
+      <Route path="/ar/admin/mixed-use" component={MixedUseAr} />
+      <Route path="/ar/locations" component={Locations} />
+      <Route path="/ar/locations/:slug" component={LocationDetail} />
       <Route path="/ar/resources/market-report" component={MarketReportPage} />
       <Route path="/ar/saved" component={SavedListingsPage} />
       <Route path="/ar/privacy-policy" component={PrivacyPolicyAr} />

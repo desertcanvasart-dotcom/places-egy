@@ -1,5 +1,5 @@
 import type { Express, Request, Response, NextFunction } from "express";
-import { renderDealHub, renderDealHubAr, renderHomeAr, renderLandingAr, renderDeveloper, renderHome, renderLanding, renderListing, renderListingsIndex, renderLocation, renderNotFound, setDistPath, shell } from "./render";
+import { renderDealHub, renderDealHubAr, renderHomeAr, renderLocationAr, renderLandingAr, renderDeveloper, renderHome, renderLanding, renderListing, renderListingsIndex, renderLocation, renderNotFound, setDistPath, shell } from "./render";
 import { findBlogPost, getBlogData, renderBlogHub, renderBlogPost, type BlogLang } from "./blog";
 import { getListingById } from "./data";
 import { registerSitemapRoutes } from "./sitemap";
@@ -80,6 +80,8 @@ export function registerSeoRoutes(app: Express, distPath: string): void {
   app.get("/blog/:slug", blogPost("en"));
   app.get("/ar/blog/:slug", blogPost("ar"));
   app.get("/locations/:slug", send((req) => renderLocation(String(req.params.slug))));
+  // Arabic area guides (29 Nov).
+  app.get("/ar/locations/:slug", send((req) => renderLocationAr(String(req.params.slug))));
   app.get("/developers/:slug", send((req) => renderDeveloper(String(req.params.slug))));
   // Deal hubs: every available office for rent / for sale / income property in Cairo.
   app.get(["/rent", "/buy", "/income-property"], send((req) => renderDealHub(req.path.slice(1))));

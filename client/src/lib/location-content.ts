@@ -20,7 +20,7 @@ export type LocationContent = {
 };
 
 export type WhyCard = {
-  stat: string;       // e.g. "5+" or "10–15%"
+  stat: string;       // e.g. "5+" or "7–10%"
   statLabel: string;  // short line under the stat
   headline: string;   // short bold heading
   bullets: string[];  // 3-4 short bullets
@@ -35,7 +35,7 @@ export const LOCATION_CONTENT: Record<string, LocationContent> = {
       "Egypt's fastest growing business hub — home to the highest concentration of business parks, mixed-use developments, and commercial destinations east of Cairo.",
     heroImage: "/images/new-cairo.jpg",
     about:
-      "New Cairo is Egypt's **most active real estate market** for commercial and administrative property. Anchored by **90th Street** — the main commercial artery running through the **Fifth Settlement** — the district hosts major financial, administrative, and commercial centers serving both New Cairo and Greater Cairo. Strategically positioned with easy access to **Cairo International Airport** and major highway networks, New Cairo provides businesses with convenient access to both domestic and international markets. For investors, annual returns on administrative units in New Cairo can reach up to ~~10–15%~~ — significantly higher than residential yields in the same area.",
+      "New Cairo is Egypt's **most active real estate market** for commercial and administrative property. Anchored by **90th Street** — the main commercial artery running through the **Fifth Settlement** — the district hosts major financial, administrative, and commercial centers serving both New Cairo and Greater Cairo. Strategically positioned with easy access to **Cairo International Airport** and major highway networks, New Cairo provides businesses with convenient access to both domestic and international markets. For investors, annual rental yields on administrative units in New Cairo run at ~~7–10%~~ — significantly higher than residential yields in the same area.",
     highlights: [
       "Egypt's most active commercial real estate market",
       "Anchored by 90th Street in the Fifth Settlement",
@@ -128,7 +128,7 @@ export const LOCATION_CONTENT: Record<string, LocationContent> = {
       "Accessible via Ring Road, Nile Corniche, and Autostrad",
       "Commercial clusters in Road 9, Degla, and New Maadi",
       "Strong, consistent corporate and diplomatic tenant demand",
-      "Metro connectivity via Maadi, Hadayek, and Sakanat stations",
+      "Metro connectivity via Maadi, Hadayek El Maadi, and Thakanat El Maadi stations",
     ],
     projectsContext:
       "Maadi's commercial portfolio spans established office buildings and newer mixed-use destinations — all positioned to serve the district's dense corporate and expatriate tenant base.",
@@ -136,7 +136,7 @@ export const LOCATION_CONTENT: Record<string, LocationContent> = {
     why: {
       operators: {
         stat: "3",
-        statLabel: "Metro stations serving the district (Maadi, Hadayek, Sakanat)",
+        statLabel: "Metro stations serving the district (Maadi, Hadayek El Maadi, Thakanat El Maadi)",
         headline: "A prestigious, established Cairo address",
         bullets: [
           "Internationally recognized, prestigious Cairo business address",

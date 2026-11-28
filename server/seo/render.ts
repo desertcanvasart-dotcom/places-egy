@@ -36,6 +36,7 @@ import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, hubCopyAr, me
 import { arabicListingTitle, areaAr } from "../../client/src/lib/listing-text-ar";
 import { HOME_AR, SERVICES_AR } from "../../client/src/lib/home-ar";
 import { beforeGuidesAr } from "../../client/src/lib/guides-ar";
+import { LOCATION_CONTENT_AR } from "../../client/src/lib/location-content-ar";
 
 // Service pages linked from the homepage's server render (crawlers had no
 // path from / to any service page).
@@ -494,6 +495,57 @@ export async function renderLocation(slug: string): Promise<string | null> {
     base,
     intro + dealLinks + locationGuide(loc) + tenantRepHtml("rent", esc) +
       `<h2>Available offices in ${esc(loc.displayName)} (${rows.length})</h2>` + listingLinks(rows) + locationNav(),
+  );
+}
+
+// Arabic area guides (/ar/locations/{slug}, 29 Nov): Arabic meta + RTL from the
+// first byte, the Arabic guide text, live Arabic links, Arabic listing titles.
+export async function renderLocationAr(slug: string): Promise<string | null> {
+  const loc = LOCATIONS.find((l) => l.slug === slug);
+  const a = LOCATION_CONTENT_AR[slug];
+  if (!loc || !a) return null;
+  const inventory = await getInventory();
+  const rows = inventory.filter((l) => l.location === loc.displayName);
+  const place = areaAr(slug);
+  const ar = (p: string) => localHref(p, "ar");
+  const path = `/ar/locations/${slug}`;
+  const live = hasArabicTwin(`/locations/${slug}`);
+  let html = injectMeta(
+    shell(),
+    { title: `مكاتب إدارية في ${place}: المشروعات والأسعار | PLACES`, description: a.subtitle, url: `${SITE}${path}`, image: `${SITE}${loc.heroImage}`, ...(live ? {} : { robots: "noindex, follow" }) },
+    { lang: "ar" },
+  );
+  html = arabicSkipNav(html);
+  html = injectJsonLd(
+    html,
+    breadcrumbSchema([
+      { name: "الرئيسية", url: `${SITE}${ar("/")}` },
+      { name: "المناطق", url: `${SITE}${ar("/locations")}` },
+      { name: place, url: `${SITE}${path}` },
+    ]),
+  );
+  const card = (title: string, c: (typeof a)["why"]["operators"]) =>
+    `<h3>${esc(title)}: ${esc(c.headline)}</h3><p><strong>${esc(c.stat)}</strong> ${esc(c.statLabel)}</p>` +
+    `<ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`;
+  const deals = DEALS_FOR_LOCATION(inventory, loc.displayName);
+  return injectBody(
+    html,
+    `<h1>${esc(a.h1)}</h1><p>${esc(a.subtitle)}</p>` +
+      (deals.length ? `<ul>${deals.map((p) => `<li><a href="${ar(p.path)}">${esc(dealHeadingAr(p.deal, place))}</a> (${p.count})</li>`).join("")}</ul>` : "") +
+      `<h2>${esc(`عن ${place}`)}</h2><p>${emphasis(a.about)}</p>` +
+      (a.highlights?.length ? `<h3>${esc(`${place} بنظرة سريعة`)}</h3><ul>${a.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "") +
+      (a.projectsContext ? `<h2>${esc(`المشروعات الإدارية في ${place}`)}</h2><p>${esc(a.projectsContext)}</p>` : "") +
+      (a.developersContext ? `<p>${esc(a.developersContext)}</p>` : "") +
+      `<h2>${esc(`لماذا تختار الشركات ${place}؟`)}</h2>` +
+      card("للشركات", a.why.operators) +
+      card("للمستثمرين", a.why.investors) +
+      tenantRepHtml("rent", esc, "ar", ar(TENANT_REP_PATH)) +
+      `<h2>${esc(`الوحدات المتاحة في ${place} (${rows.length})`)}</h2><ul>` +
+      rows.slice(0, 48).map((l) => `<li><a href="${l.path}">${esc(arabicListingTitle(l))}</a></li>`).join("") +
+      `</ul><h2>المناطق</h2><ul>` +
+      LOCATIONS.map((l) => `<li><a href="${ar(`/locations/${l.slug}`)}">${esc(`مكاتب في ${areaAr(l.slug)}`)}</a></li>`).join("") +
+      `</ul>`,
+    "ar",
   );
 }
 

@@ -41,7 +41,7 @@ export default function MixedUseMall() {
       <SchemaMarkup
         schema={breadcrumbSchema([
           { name: "Home", url: "/" },
-          { name: "Admin", url: "/admin/mixed-use" },
+          { name: "Admin", url: "/admin" },
           { name: "Mixed Use", url: "/admin/mixed-use" },
         ])}
       />

@@ -7,6 +7,29 @@ import { MapPin } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, locationsCollectionSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
+import { useLang } from "@/lib/ui-text";
+import { areaAr } from "@/lib/listing-text-ar";
+import { AR_PAGE_META } from "@/lib/page-meta";
+
+// Arabic twin /ar/locations (29 Nov).
+const DESC_AR: Record<string, string> = {
+  "new-cairo": "أسرع مناطق الأعمال نموًا في القاهرة: مجمعات مكتبية متميزة ومراكز أعمال وأنشط المشروعات الإدارية في مصر.",
+  "sheikh-zayed": "محور متميز في غرب القاهرة بمشروعات تجارية راقية وقوة شرائية مرتفعة.",
+  "6th-october": "من أكبر التجمعات السكانية في القاهرة: مولات كبيرة ومجمعات أعمال وحركة تجارية مرتفعة.",
+  "downtown-cairo": "القلب التجاري التاريخي للقاهرة: أعمال راسخة ومحلات في مبانٍ تراثية وحركة يومية كثيفة.",
+  sheraton: "محور تجاري استراتيجي يربط منطقة المطار بوسط المدينة، بمحلات خدمية ومكاتب.",
+  maadi: "حي سكني راسخ يزداد فيه الطلب على المحلات والمطاعم والمساحات المكتبية المهنية.",
+};
+const LOCS_AR = {
+  home: "الرئيسية",
+  crumb: "المناطق",
+  h1: "المناطق التي نغطيها",
+  intro: "تعمل PLACES في أنشط مناطق الأعمال التجارية والإدارية في القاهرة، ولكل منطقة طبيعة طلب ومزيج مستأجرين وديناميكية استثمار خاصة بها.",
+  stats: ["مناطق", "مشروع", "وحدة معروضة"],
+  ctaTitle: "لست متأكدًا أي منطقة تناسبك؟",
+  ctaText: "أخبرنا بمتطلباتك وسنرشح لك المنطقة المناسبة.",
+  ctaButton: "تحدث مع مستشار",
+};
 
 const LOCATIONS = [
   {
@@ -48,25 +71,31 @@ const LOCATIONS = [
 ];
 
 export default function Locations() {
-  useDocumentMeta({
-    title:
-      "Office Locations Across Cairo | PLACES",
-    description:
-      "Admin offices for buy or rent across Cairo's six most active districts — New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, and Maadi.",
-    url: "https://places-egy.com/locations",
-  });
+  const { isAr, href: L } = useLang();
+  const A = isAr ? LOCS_AR : null;
+  useDocumentMeta(
+    A
+      ? AR_PAGE_META["/ar/locations"]
+      : {
+          title: "Office Locations Across Cairo | PLACES",
+          description:
+            "Admin offices for buy or rent across Cairo's six most active districts — New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, and Maadi.",
+          url: "https://places-egy.com/locations",
+        },
+  );
+  const locations = A ? LOCATIONS.map((l) => ({ ...l, name: areaAr(l.slug), desc: DESC_AR[l.slug] ?? l.desc })) : LOCATIONS;
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-background">
+    <div className="min-h-screen flex flex-col font-sans bg-background" lang={isAr ? "ar" : undefined}>
       <SchemaMarkup
         schema={breadcrumbSchema([
-          { name: "Home", url: "/" },
-          { name: "Locations", url: "/locations" },
+          { name: A ? A.home : "Home", url: L("/") },
+          { name: A ? A.crumb : "Locations", url: L("/locations") },
         ])}
       />
       <SchemaMarkup
         schema={locationsCollectionSchema(
-          LOCATIONS.map((l) => ({ name: l.name, description: l.desc })),
+          locations.map((l) => ({ name: l.name, description: l.desc })),
         )}
       />
       <Navbar />
@@ -75,11 +104,11 @@ export default function Locations() {
       <section className="pt-32 pb-6">
         <div className="container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-[3.25rem] font-serif font-bold text-primary mb-4 leading-tight flex items-center gap-3">
-            <span>Locations we cover</span>
+            <span>{A ? A.h1 : "Locations we cover"}</span>
             <MapPin className="w-7 h-7 md:w-9 md:h-9 text-accent shrink-0" />
           </h1>
           <p className="text-lg text-muted-foreground">
-            PLACES operates across Cairo's most active commercial and administrative districts — each with its own demand profile, tenant mix, and investment dynamics.
+            {A ? A.intro : "PLACES operates across Cairo's most active commercial and administrative districts — each with its own demand profile, tenant mix, and investment dynamics."}
           </p>
         </div>
       </section>
@@ -91,15 +120,15 @@ export default function Locations() {
             <div className="grid grid-cols-3 gap-6 text-center">
               <div>
                 <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">6</p>
-                <p className="text-xs text-primary/60 uppercase tracking-widest">Districts</p>
+                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[0] : "Districts"}</p>
               </div>
               <div>
                 <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">150+</p>
-                <p className="text-xs text-primary/60 uppercase tracking-widest">Projects</p>
+                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[1] : "Projects"}</p>
               </div>
               <div>
                 <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">1000+</p>
-                <p className="text-xs text-primary/60 uppercase tracking-widest">Listings</p>
+                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[2] : "Listings"}</p>
               </div>
             </div>
           </div>
@@ -110,10 +139,10 @@ export default function Locations() {
       <section className="py-10">
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid md:grid-cols-2 gap-6">
-            {LOCATIONS.map((loc) => (
+            {locations.map((loc) => (
               <a
-                key={loc.name}
-                href={`/locations/${loc.slug}`}
+                key={loc.slug}
+                href={L(`/locations/${loc.slug}`)}
                 className="group relative h-72 rounded-2xl overflow-hidden block hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <img
@@ -124,7 +153,7 @@ export default function Locations() {
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-primary/90 via-primary/35 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8">
+                <div className="absolute bottom-0 inset-x-0 p-8">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="w-4 h-4 text-accent" />
                     <h2 className="text-2xl font-serif font-bold text-white">{loc.name}</h2>
@@ -143,15 +172,15 @@ export default function Locations() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 py-10 border-t border-border/40">
             <div>
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-2">
-                Not sure which location fits?
+                {A ? A.ctaTitle : "Not sure which location fits?"}
               </h2>
               <p className="text-muted-foreground">
-                Tell us your requirements and we'll recommend the right district.
+                {A ? A.ctaText : "Tell us your requirements and we'll recommend the right district."}
               </p>
             </div>
-            <Link href="/contact">
+            <Link href={L("/contact")}>
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white px-8 h-12 text-base font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105 shrink-0">
-                Talk to an advisor
+                {A ? A.ctaButton : "Talk to an advisor"}
               </Button>
             </Link>
           </div>
@@ -159,7 +188,7 @@ export default function Locations() {
       </section>
 
       <Footer />
-      <CornerSlideMagnet />
+      {!isAr && <CornerSlideMagnet />}
     </div>
   );
 }
