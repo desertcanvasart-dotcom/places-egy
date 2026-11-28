@@ -40,7 +40,7 @@ export const LOCATION_CONTENT: Record<string, LocationContent> = {
       "Egypt's most active commercial real estate market",
       "Anchored by 90th Street in the Fifth Settlement",
       "Direct access to Cairo International Airport and major highways",
-      "10–15% annual returns on administrative units",
+      "7–10% annual rental yield on administrative offices",
       "Home to business parks, mixed-use hubs, and major commercial destinations",
     ],
     projectsContext:
@@ -60,8 +60,8 @@ export const LOCATION_CONTENT: Record<string, LocationContent> = {
         ],
       },
       investors: {
-        stat: "10–15%",
-        statLabel: "Annual returns on administrative units",
+        stat: "7–10%",
+        statLabel: "Annual rental yield on administrative offices",
         headline: "Egypt's most active commercial real estate market",
         bullets: [
           "Strong, consistent corporate tenant demand",
