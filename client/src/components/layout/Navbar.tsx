@@ -44,6 +44,9 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const { t, href, isAr } = useLang();
   // No Arabic FAQ section or glossary (29 Nov): Arabic menus leave them out.
   const resources = isAr ? RESOURCES.filter((r) => r.key !== "faqs" && r.key !== "glossary") : RESOURCES;
+  // Menu text: Arabic gets its own size and weight (Cairo reads larger than
+  // Plus Jakarta at the same px; semibold is how Arabic menus usually look).
+  const navText = isAr ? "text-[15px] font-semibold px-2.5 xl:px-3" : "text-base px-2.5 xl:px-3.5";
   // The Arabic blog lives on WordPress: its own switcher sits on the page.
   const blogPage = /^\/(ar\/)?blog(\/|$)/.test(location);
   const enLocation = englishPath(location);
@@ -79,7 +82,14 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
         ? "bg-primary/95 backdrop-blur-lg border-b border-white/5 shadow-sm shadow-primary/5"
         : "bg-transparent border-b border-transparent"
     )}>
-      <div className="w-full px-6 md:px-10 h-20 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+      {/* English: logo | centred menu | buttons. Arabic (30 Nov): the menu follows
+          the logo in reading order and the buttons sit at the far end, as on
+          native Arabic sites; the longer Arabic labels made a centred menu
+          crowd the buttons. */}
+      <div className={cn(
+        "w-full px-6 md:px-10 h-20 flex items-center justify-between",
+        isAr ? "lg:justify-start lg:gap-8 xl:gap-10" : "lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4",
+      )}>
         {/* Column 1 — logo (left-aligned) */}
         <Link href={href("/")} className="flex items-center gap-2 shrink-0 lg:justify-self-start">
           <img src="/images/places-logo.png" alt="PLACES" className="h-10 w-auto brightness-0 invert shrink-0" />
@@ -91,7 +101,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             <NavigationMenuList className="gap-0">
               {/* Properties */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="bg-transparent text-base text-white hover:text-accent hover:bg-white/10 px-3.5">{t.adminOffices}</NavigationMenuTrigger>
+                <NavigationMenuTrigger className={cn("bg-transparent text-white hover:text-accent hover:bg-white/10", navText)}>{t.adminOffices}</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <AdminOfficesMenuContent />
                 </NavigationMenuContent>
@@ -99,14 +109,14 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
 
               {/* Locations */}
               <NavigationMenuItem>
-                <Link href={href("/locations")} className={cn(navigationMenuTriggerStyle(), "bg-transparent text-base text-white hover:text-accent hover:bg-white/10 transition-colors px-3.5", isActive("/locations") && "text-accent font-medium")}>
+                <Link href={href("/locations")} className={cn(navigationMenuTriggerStyle(), "bg-transparent text-white hover:text-accent hover:bg-white/10 transition-colors", navText, isActive("/locations") && "text-accent font-medium")}>
                   {t.locations}
                 </Link>
               </NavigationMenuItem>
 
               {/* Services */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="bg-transparent text-base text-white hover:text-accent hover:bg-white/10 px-3.5">{t.services}</NavigationMenuTrigger>
+                <NavigationMenuTrigger className={cn("bg-transparent text-white hover:text-accent hover:bg-white/10", navText)}>{t.services}</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[280px] gap-1.5 p-3">
                     {SERVICES.map((item) => (
@@ -123,14 +133,14 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
 
               {/* About */}
               <NavigationMenuItem>
-                <Link href={href("/why-places")} className={cn(navigationMenuTriggerStyle(), "bg-transparent text-base text-white hover:text-accent hover:bg-white/10 transition-colors px-3.5", isActive("/why-places") && "text-accent font-medium")}>
+                <Link href={href("/why-places")} className={cn(navigationMenuTriggerStyle(), "bg-transparent text-white hover:text-accent hover:bg-white/10 transition-colors", navText, isActive("/why-places") && "text-accent font-medium")}>
                   {t.about}
                 </Link>
               </NavigationMenuItem>
 
               {/* Resources */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="bg-transparent text-base text-white hover:text-accent hover:bg-white/10 px-3.5">{t.resources}</NavigationMenuTrigger>
+                <NavigationMenuTrigger className={cn("bg-transparent text-white hover:text-accent hover:bg-white/10", navText)}>{t.resources}</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-55 gap-1.5 p-3">
                     {resources.map((item) => (
@@ -149,16 +159,16 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
         </div>
 
         {/* Column 3 — Desktop CTAs (right-aligned) */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0 lg:justify-self-end">
+        <div className={cn("hidden lg:flex items-center gap-3 shrink-0 lg:justify-self-end", isAr && "lg:ms-auto")}>
           {/* Language picker: every page except the blog (WordPress has its own). */}
           {!blogPage && <LanguagePicker />}
-          <Link href={href("/contact")}>
-            <Button variant="outline" size="sm" className="rounded-full px-4 h-9 text-sm font-medium bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white hover:border-white/50">
+          <Link href={href("/contact")} className="hidden xl:block">
+            <Button variant="outline" size="sm" className={cn("rounded-full px-4 h-9 text-sm bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white hover:border-white/50", isAr ? "font-semibold" : "font-medium")}>
               {t.contact}
             </Button>
           </Link>
           <Link href={href("/listings")}>
-            <Button size="sm" className="rounded-full px-4 h-9 text-sm font-medium bg-accent hover:bg-accent/90 text-primary shadow-lg shadow-accent/20">
+            <Button size="sm" className={cn("rounded-full px-4 h-9 text-sm bg-accent hover:bg-accent/90 text-primary shadow-lg shadow-accent/20", isAr ? "font-semibold" : "font-medium")}>
               {t.browseListings}
             </Button>
           </Link>

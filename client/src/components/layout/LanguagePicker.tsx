@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Link, useLocation } from "wouter";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -72,10 +72,29 @@ function useTargets() {
 export function LanguagePicker({ className }: { className?: string }) {
   const { lang, hrefFor, pick } = useTargets();
   const current = OPTIONS.find((o) => o.lang === lang)!;
+  // Arabic pages (30 Nov): one click to "English", as Arabic sites usually do,
+  // instead of a flag + "ع" dropdown.
+  if (lang === "ar") {
+    return (
+      <Link
+        href={hrefFor("en")}
+        hrefLang="en"
+        lang="en"
+        onClick={() => pick("en")}
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-md px-3 h-9 text-sm font-medium text-white/85 hover:text-accent hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+          className,
+        )}
+      >
+        <Globe className="h-4 w-4 opacity-80" aria-hidden />
+        <span>English</span>
+      </Link>
+    );
+  }
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
-        aria-label={lang === "ar" ? "اختر اللغة" : "Choose language"}
+        aria-label="Choose language"
         className={cn(
           // Same look as the menu's other dropdown buttons (Resources …): red while open.
           "group inline-flex items-center gap-1.5 rounded-md px-3 h-9 text-sm font-medium text-white/85 hover:text-accent hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white",
