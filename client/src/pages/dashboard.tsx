@@ -952,18 +952,33 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                   </button>
                 )}
               </div>
-              <select
-                value={dealFilter}
-                onChange={(e) => setDealFilter(e.target.value as DealFilter)}
+              {/* Deal filter as a row of pills (29 Nov): replaces the plain browser
+                  dropdown, same rounded style as the search box and the badges. */}
+              <div
+                role="radiogroup"
                 aria-label="Show listings"
-                className="h-10 w-full sm:w-auto rounded-md border border-input bg-white px-3 text-sm text-primary"
+                className="flex w-full sm:w-auto items-center gap-1 overflow-x-auto rounded-full border border-input bg-white p-1 shadow-sm [scrollbar-width:none]"
               >
-                {DEAL_FILTERS.map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label} ({value === "all" ? listings.length : listings.filter((l) => matchesDeal(l, value)).length})
-                  </option>
-                ))}
-              </select>
+                {DEAL_FILTERS.map(([value, label]) => {
+                  const active = dealFilter === value;
+                  const count = value === "all" ? listings.length : listings.filter((l) => matchesDeal(l, value)).length;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setDealFilter(value)}
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                        active ? "bg-primary text-white" : "text-primary/80 hover:bg-primary/5 hover:text-primary"
+                      }`}
+                    >
+                      {value === "all" ? "All" : label}
+                      <span className={`tabular-nums ${active ? "text-white/70" : "text-muted-foreground"}`}>{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/5 border border-border/40 px-3 py-1 text-xs font-medium text-primary">
                   {filtering ? `${filteredListings.length} of ${listings.length}` : listings.length}
