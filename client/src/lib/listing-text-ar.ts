@@ -22,6 +22,44 @@ export const AREA_AR: Record<string, string> = {
 export const areaAr = (nameOrSlug: string | null | undefined): string =>
   (nameOrSlug && AREA_AR[nameOrSlug.trim()]) || (nameOrSlug ?? "");
 
+/** Arabic for the streets, axes and sub-areas used in project locations. */
+const PLACE_PART_AR: Record<string, string> = {
+  "South 90 Street": "شارع التسعين الجنوبي",
+  "North 90 Street": "شارع التسعين الشمالي",
+  "70 Street": "شارع 70",
+  "AUC Axis": "محور الجامعة الأمريكية",
+  "Al Rehab": "الرحاب",
+  "Al Sadat Axis": "محور السادات",
+  "Bin Zayed Axis": "محور بن زايد",
+  "Cairo-Sokhna Highway": "طريق القاهرة السخنة",
+  "El Mahkama": "المحكمة",
+  "El Narges": "النرجس",
+  "El Nasr Street": "شارع النصر",
+  "El Shorouk": "الشروق",
+  "Gamal Abdelnasser Axis": "محور جمال عبد الناصر",
+  "Golden Square": "المربع الذهبي",
+  "Maadi Ring Road": "الطريق الدائري بالمعادي",
+  "Maadi – on the Ring Road": "المعادي على الطريق الدائري",
+  "Middle Ring Road": "الطريق الدائري الأوسطي",
+  "Mohamed Naguib Axis": "محور محمد نجيب",
+  "Nasr City": "مدينة نصر",
+  "New Heliopolis": "هليوبوليس الجديدة",
+  "Ring Road": "الطريق الدائري",
+  "Shofiat": "الشويفات",
+  "Smart Village East": "القرية الذكية الشرقية",
+  "Suez Road": "طريق السويس",
+};
+
+/** "New Cairo · South 90 Street" → "التجمع الخامس · شارع التسعين الجنوبي" (unknown parts stay as written). */
+export const projectLocationAr = (location: string): string =>
+  location
+    .split("·")
+    .map((part) => {
+      const p = part.trim();
+      return AREA_AR[p] ?? PLACE_PART_AR[p] ?? p;
+    })
+    .join(" · ");
+
 const FURNISHING_AR: Record<string, string> = {
   "core-shell": "كور آند شل",
   finished: "متشطب",

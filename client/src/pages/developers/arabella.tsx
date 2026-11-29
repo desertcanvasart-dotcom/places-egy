@@ -22,10 +22,10 @@ const FACT_BULLETS = [
 
 const RELATED: { name: string; logo: string; slug?: string }[] = [
   { name: "Emaar Misr", logo: "/images/Emaar_logo.png", slug: "emaar" },
-  { name: "LMD", logo: "/images/LMD-developments.png" },
-  { name: "The Waterway", logo: "/images/waterway.png" },
-  { name: "Marakez", logo: "/images/Marakez _logo.png" },
-  { name: "Al Futtaim", logo: "/images/Al futtaim _ logo.png" },
+  { name: "LMD", logo: "/images/LMD-developments.png", slug: "lmd" },
+  { name: "The Waterway", logo: "/images/waterway.png", slug: "the-waterway" },
+  { name: "Marakez", logo: "/images/Marakez _logo.png", slug: "marakez" },
+  { name: "Al Futtaim", logo: "/images/Al futtaim _ logo.png", slug: "al-futtaim" },
 ];
 
 const arabellaOrganizationSchema = {

@@ -27,9 +27,9 @@ const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length ? s[Math.floor((s.length - 1) / 2)] : 0;
 };
-const round = (n: number) => (n >= 100_000 ? Math.round(n / 10_000) * 10_000 : n >= 1_000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
+export const round = (n: number) => (n >= 100_000 ? Math.round(n / 10_000) * 10_000 : n >= 1_000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
 
-interface DealSummary {
+export interface DealSummary {
   count: number;
   locations: string[];
   areaMin: number;
@@ -38,7 +38,7 @@ interface DealSummary {
   medianPerSqm: number | null;
 }
 
-function summarise(rows: DeveloperListing[]): DealSummary {
+export function summarise(rows: DeveloperListing[]): DealSummary {
   const areas = rows.map((r) => Number(r.area_sqm) || 0).filter((a) => a > 0);
   const perSqm = rows
     .filter((r) => (r.currency ?? "EGP") !== "USD" && Number(r.price) > 0 && Number(r.area_sqm) > 0)

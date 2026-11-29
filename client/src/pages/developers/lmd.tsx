@@ -22,9 +22,9 @@ const FACT_BULLETS = [
 
 const RELATED: { name: string; logo: string; slug?: string }[] = [
   { name: "Emaar Misr", logo: "/images/Emaar_logo.png", slug: "emaar" },
-  { name: "The Waterway", logo: "/images/waterway.png" },
-  { name: "Marakez", logo: "/images/Marakez _logo.png" },
-  { name: "SODIC", logo: "/images/SODIC_Logo.png" },
+  { name: "The Waterway", logo: "/images/waterway.png", slug: "the-waterway" },
+  { name: "Marakez", logo: "/images/Marakez _logo.png", slug: "marakez" },
+  { name: "SODIC", logo: "/images/SODIC_Logo.png", slug: "sodic" },
   { name: "Al Futtaim", logo: "/images/Al futtaim _ logo.png", slug: "al-futtaim" },
 ];
 

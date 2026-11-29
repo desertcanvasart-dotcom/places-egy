@@ -24,8 +24,8 @@ const RELATED: { name: string; logo: string; slug?: string }[] = [
   { name: "Emaar Misr", logo: "/images/Emaar_logo.png", slug: "emaar" },
   { name: "Arabella", logo: "/images/arabella-developments.png", slug: "arabella" },
   { name: "Al Futtaim", logo: "/images/Al futtaim _ logo.png", slug: "al-futtaim" },
-  { name: "Marakez", logo: "/images/Marakez _logo.png" },
-  { name: "The Waterway", logo: "/images/waterway.png" },
+  { name: "Marakez", logo: "/images/Marakez _logo.png", slug: "marakez" },
+  { name: "The Waterway", logo: "/images/waterway.png", slug: "the-waterway" },
 ];
 
 const majidAlFuttaimOrganizationSchema = {

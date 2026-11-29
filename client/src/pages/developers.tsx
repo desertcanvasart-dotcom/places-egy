@@ -6,6 +6,9 @@ import { ArrowRight, Users } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
+import { useLang } from "@/lib/ui-text";
+import { AR_PAGE_META } from "@/lib/page-meta";
+import { DEVELOPER_DESC_AR, developerNameAr } from "@/lib/developers-ar";
 
 // `logoClass` is an optional override for logos whose source PNG has internal
 // transparent padding — applied as extra classes on the <img> element so the
@@ -233,29 +236,38 @@ const DEVELOPERS: { name: string; logo: string; desc: string; slug?: string; log
   },
 ];
 
+// Arabic twin /ar/developers (29 Nov): Arabic names + one-line descriptions.
 export default function Developers() {
-  useDocumentMeta({
-    title: "Office Developers in Egypt — Trusted Real Estate Partners | PLACES",
-    description:
-      "PLACES works with 50+ verified office developers across Egypt — Emaar, Marakez, SODIC, Palm Hills, ORA, and more. Browse developer portfolios, projects, and available units.",
-    url: "https://places-egy.com/developers",
-  });
+  const { isAr, href: L } = useLang();
+  useDocumentMeta(
+    isAr
+      ? AR_PAGE_META["/ar/developers"]
+      : {
+          title: "Office Developers in Egypt — Trusted Real Estate Partners | PLACES",
+          description:
+            "PLACES works with 50+ verified office developers across Egypt — Emaar, Marakez, SODIC, Palm Hills, ORA, and more. Browse developer portfolios, projects, and available units.",
+          url: "https://places-egy.com/developers",
+        },
+  );
+  const developers = isAr
+    ? DEVELOPERS.map((d) => (d.slug ? { ...d, name: developerNameAr(d.slug, d.name), desc: DEVELOPER_DESC_AR[d.slug] ?? d.desc } : d))
+    : DEVELOPERS;
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-background">
+    <div className="min-h-screen flex flex-col font-sans bg-background" lang={isAr ? "ar" : undefined}>
       <SchemaMarkup
         schema={breadcrumbSchema([
-          { name: "Home", url: "/" },
-          { name: "Developers", url: "/developers" },
+          { name: isAr ? "الرئيسية" : "Home", url: L("/") },
+          { name: isAr ? "المطورون" : "Developers", url: L("/developers") },
         ])}
       />
       <SchemaMarkup
         schema={itemListSchema({
-          name: "Egyptian Real Estate Developers",
-          url: "/developers",
-          items: DEVELOPERS.filter((d) => d.slug).map((d) => ({
+          name: isAr ? "المطورون العقاريون في مصر" : "Egyptian Real Estate Developers",
+          url: L("/developers"),
+          items: developers.filter((d) => d.slug).map((d) => ({
             name: d.name,
-            url: `/developers/${d.slug}`,
+            url: L(`/developers/${d.slug}`),
           })),
         })}
       />
@@ -265,11 +277,13 @@ export default function Developers() {
       <section className="pt-24 md:pt-32 pb-8 md:pb-12">
         <div className="container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-3 md:mb-4 leading-tight flex flex-wrap items-center gap-3">
-            <span>Developers we work with</span>
+            <span>{isAr ? "المطورون العقاريون الذين نتعامل معهم" : "Developers we work with"}</span>
             <Users className="w-6 h-6 md:w-9 md:h-9 text-accent shrink-0" />
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            PLACES partners with Egypt's most active developers — giving you direct access to inventory, pricing, and market knowledge that isn't available elsewhere.
+            {isAr
+              ? "تتعاون PLACES مع أنشط المطورين العقاريين في مصر، لتمنحك وصولًا مباشرًا إلى الوحدات المتاحة والأسعار ومعرفة بالسوق لا تجدها في مكان آخر."
+              : "PLACES partners with Egypt's most active developers — giving you direct access to inventory, pricing, and market knowledge that isn't available elsewhere."}
           </p>
         </div>
       </section>
@@ -278,10 +292,10 @@ export default function Developers() {
       <section className="pb-16">
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {DEVELOPERS.map((dev, i) => (
+            {developers.map((dev, i) => (
               <a
                 key={i}
-                href={dev.slug ? `/developers/${dev.slug}` : `/listings?developer=${encodeURIComponent(dev.name)}`}
+                href={dev.slug ? L(`/developers/${dev.slug}`) : `/listings?developer=${encodeURIComponent(dev.name)}`}
                 className="group relative flex flex-col h-full bg-white rounded-2xl border border-border/40 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="p-6 md:p-8">
@@ -289,10 +303,10 @@ export default function Developers() {
                     {dev.logo ? (
                       <img
                         src={dev.logo}
-                        alt={`${dev.name} logo`}
+                        alt={isAr ? `شعار ${dev.name}` : `${dev.name} logo`}
                         loading="lazy"
                         decoding="async"
-                        className={`max-h-full max-w-full object-contain object-left grayscale group-hover:grayscale-0 transition-all duration-300 ${dev.logoClass ?? ""}`}
+                        className={`max-h-full max-w-full object-contain object-left rtl:object-right grayscale group-hover:grayscale-0 transition-all duration-300 ${dev.logoClass ?? ""}`}
                       />
                     ) : (
                       // Text-only fallback for developers whose logo file
@@ -308,7 +322,7 @@ export default function Developers() {
                 </div>
                 <div className="mt-auto px-6 md:px-8 pb-5 md:pb-6">
                   <span className="inline-flex items-center text-accent text-sm font-medium group-hover:text-primary transition-colors">
-                    Explore developer <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                    {isAr ? "اعرف المزيد عن المطور" : "Explore developer"} <ArrowRight className="ms-1.5 w-3.5 h-3.5 rtl:rotate-180" />
                   </span>
                 </div>
               </a>
@@ -323,15 +337,15 @@ export default function Developers() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 py-10 border-t border-border/40">
             <div>
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-2">
-                Looking for a specific developer?
+                {isAr ? "تبحث عن مطور بعينه؟" : "Looking for a specific developer?"}
               </h2>
               <p className="text-muted-foreground">
-                Tell us what you need and we'll connect you with the right project.
+                {isAr ? "أخبرنا بما تحتاجه وسنوصلك بالمشروع المناسب." : "Tell us what you need and we'll connect you with the right project."}
               </p>
             </div>
-            <Link href="/contact">
+            <Link href={L("/contact")}>
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white px-8 h-12 text-base font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105 shrink-0">
-                Talk to an advisor
+                {isAr ? "تحدث مع مستشار" : "Talk to an advisor"}
               </Button>
             </Link>
           </div>

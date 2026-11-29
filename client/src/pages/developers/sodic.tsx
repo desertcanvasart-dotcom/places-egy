@@ -25,7 +25,7 @@ const RELATED: { name: string; logo: string; slug?: string }[] = [
   { name: "LMD", logo: "/images/LMD-developments.png", slug: "lmd" },
   { name: "Majid Al Futtaim", logo: "/images/majid-al-futtaim.png", slug: "majid-al-futtaim" },
   { name: "Al Futtaim", logo: "/images/Al futtaim _ logo.png", slug: "al-futtaim" },
-  { name: "Marakez", logo: "/images/Marakez _logo.png" },
+  { name: "Marakez", logo: "/images/Marakez _logo.png", slug: "marakez" },
 ];
 
 const sodicOrganizationSchema = {

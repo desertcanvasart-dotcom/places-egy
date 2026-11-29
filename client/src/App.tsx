@@ -100,6 +100,42 @@ const AdminOfficesAr = lazy(() => import("@/pages/admin/ar/index"));
 const BusinessParkAr = lazy(() => import("@/pages/admin/ar/business-park"));
 const BusinessBuildingAr = lazy(() => import("@/pages/admin/ar/business-building"));
 const MixedUseAr = lazy(() => import("@/pages/admin/ar/mixed-use"));
+// Arabic developer pages (29 Nov).
+const DevelopersIndexAr = Developers;
+const DevAfaaqAr = lazy(() => import("@/pages/developers/ar/afaaq"));
+const DevAkoyaAr = lazy(() => import("@/pages/developers/ar/akoya"));
+const DevAlFuttaimAr = lazy(() => import("@/pages/developers/ar/al-futtaim"));
+const DevAlJaziAr = lazy(() => import("@/pages/developers/ar/al-jazi"));
+const DevAlRabatPropertiesAr = lazy(() => import("@/pages/developers/ar/al-rabat-properties"));
+const DevAmerGroupAr = lazy(() => import("@/pages/developers/ar/amer-group"));
+const DevArabellaAr = lazy(() => import("@/pages/developers/ar/arabella"));
+const DevCatalystAr = lazy(() => import("@/pages/developers/ar/catalyst"));
+const DevElHazekAr = lazy(() => import("@/pages/developers/ar/el-hazek"));
+const DevElSewedyAr = lazy(() => import("@/pages/developers/ar/el-sewedy"));
+const DevEmaarAr = lazy(() => import("@/pages/developers/ar/emaar"));
+const DevHorizonEgyptAr = lazy(() => import("@/pages/developers/ar/horizon-egypt"));
+const DevImkanMisrAr = lazy(() => import("@/pages/developers/ar/imkan-misr"));
+const DevInmaDevelopmentsAr = lazy(() => import("@/pages/developers/ar/inma-developments"));
+const DevKvrdAr = lazy(() => import("@/pages/developers/ar/kvrd"));
+const DevLarzAr = lazy(() => import("@/pages/developers/ar/larz"));
+const DevLmdAr = lazy(() => import("@/pages/developers/ar/lmd"));
+const DevMadinetMasrAr = lazy(() => import("@/pages/developers/ar/madinet-masr"));
+const DevMajidAlFuttaimAr = lazy(() => import("@/pages/developers/ar/majid-al-futtaim"));
+const DevMarakezAr = lazy(() => import("@/pages/developers/ar/marakez"));
+const DevMisrItaliaAr = lazy(() => import("@/pages/developers/ar/misr-italia"));
+const DevModadAr = lazy(() => import("@/pages/developers/ar/modad"));
+const DevMorshedyAr = lazy(() => import("@/pages/developers/ar/morshedy"));
+const DevOraAr = lazy(() => import("@/pages/developers/ar/ora"));
+const DevPalmHillsAr = lazy(() => import("@/pages/developers/ar/palm-hills"));
+const DevPreDevelopmentsAr = lazy(() => import("@/pages/developers/ar/pre-developments"));
+const DevRaslanGroupAr = lazy(() => import("@/pages/developers/ar/raslan-group"));
+const DevSkyAr = lazy(() => import("@/pages/developers/ar/sky"));
+const DevSodicAr = lazy(() => import("@/pages/developers/ar/sodic"));
+const DevTheArkDevelopmentsAr = lazy(() => import("@/pages/developers/ar/the-ark-developments"));
+const DevTheWaterwayAr = lazy(() => import("@/pages/developers/ar/the-waterway"));
+const DevTownWritersAr = lazy(() => import("@/pages/developers/ar/town-writers"));
+const DevUpwydeAr = lazy(() => import("@/pages/developers/ar/upwyde"));
+const DevWealthAr = lazy(() => import("@/pages/developers/ar/wealth"));
 const LandingPage = lazy(() => import("@/pages/landing"));
 const DealHubPage = lazy(() => import("@/pages/deal-hub"));
 const AdminPage = lazy(() => import("@/pages/dashboard"));
@@ -369,6 +405,41 @@ function Router() {
       <Route path="/ar/admin/business-park" component={BusinessParkAr} />
       <Route path="/ar/admin/business-building" component={BusinessBuildingAr} />
       <Route path="/ar/admin/mixed-use" component={MixedUseAr} />
+      <Route path="/ar/developers" component={DevelopersIndexAr} />
+      <Route path="/ar/developers/afaaq" component={DevAfaaqAr} />
+      <Route path="/ar/developers/akoya" component={DevAkoyaAr} />
+      <Route path="/ar/developers/al-futtaim" component={DevAlFuttaimAr} />
+      <Route path="/ar/developers/al-jazi" component={DevAlJaziAr} />
+      <Route path="/ar/developers/al-rabat-properties" component={DevAlRabatPropertiesAr} />
+      <Route path="/ar/developers/amer-group" component={DevAmerGroupAr} />
+      <Route path="/ar/developers/arabella" component={DevArabellaAr} />
+      <Route path="/ar/developers/catalyst" component={DevCatalystAr} />
+      <Route path="/ar/developers/el-hazek" component={DevElHazekAr} />
+      <Route path="/ar/developers/el-sewedy" component={DevElSewedyAr} />
+      <Route path="/ar/developers/emaar" component={DevEmaarAr} />
+      <Route path="/ar/developers/horizon-egypt" component={DevHorizonEgyptAr} />
+      <Route path="/ar/developers/imkan-misr" component={DevImkanMisrAr} />
+      <Route path="/ar/developers/inma-developments" component={DevInmaDevelopmentsAr} />
+      <Route path="/ar/developers/kvrd" component={DevKvrdAr} />
+      <Route path="/ar/developers/larz" component={DevLarzAr} />
+      <Route path="/ar/developers/lmd" component={DevLmdAr} />
+      <Route path="/ar/developers/madinet-masr" component={DevMadinetMasrAr} />
+      <Route path="/ar/developers/majid-al-futtaim" component={DevMajidAlFuttaimAr} />
+      <Route path="/ar/developers/marakez" component={DevMarakezAr} />
+      <Route path="/ar/developers/misr-italia" component={DevMisrItaliaAr} />
+      <Route path="/ar/developers/modad" component={DevModadAr} />
+      <Route path="/ar/developers/morshedy" component={DevMorshedyAr} />
+      <Route path="/ar/developers/ora" component={DevOraAr} />
+      <Route path="/ar/developers/palm-hills" component={DevPalmHillsAr} />
+      <Route path="/ar/developers/pre-developments" component={DevPreDevelopmentsAr} />
+      <Route path="/ar/developers/raslan-group" component={DevRaslanGroupAr} />
+      <Route path="/ar/developers/sky" component={DevSkyAr} />
+      <Route path="/ar/developers/sodic" component={DevSodicAr} />
+      <Route path="/ar/developers/the-ark-developments" component={DevTheArkDevelopmentsAr} />
+      <Route path="/ar/developers/the-waterway" component={DevTheWaterwayAr} />
+      <Route path="/ar/developers/town-writers" component={DevTownWritersAr} />
+      <Route path="/ar/developers/upwyde" component={DevUpwydeAr} />
+      <Route path="/ar/developers/wealth" component={DevWealthAr} />
       <Route path="/ar/locations" component={Locations} />
       <Route path="/ar/locations/:slug" component={LocationDetail} />
       <Route path="/ar/resources/market-report" component={MarketReportPage} />

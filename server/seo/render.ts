@@ -37,6 +37,7 @@ import { arabicListingTitle, areaAr } from "../../client/src/lib/listing-text-ar
 import { HOME_AR, SERVICES_AR } from "../../client/src/lib/home-ar";
 import { beforeGuidesAr } from "../../client/src/lib/guides-ar";
 import { LOCATION_CONTENT_AR } from "../../client/src/lib/location-content-ar";
+import { developerInventoryAr } from "../../client/src/lib/developer-inventory-ar";
 
 // Service pages linked from the homepage's server render (crawlers had no
 // path from / to any service page).
@@ -547,6 +548,33 @@ export async function renderLocationAr(slug: string): Promise<string | null> {
       `</ul>`,
     "ar",
   );
+}
+
+// Arabic developer pages (/ar/developers/{slug}, 29 Nov): the build-time Arabic
+// page plus live Arabic "available now" text, Arabic listing titles and FAQs.
+export async function renderDeveloperAr(slug: string): Promise<string | null> {
+  const base = builtFile(`ar/developers/${slug}.html`);
+  if (!base) return null;
+  const inventory = await getInventory();
+  const inv = developerInventoryAr(slug, inventory);
+  const rows = developerRows(inventory, slug);
+  const ar = (p: string) => localHref(p, "ar");
+  const intro = prerenderInner(base) ?? "";
+  let units = `<h2>${esc(inv.count ? `مكاتب ${inv.name} المتاحة (${inv.count})` : `مكاتب ${inv.name}`)}</h2><p>${esc(inv.summary)}</p>`;
+  if (rows.length) {
+    units += `<ul>${rows.slice(0, 48).map((l) => `<li><a href="${l.path}">${esc(arabicListingTitle(l))}</a></li>`).join("")}</ul>`;
+    if (inv.landingLinks.length) units += `<ul>${inv.landingLinks.map((l) => `<li><a href="${ar(l.path)}">${esc(l.heading)}</a></li>`).join("")}</ul>`;
+  } else {
+    units +=
+      `<p><a href="${ar("/contact")}">${esc(`اسأل عن المتاح من ${inv.name}`)}</a></p>` +
+      (inv.others.length
+        ? `<h3>مطورون لديهم مكاتب متاحة الآن</h3><ul>${inv.others.map((d) => `<li><a href="${ar(`/developers/${d.slug}`)}">${esc(d.name)}</a> (${d.count})</li>`).join("")}</ul>`
+        : "");
+  }
+  const ownFaq = DEVELOPERS_WITH_OWN_FAQ.has(slug);
+  const faqs = ownFaq ? "" : `<h2>${esc(`أسئلة شائعة عن ${inv.name}`)}</h2>` + inv.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("");
+  const html = injectBody(base, intro + units + faqs, "ar");
+  return ownFaq ? html : injectJsonLd(html, faqSchema(inv.faqs));
 }
 
 export async function renderDeveloper(slug: string): Promise<string | null> {

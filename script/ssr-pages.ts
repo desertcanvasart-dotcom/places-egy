@@ -6,6 +6,7 @@
 // data in the browser (listings, projects) render their empty state here.
 import { build as esbuild } from "esbuild";
 import { rm } from "fs/promises";
+import { existsSync, readdirSync } from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
 import { clean } from "./ssr-developers";
@@ -44,6 +45,7 @@ export const STATIC_PAGE_COMPONENTS: Record<string, string> = {
   "/ar/guides": "guides/index",
   "/ar/why-places": "why-places",
   "/ar/locations": "locations",
+  "/ar/developers": "developers",
   "/ar/admin": "admin/ar/index",
   "/ar/admin/business-park": "admin/ar/business-park",
   "/ar/admin/business-building": "admin/ar/business-building",
@@ -63,6 +65,12 @@ export const STATIC_PAGE_COMPONENTS: Record<string, string> = {
   "/privacy-policy": "privacy-policy",
   "/terms-of-service": "terms-of-service",
 };
+
+// Arabic developer pages (29 Nov): one file each in pages/developers/ar.
+const AR_DEV_DIR = path.resolve("client/src/pages/developers/ar");
+for (const f of existsSync(AR_DEV_DIR) ? readdirSync(AR_DEV_DIR) : []) {
+  if (f.endsWith(".tsx")) STATIC_PAGE_COMPONENTS[`/ar/developers/${f.slice(0, -4)}`] = `developers/ar/${f.slice(0, -4)}`;
+}
 
 /** Smallest body (in words) worth shipping; anything less keeps the meta-only body. */
 const MIN_WORDS = 80;

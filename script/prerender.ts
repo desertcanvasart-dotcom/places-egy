@@ -657,7 +657,7 @@ export async function prerender() {
   const pageBodies = await renderStaticPageBodies();
   for (const meta of metas) {
     const slug = meta.route.replace(/^\/developers\//, "");
-    const html = injectBody(injectMeta(shell, meta), developerBodies[slug] ?? simpleBody(meta));
+    const html = injectBody(injectMeta(shell, meta, { alternates: alternatesFor(meta.route, SITE) }), developerBodies[slug] ?? simpleBody(meta));
     // Write dist/public/developers/<slug>.html — express.static resolves
     // /developers/<slug> to this file before the SPA catch-all.
     const outPath = path.join(DIST, `${meta.route}.html`);
@@ -756,6 +756,29 @@ export async function prerender() {
   }
 
   const guideMetaBySlug = new Map((await collectGuideMeta()).map((m) => [m.route.replace(/^\/guides\//, ""), m]));
+  // Arabic developer pages (/ar/developers/{slug}, 29 Nov): title + description
+  // parsed from the Arabic page file, Arabic body, paired once live.
+  const arDevDir = path.join(DEV_PAGES_DIR, "ar");
+  const arDevFiles = (await readdir(arDevDir).catch(() => [] as string[])).filter((f) => f.endsWith(".tsx"));
+  for (const f of arDevFiles) {
+    const slug = f.replace(/\.tsx$/, "");
+    const m = extractMeta(slug, await readFile(path.join(arDevDir, f), "utf8"));
+    if (!m) {
+      console.warn(`[prerender] skipped ar/${f}: could not extract title/description`);
+      continue;
+    }
+    const route = `/ar/developers/${slug}`;
+    const meta: RouteMeta = { ...m, route, url: `${SITE}${route}` };
+    const live = hasArabicTwin(route);
+    let html = injectMeta(shell, { ...meta, ...(live ? {} : { robots: "noindex, follow" }) }, { lang: "ar", alternates: alternatesFor(route, SITE) });
+    html = arabicSkipNav(html);
+    html = injectBody(html, pageBodies[route] ?? simpleBody(meta), "ar");
+    const outPath = path.join(DIST, `${route}.html`);
+    await mkdir(path.dirname(outPath), { recursive: true });
+    await writeFile(outPath, html, "utf8");
+    indexWritten++;
+  }
+
   // Arabic guides (/ar/guides/{slug}, 29 Nov): Arabic meta, RTL, Arabic body
   // (rendered from guides/ar/*), paired with the English guide once live.
   for (const [slug, g] of Object.entries(GUIDES_AR)) {
