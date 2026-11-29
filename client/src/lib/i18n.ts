@@ -68,6 +68,8 @@ export const AR_LIVE: readonly string[] = [
   "/locations/downtown-cairo",
   "/locations/sheraton",
   "/developers",
+  // 29 Nov (switched on): projects directory.
+  "/projects",
   "/developers/afaaq",
   "/developers/akoya",
   "/developers/al-futtaim",
