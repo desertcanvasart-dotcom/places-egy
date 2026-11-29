@@ -23,7 +23,7 @@ const WHY_AR = {
     "ومن خلال معرفتنا القوية بالسوق وعلاقاتنا الواسعة في القطاع، نساعد المطورين والملاك والمستثمرين والمستأجرين على اتخاذ قرارات واثقة والحصول على أفضل الفرص المتاحة.",
   ],
   focusEyebrow: "تخصصنا",
-  focusLine: "نتخصص في المكاتب الإدارية، ولا شيء غيرها.",
+  focusLine: "نتخصص في المكاتب الإدارية.",
   whoLabel: "نعمل مع",
   who: ["المطورين", "ملاك العقارات", "المستثمرين", "المستأجرين"],
   stepsTitle: "كيف نعمل معك",
@@ -183,7 +183,7 @@ export default function WhyPlaces() {
                 {A ? A.focusEyebrow : "Our focus"}
               </span>
               <p className="relative mt-4 text-2xl md:text-[2rem] font-serif font-bold leading-snug text-balance">
-                {A ? A.focusLine : "Administrative offices. Nothing else."}
+                {A ? A.focusLine : "We specialize in administrative offices."}
               </p>
               <div className="relative mt-6 space-y-4 text-[15px] md:text-base text-white/75 leading-relaxed">
                 {(A ? A.about : ABOUT_EN).map((t) => (
