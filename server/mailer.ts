@@ -297,7 +297,7 @@ export const T = {
     ctaLabel: { en: "Book a call", ar: "احجز مكالمة" },
     ctaBody: {
       en: "No pressure, no sales pitch — just an honest advisor conversation about the offices you shortlisted.",
-      ar: "بدون ضغط أو عروض بيع — فقط محادثة صادقة مع مستشار عن المكاتب التي اخترتها.",
+      ar: "احجز مكالمة مع أحد مستشارينا لمناقشة المكاتب التي اخترتها.",
     },
   },
   marketReport: {
@@ -716,7 +716,7 @@ export async function sendMarketReportReply(opts: {
         ${isAr ? "تريد قراءة مخصصة؟" : "Want a personalised read?"}
       </p>
       <p style="margin:0 0 14px 0; font-size:14px; line-height:1.5; color:#171717;">
-        ${isAr ? "احجز مكالمة مجانية، ومستشار PLACES هيرشدك خلال المناطق والفئات السعرية اللي بتهمك." : "Book a free call and a PLACES advisor will walk you through the districts and price bands you care about most — no pressure, no pitch."}
+        ${isAr ? "احجز مكالمة مجانية، وسيرشدك أحد مستشاري PLACES إلى المناطق والفئات السعرية التي تهمك." : "Book a free call and a PLACES advisor will walk you through the districts and price bands you care about most — no pressure, no pitch."}
       </p>
       <a href="${taggedCalendlyUrl({ campaign: "email_market_report", content: "talk_to_us" })}"
          style="display:inline-block; background:#171717; color:#ffffff; padding:11px 22px; border-radius:999px; text-decoration:none; font-weight:600; font-size:14px;">

@@ -330,7 +330,7 @@ export function FaqWithAdvisor({
         <h2 className="text-3xl md:text-[2.75rem] font-serif font-bold text-primary leading-[1.1] tracking-[-0.02em] text-balance">{title}</h2>
         <div className="mt-8 rounded-2xl bg-primary text-white p-7">
           <p className="text-lg font-serif font-bold">{isAr ? "لديك سؤال غير موجود هنا؟" : "Have a question that isn't here?"}</p>
-          <p className="mt-2 text-sm text-white/75 leading-relaxed">{isAr ? "تحدث مع أحد مستشارينا وسنجيبك، دون أي التزام." : "Talk to an advisor. We'll answer it, no commitment."}</p>
+          <p className="mt-2 text-sm text-white/75 leading-relaxed">{isAr ? "تحدث مع أحد مستشارينا وسنرد عليك." : "Talk to an advisor. We'll answer it, no commitment."}</p>
           <div className="mt-5 flex flex-col gap-2">
             <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-accent transition-colors">
               <Phone className="w-4 h-4" /> <span dir="ltr">{PHONE_DISPLAY}</span>

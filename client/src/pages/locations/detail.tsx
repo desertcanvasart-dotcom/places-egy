@@ -61,7 +61,7 @@ const LOC_AR = {
   types: (n: string) => `أنواع العقارات المتاحة في ${n}`,
   admin: "إداري",
   lookingTitle: (n: string) => `تبحث عن مكتب في ${n}؟`,
-  lookingText: "نعرف هذا السوق جيدًا. تحدث مع أحد مستشاري PLACES قبل أن تلتزم بأي شيء.",
+  lookingText: "نعرف هذا السوق جيدًا. تحدث مع أحد مستشاري PLACES قبل أن تتخذ قرارك.",
   speak: "تحدث مع مستشار من PLACES",
   title: (n: string) => `مكاتب إدارية في ${n} | المشروعات والأسعار | PLACES`,
 };

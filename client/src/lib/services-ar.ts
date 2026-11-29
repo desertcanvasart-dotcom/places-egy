@@ -276,7 +276,7 @@ export const RESALE_AR = {
   ] as QA[],
   faqLinks: ["rent-buy-resale", "pricing-value", "contracts-legal"],
   ctaTitle: "تشتري أو تبيع وحدة إعادة بيع؟",
-  ctaText: "احصل على صورة صادقة عن السوق قبل أن تلتزم بأي شيء.",
+  ctaText: "احصل على صورة واضحة عن السوق قبل أن تقرر.",
   schemaName: "إعادة بيع العقارات في مصر",
   schemaDescription:
     "اشترِ أو بِع وحدة سبق تداولها، مع صورة كاملة عن السوق للطرفين، وتسعير صادق، ومتابعة الصفقة من البداية للنهاية.",
