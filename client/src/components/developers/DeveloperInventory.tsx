@@ -61,10 +61,10 @@ export function DeveloperInventory({ slug }: { slug: string }) {
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mt-2">
                 {isAr
                   ? inv.count > 0
-                    ? `مكاتب ${inv.name} المتاحة (${inv.count})`
+                    ? `مكاتب ${inv.name} المتاحة`
                     : `مكاتب ${inv.name}`
                   : inv.count > 0
-                    ? `${inv.name} offices available (${inv.count})`
+                    ? `${inv.name} offices available`
                     : `${inv.name} offices`}
               </h2>
             </div>
@@ -73,7 +73,7 @@ export function DeveloperInventory({ slug }: { slug: string }) {
                 href={isAr ? L("/rent") : `/listings?developer=${slug}`}
                 className="hidden md:inline-flex items-center text-primary font-medium hover:text-accent transition-colors"
               >
-                {isAr ? "تصفح كل المكاتب المتاحة" : `See all ${inv.count} ${inv.name} units`} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
+                {isAr ? "تصفح كل المكاتب المتاحة" : `See all ${inv.name} units`} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
               </Link>
             )}
           </div>
@@ -91,7 +91,7 @@ export function DeveloperInventory({ slug }: { slug: string }) {
                   href={isAr ? L("/rent") : `/listings?developer=${slug}`}
                   className="md:hidden mt-6 flex w-full items-center justify-center rounded-full bg-primary text-white font-medium px-5 py-3 text-sm"
                 >
-                  {isAr ? "تصفح كل المكاتب المتاحة" : `See all ${inv.count} ${inv.name} units`} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
+                  {isAr ? "تصفح كل المكاتب المتاحة" : `See all ${inv.name} units`} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
                 </Link>
               )}
               {inv.landingLinks.length > 0 && (
@@ -129,7 +129,7 @@ export function DeveloperInventory({ slug }: { slug: string }) {
                           href={L(`/developers/${d.slug}`)}
                           className="inline-flex items-center min-h-11 rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-primary hover:border-accent hover:text-accent transition-colors"
                         >
-                          {d.name} ({d.count})
+                          {d.name}
                         </Link>
                       </li>
                     ))}

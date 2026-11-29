@@ -204,16 +204,15 @@ export interface LandingCopy {
 const list = (items: string[]) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
-/** Search results show ~60 characters of a title; drop the count when it doesn't fit. */
-function landingTitle(h1: string, count: number): string {
-  const full = `${h1} | ${count} Available | PLACES`;
-  return full.length <= 60 ? full : `${h1} | PLACES`;
+/** Page title: no listing counts (29 Nov: counts change daily and go stale). */
+function landingTitle(h1: string): string {
+  return `${h1} | PLACES`;
 }
 
-/** Meta description that fits Google's ~155-character snippet: count, sizes, typical price, next step. */
+/** Meta description that fits Google's ~155-character snippet: sizes, typical price, next step (no listing counts). */
 function landingDescription(dealSlug: DealSlug, locName: string, s: LandingStats): string {
   const rent = DEALS[dealSlug].tx === "rent";
-  const what = dealSlug === "income-property" ? "leased offices for sale" : rent ? "offices for rent" : "offices for sale";
+  const what = dealSlug === "income-property" ? "Leased offices for sale" : rent ? "Offices for rent" : "Offices for sale";
   const sizes = s.areaMin && s.areaMax ? `, ${fmt(s.areaMin)}–${fmt(s.areaMax)} m²` : "";
   const price = s.perSqm
     ? rent
@@ -222,9 +221,9 @@ function landingDescription(dealSlug: DealSlug, locName: string, s: LandingStats
     : "";
   const next = rent ? " Free tenant representation: book a viewing." : " Compare units and book a viewing.";
   const options = [
-    `${s.count} ${what} in ${locName}${sizes}.${price}${next}`,
-    `${s.count} ${what} in ${locName}${sizes}.${price}`,
-    `${s.count} ${what} in ${locName}.${price}`,
+    `${what} in ${locName}${sizes}.${price}${next}`,
+    `${what} in ${locName}${sizes}.${price}`,
+    `${what} in ${locName}.${price}`,
   ];
   return options.find((o) => o.length <= 155) ?? options[options.length - 1].slice(0, 155);
 }
@@ -297,7 +296,7 @@ export function landingCopy(dealSlug: DealSlug, loc: LandingLocation, s: Landing
     faqs.push({
       question: rent ? `How much does it cost to rent an office in ${loc.name}?` : `How much does an office cost in ${loc.name}?`,
       answer:
-        `Across the ${s.egpCount} EGP-priced ${rent ? "offices for rent" : "units"} in ${loc.name} listed on PLACES, the middle half are priced at EGP ` +
+        `Across the EGP-priced ${rent ? "offices for rent" : "units"} in ${loc.name} listed on PLACES, the middle half are priced at EGP ` +
         (rent
           ? `${fmt(roundNice(s.perSqm[0]))}–${fmt(roundNice(s.perSqm[2]))} ${perUnit}, so a ${example} m² office typically rents for about EGP ${fmtMoney(s.perSqm[0] * example)}–${fmtMoney(s.perSqm[2] * example)} a month.`
           : `${fmtMoney(s.perSqm[0])}–${fmtMoney(s.perSqm[2])} ${perUnit}, so a ${example} m² office typically costs about EGP ${fmtMoney(s.perSqm[0] * example)}–${fmtMoney(s.perSqm[2] * example)}.`) +
@@ -307,7 +306,7 @@ export function landingCopy(dealSlug: DealSlug, loc: LandingLocation, s: Landing
   if (s.sizeBands.length) {
     faqs.push({
       question: `What sizes of office space are available ${deal.label === "as income properties" ? "for sale" : deal.label} in ${loc.name}?`,
-      answer: `Units range ${sizes}: ${list(s.sizeBands.map(([b, n]) => `${n} ${b}`))}.`,
+      answer: `Units range ${sizes}, with options ${list(s.sizeBands.map(([b]) => b))}.`,
     });
   }
   if (s.projects.length) {
@@ -321,14 +320,14 @@ export function landingCopy(dealSlug: DealSlug, loc: LandingLocation, s: Landing
     if (small > 0) {
       faqs.push({
         question: `Are there small offices for rent in ${loc.name}?`,
-        answer: `Yes. ${small} of the offices for rent in ${loc.name} are under 100 m², suitable for small teams.${s.areaMin ? ` The smallest is ${fmt(s.areaMin)} m².` : ""}`,
+        answer: `Yes. Some of the offices for rent in ${loc.name} are under 100 m², suitable for small teams.${s.areaMin ? ` The smallest is ${fmt(s.areaMin)} m².` : ""}`,
       });
     }
     const furnished = s.conditions.find(([c]) => c === "furnished")?.[1] ?? 0;
     if (furnished > 0) {
       faqs.push({
         question: `Can I rent a furnished office in ${loc.name}?`,
-        answer: `Yes. ${furnished} of the offices for rent in ${loc.name} are offered furnished, ready to move into. Each listing shows its finishing level.`,
+        answer: `Yes. Some of the offices for rent in ${loc.name} are offered furnished, ready to move into. Each listing shows its finishing level.`,
       });
     }
   }
@@ -338,7 +337,7 @@ export function landingCopy(dealSlug: DealSlug, loc: LandingLocation, s: Landing
   });
 
   return {
-    title: landingTitle(h1, s.count),
+    title: landingTitle(h1),
     description: landingDescription(dealSlug, loc.name, s),
     h1,
     intro,
@@ -388,12 +387,12 @@ export function hubCopy(dealSlug: DealSlug, all: LandingListing[]): HubCopy {
   })
     .filter((a) => a.count > 0)
     .sort((a, b) => b.count - a.count);
-  const kind = dealSlug === "income-property" ? "leased offices for sale" : rent ? "offices for rent" : "offices for sale";
+  const kind = dealSlug === "income-property" ? "Leased offices for sale" : rent ? "Offices for rent" : "Offices for sale";
   const areaNames = areas.slice(0, 3).map((a) => a.loc.name);
   return {
     ...base,
     // Search snippets cut at ~155 characters.
-    description: `${rows.length} ${kind} across ${areas.length > 3 ? `${areaNames.join(", ")} and more` : list(areaNames)}. Compare prices per m², sizes and finishing${rent ? ", with free tenant representation" : ""}.`.slice(0, 155),
+    description: `${kind} across ${areas.length > 3 ? `${areaNames.join(", ")} and more` : list(areaNames)}. Compare prices per m², sizes and finishing${rent ? ", with free tenant representation" : ""}.`.slice(0, 155),
     areas,
     medianLabel: (m) => medianLabel(dealSlug, m),
   };

@@ -32,7 +32,7 @@ import {
 import { landingFaqTopics, type RelatedLink } from "../../client/src/lib/landing-related";
 import { TENANT_REP_PATH, tenantRepHtml } from "../../client/src/lib/tenant-rep-cta";
 import { arabicPath, hasArabicTwin, localHref } from "../../client/src/lib/i18n";
-import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, hubCopyAr, medianLabelAr, projectLineAr, unitsAr } from "../../client/src/lib/landing-pages-ar";
+import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, hubCopyAr, medianLabelAr, projectLineAr } from "../../client/src/lib/landing-pages-ar";
 import { arabicListingTitle, areaAr } from "../../client/src/lib/listing-text-ar";
 import { HOME_AR, SERVICES_AR } from "../../client/src/lib/home-ar";
 import { beforeGuidesAr } from "../../client/src/lib/guides-ar";
@@ -143,7 +143,7 @@ function landingNav(inventory: SeoListing[], heading = "Popular searches"): stri
   if (!pages.length) return "";
   return (
     `<h2>${esc(heading)}</h2><ul>` +
-    pages.map((p) => `<li><a href="${p.path}">${esc(DEALS[p.deal].heading(p.loc.name))}</a> (${p.count})</li>`).join("") +
+    pages.map((p) => `<li><a href="${p.path}">${esc(DEALS[p.deal].heading(p.loc.name))}</a></li>`).join("") +
     "</ul>"
   );
 }
@@ -219,12 +219,12 @@ export async function renderDealHub(dealSlug: string): Promise<string | null> {
       (deal === "rent" ? tenantRepHtml("rent", esc) : "") +
       `<h2>${esc(`${copy.h1} by area`)}</h2><ul>` +
       copy.areas
-        .map((a) => `<li><a href="${a.path}">${esc(DEALS[deal].heading(a.loc.name))}</a>: ${a.count} available${a.median ? `, ${esc(copy.medianLabel(a.median))}` : ""}</li>`)
+        .map((a) => `<li><a href="${a.path}">${esc(DEALS[deal].heading(a.loc.name))}</a>${a.median ? `: ${esc(copy.medianLabel(a.median))}` : ""}</li>`)
         .join("") +
       `</ul>` +
       `<h2>${esc(`Latest ${copy.h1.toLowerCase().replace(/ in cairo$/, "")}`)}</h2>` +
       listingLinks(rows.slice(0, 48)) +
-      `<p><a href="/listings">Browse all ${inventory.length} listings</a></p>` +
+      `<p><a href="/listings">Browse all listings</a></p>` +
       `<h2>${esc(`${copy.h1}: FAQs`)}</h2>` +
       copy.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("") +
       landingNav(inventory, "Other popular searches") +
@@ -262,7 +262,7 @@ export async function renderDealHubAr(dealSlug: string): Promise<string | null> 
       (deal === "rent" ? tenantRepHtml("rent", esc, "ar", ar(TENANT_REP_PATH)) : "") +
       `<h2>${esc(`${copy.h1} حسب المنطقة`)}</h2><ul>` +
       copy.areas
-        .map((a) => `<li><a href="${ar(a.path)}">${esc(dealHeadingAr(deal, a.name))}</a>: ${esc(unitsAr(deal, a.count))}${a.median ? `، ${esc(medianLabelAr(deal, a.median))}` : ""}</li>`)
+        .map((a) => `<li><a href="${ar(a.path)}">${esc(dealHeadingAr(deal, a.name))}</a>${a.median ? `: ${esc(medianLabelAr(deal, a.median))}` : ""}</li>`)
         .join("") +
       `</ul>` +
       `<h2>${esc(copy.listHeading)}</h2><ul>` +
@@ -351,7 +351,7 @@ function projectsHtml(deal: DealSlug, locName: string, rows: SeoListing[]): stri
   const what = deal === "rent" ? "offices for rent" : deal === "buy" ? "offices for sale" : "income properties";
   return (
     `<h2>${esc(`Projects with the most ${what} in ${locName}`)}</h2><ul>` +
-    projects.map((p) => `<li>${esc(p.name)}: ${p.count} available${p.median ? `, ${esc(medianLabel(deal, p.median))}` : ""}</li>`).join("") +
+    projects.map((p) => `<li>${esc(p.name)}${p.median ? `: ${esc(medianLabel(deal, p.median))}` : ""}</li>`).join("") +
     `</ul>`
   );
 }
@@ -373,7 +373,7 @@ export async function renderHome(): Promise<string> {
     `<h1>Find Your Office in Egypt</h1>` +
       `<p>Buy, lease, or resell administrative offices across Cairo's top districts: New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton and Maadi.</p>` +
       `<h2>Latest offices</h2>${listingLinks(latest)}` +
-      `<p><a href="/listings">Browse all ${inventory.length} listings</a></p>` +
+      `<p><a href="/listings">Browse all listings</a></p>` +
       `<h2>Our services</h2><ul>` +
       SERVICE_LINKS.map((sv) => `<li><a href="${sv.href}">${esc(sv.name)}</a>: ${esc(sv.desc)}</li>`).join("") +
       `</ul>` +
@@ -438,12 +438,12 @@ export async function renderListingsIndex(page: number): Promise<string | null> 
     page === 1
       ? {
           title: "Office Listings in Egypt — All Available Offices | PLACES",
-          description: `Browse ${inventory.length} administrative offices for rent and sale across New Cairo, Sheikh Zayed, 6th October, Maadi, Downtown and Sheraton.`,
+          description: `Browse administrative offices for rent and sale across New Cairo, Sheikh Zayed, 6th October, Maadi, Downtown and Sheraton.`,
           url: `${SITE}/listings`,
         }
       : {
-          title: `Office Listings in Egypt — Page ${page} of ${pages} | PLACES`,
-          description: `Office listings ${(page - 1) * PAGE_SIZE + 1}–${(page - 1) * PAGE_SIZE + rows.length} of ${inventory.length}: administrative offices for rent and sale in Egypt.`,
+          title: `Office Listings in Egypt — Page ${page} | PLACES`,
+          description: `Office listings, page ${page}: administrative offices for rent and sale in Egypt.`,
           url: `${SITE}/listings/page/${page}`,
         };
   return injectBody(
@@ -490,12 +490,12 @@ export async function renderLocation(slug: string): Promise<string | null> {
   const intro = prerenderInner(base) ?? `<h1>${esc(loc.h1)}</h1>`;
   const deals = DEALS_FOR_LOCATION(inventory, loc.displayName);
   const dealLinks = deals.length
-    ? `<ul>${deals.map((p) => `<li><a href="${p.path}">${esc(DEALS[p.deal].heading(loc.displayName))}</a> (${p.count})</li>`).join("")}</ul>`
+    ? `<ul>${deals.map((p) => `<li><a href="${p.path}">${esc(DEALS[p.deal].heading(loc.displayName))}</a></li>`).join("")}</ul>`
     : "";
   return injectBody(
     base,
     intro + dealLinks + locationGuide(loc) + tenantRepHtml("rent", esc) +
-      `<h2>Available offices in ${esc(loc.displayName)} (${rows.length})</h2>` + listingLinks(rows) + locationNav(),
+      `<h2>Available offices in ${esc(loc.displayName)}</h2>` + listingLinks(rows) + locationNav(),
   );
 }
 
@@ -532,7 +532,7 @@ export async function renderLocationAr(slug: string): Promise<string | null> {
   return injectBody(
     html,
     `<h1>${esc(a.h1)}</h1><p>${esc(a.subtitle)}</p>` +
-      (deals.length ? `<ul>${deals.map((p) => `<li><a href="${ar(p.path)}">${esc(dealHeadingAr(p.deal, place))}</a> (${p.count})</li>`).join("")}</ul>` : "") +
+      (deals.length ? `<ul>${deals.map((p) => `<li><a href="${ar(p.path)}">${esc(dealHeadingAr(p.deal, place))}</a></li>`).join("")}</ul>` : "") +
       `<h2>${esc(`عن ${place}`)}</h2><p>${emphasis(a.about)}</p>` +
       (a.highlights?.length ? `<h3>${esc(`${place} بنظرة سريعة`)}</h3><ul>${a.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "") +
       (a.projectsContext ? `<h2>${esc(`المشروعات الإدارية في ${place}`)}</h2><p>${esc(a.projectsContext)}</p>` : "") +
@@ -541,7 +541,7 @@ export async function renderLocationAr(slug: string): Promise<string | null> {
       card("للشركات", a.why.operators) +
       card("للمستثمرين", a.why.investors) +
       tenantRepHtml("rent", esc, "ar", ar(TENANT_REP_PATH)) +
-      `<h2>${esc(`الوحدات المتاحة في ${place} (${rows.length})`)}</h2><ul>` +
+      `<h2>${esc(`الوحدات المتاحة في ${place}`)}</h2><ul>` +
       rows.slice(0, 48).map((l) => `<li><a href="${l.path}">${esc(arabicListingTitle(l))}</a></li>`).join("") +
       `</ul><h2>المناطق</h2><ul>` +
       LOCATIONS.map((l) => `<li><a href="${ar(`/locations/${l.slug}`)}">${esc(`مكاتب في ${areaAr(l.slug)}`)}</a></li>`).join("") +
@@ -560,7 +560,7 @@ export async function renderDeveloperAr(slug: string): Promise<string | null> {
   const rows = developerRows(inventory, slug);
   const ar = (p: string) => localHref(p, "ar");
   const intro = prerenderInner(base) ?? "";
-  let units = `<h2>${esc(inv.count ? `مكاتب ${inv.name} المتاحة (${inv.count})` : `مكاتب ${inv.name}`)}</h2><p>${esc(inv.summary)}</p>`;
+  let units = `<h2>${esc(inv.count ? `مكاتب ${inv.name} المتاحة` : `مكاتب ${inv.name}`)}</h2><p>${esc(inv.summary)}</p>`;
   if (rows.length) {
     units += `<ul>${rows.slice(0, 48).map((l) => `<li><a href="${l.path}">${esc(arabicListingTitle(l))}</a></li>`).join("")}</ul>`;
     if (inv.landingLinks.length) units += `<ul>${inv.landingLinks.map((l) => `<li><a href="${ar(l.path)}">${esc(l.heading)}</a></li>`).join("")}</ul>`;
@@ -568,7 +568,7 @@ export async function renderDeveloperAr(slug: string): Promise<string | null> {
     units +=
       `<p><a href="${ar("/contact")}">${esc(`اسأل عن المتاح من ${inv.name}`)}</a></p>` +
       (inv.others.length
-        ? `<h3>مطورون لديهم مكاتب متاحة الآن</h3><ul>${inv.others.map((d) => `<li><a href="${ar(`/developers/${d.slug}`)}">${esc(d.name)}</a> (${d.count})</li>`).join("")}</ul>`
+        ? `<h3>مطورون لديهم مكاتب متاحة الآن</h3><ul>${inv.others.map((d) => `<li><a href="${ar(`/developers/${d.slug}`)}">${esc(d.name)}</a></li>`).join("")}</ul>`
         : "");
   }
   const ownFaq = DEVELOPERS_WITH_OWN_FAQ.has(slug);
@@ -585,7 +585,7 @@ export async function renderDeveloper(slug: string): Promise<string | null> {
   const rows = developerRows(inventory, slug);
   const intro = prerenderInner(base) ?? "";
 
-  let units = `<h2>${esc(inv.count ? `${inv.name} offices available (${inv.count})` : `${inv.name} offices`)}</h2><p>${esc(inv.summary)}</p>`;
+  let units = `<h2>${esc(inv.count ? `${inv.name} offices available` : `${inv.name} offices`)}</h2><p>${esc(inv.summary)}</p>`;
   if (rows.length) {
     units += listingLinks(rows);
     if (inv.landingLinks.length) {
@@ -596,7 +596,7 @@ export async function renderDeveloper(slug: string): Promise<string | null> {
     units +=
       `<p><a href="/contact">Ask about ${esc(inv.name)} availability</a></p>` +
       (others.length
-        ? `<h3>Developers with offices available now</h3><ul>${others.map((d) => `<li><a href="/developers/${d.slug}">${esc(d.name)}</a> (${d.count})</li>`).join("")}</ul>`
+        ? `<h3>Developers with offices available now</h3><ul>${others.map((d) => `<li><a href="/developers/${d.slug}">${esc(d.name)}</a></li>`).join("")}</ul>`
         : "");
   }
 

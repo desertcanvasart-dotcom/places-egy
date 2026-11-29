@@ -33,7 +33,7 @@ import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { ListingCardAr } from "@/components/listings/ListingCardAr";
 import { arabicPath, englishPath, langOfPath, localHref } from "@/lib/i18n";
 import { areaAr } from "@/lib/listing-text-ar";
-import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, medianLabelAr, projectLineAr, unitsAr } from "@/lib/landing-pages-ar";
+import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, kindAr, medianLabelAr, projectLineAr } from "@/lib/landing-pages-ar";
 
 const SITE = "https://places-egy.com";
 const BATCH = 24;
@@ -114,7 +114,7 @@ export default function LandingPage() {
         send: "أرسل طلبك",
         promiseFallback: "الأسعار في صفحة كل وحدة.",
         points: ["قارن المشروعات والأسعار", "احجز معاينة لأي مكتب", dealSlug === "rent" ? "وسيط عقاري مجاني للشركات" : "استشارة قبل الشراء"],
-        more: (n: number) => `عرض المزيد (متبقي ${n})`,
+        more: (_n: number) => "عرض المزيد",
         projects: `أكثر المشروعات بها ${txWordAr} في ${areaName}`,
         faqs: `أسئلة شائعة: ${h1}`,
         explore: `اكتشف المزيد في ${areaName}`,
@@ -153,9 +153,9 @@ export default function LandingPage() {
         imageAlt={isAr ? h1 : areaPhoto(loc.slug).alt}
         promise={
           T
-            ? { title: rows.length ? unitsAr(dealSlug, rows.length) : h1, text: heroMedian ? `${heroMedian}.` : T.promiseFallback }
+            ? { title: rows.length ? kindAr(dealSlug) : h1, text: heroMedian ? `${heroMedian}.` : T.promiseFallback }
             : {
-                title: rows.length ? `${rows.length} ${dealSlug === "income-property" ? "income properties" : `offices ${deal.label}`}` : deal.heading(loc.name),
+                title: rows.length ? (dealSlug === "income-property" ? "Income properties" : `Offices ${deal.label}`) : deal.heading(loc.name),
                 text: heroMedian ? `${heroMedian.charAt(0).toUpperCase()}${heroMedian.slice(1)}.` : `Prices on each listing.`,
               }
         }
@@ -211,7 +211,7 @@ export default function LandingPage() {
               {shown < rows.length && (
                 <div className="mt-10 flex justify-center">
                   <Button variant="outline" className="bg-white rounded-full px-8" onClick={() => setShown((n) => n + BATCH)}>
-                    {T ? T.more(rows.length - shown) : `Show more (${rows.length - shown} left)`}
+                    {T ? T.more(rows.length - shown) : "Show more"}
                   </Button>
                 </div>
               )}
@@ -244,7 +244,7 @@ export default function LandingPage() {
                   />
                   <span className="relative block text-lg font-serif font-bold text-primary" dir="auto">{p.name}</span>
                   <span className="relative block mt-1 text-sm text-muted-foreground">
-                    {isAr ? projectLineAr(dealSlug, p.count, p.median) : `${p.count} available${p.median ? ` · ${medianLabel(dealSlug, p.median)}` : ""}`}
+                    {isAr ? projectLineAr(dealSlug, p.count, p.median) : p.median ? `${medianLabel(dealSlug, p.median).charAt(0).toUpperCase()}${medianLabel(dealSlug, p.median).slice(1)}` : "Units available"}
                   </span>
                 </li>
               ))}
@@ -301,7 +301,7 @@ export default function LandingPage() {
                   <li key={p.path}>
                     <Link href={L(p.path)} className="group flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 text-base font-semibold text-primary hover:text-accent transition-colors">
                       <span>
-                        {isAr ? dealHeadingAr(p.deal, areaName) : DEALS[p.deal].heading(loc.name)} <span className="font-normal text-muted-foreground">({p.count})</span>
+                        {isAr ? dealHeadingAr(p.deal, areaName) : DEALS[p.deal].heading(loc.name)}
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden />
                     </Link>

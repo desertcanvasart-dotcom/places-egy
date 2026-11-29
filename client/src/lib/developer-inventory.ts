@@ -76,10 +76,11 @@ export function developerInventory(slug: string, all: DeveloperListing[]): Devel
   const income = by("income-property");
   const sizes = (s: DealSummary) => (s.areaMin ? ` from ${fmt(s.areaMin)} to ${fmt(s.areaMax)} m²` : "");
 
+  // No listing counts in visible copy (29 Nov): they change daily.
   const parts: string[] = [];
-  if (rent.count) parts.push(`${rent.count} office${rent.count === 1 ? "" : "s"} for rent`);
-  if (sale.count) parts.push(`${sale.count} for sale`);
-  if (income.count) parts.push(`${income.count} income propert${income.count === 1 ? "y" : "ies"}`);
+  if (rent.count) parts.push("offices for rent");
+  if (sale.count) parts.push(rent.count ? "units for sale" : "offices for sale");
+  if (income.count) parts.push("leased income properties");
   const allLocations = summarise(rows).locations;
   const summary = rows.length
     ? `PLACES currently lists ${list(parts)} in ${name} projects${allLocations.length ? `, in ${list(allLocations)}` : ""}. Every unit below is available now; book a viewing on any listing or ask us for a shortlist.`
@@ -102,17 +103,17 @@ export function developerInventory(slug: string, all: DeveloperListing[]): Devel
     faqs.push({
       question: `Are there ${name} offices for rent?`,
       answer:
-        `Yes. PLACES currently lists ${rent.count} ${name} office${rent.count === 1 ? "" : "s"} for rent${rent.locations.length ? ` in ${list(rent.locations)}` : ""},${sizes(rent)}.` +
+        `Yes. PLACES lists ${name} offices for rent${rent.locations.length ? ` in ${list(rent.locations)}` : ""}${sizes(rent) ? `,${sizes(rent)}` : ""}.` +
         (rent.medianPerSqm ? ` The median asking rent is about EGP ${fmt(round(rent.medianPerSqm))} per m² per month.` : ""),
     });
   }
   if (sale.count || income.count) {
-    const n = sale.count + income.count;
     const s = summarise(rows.filter((r) => r.transaction_type === "sale" || r.transaction_type === "income-property"));
     faqs.push({
       question: `Can I buy an office in a ${name} project?`,
       answer:
-        `Yes. PLACES currently lists ${n} ${name} unit${n === 1 ? "" : "s"} for sale${income.count ? ` (${income.count} already leased, as income properties)` : ""}${s.locations.length ? ` in ${list(s.locations)}` : ""},${sizes(s)}.` +
+        `Yes. PLACES lists ${name} units for sale${s.locations.length ? ` in ${list(s.locations)}` : ""}${sizes(s) ? `,${sizes(s)}` : ""}.` +
+        (income.count ? " Some are already leased, so they come with rental income." : "") +
         (s.medianPerSqm ? ` The median asking price is about EGP ${fmt(round(s.medianPerSqm))} per m².` : ""),
     });
   }

@@ -319,9 +319,9 @@ export default function ListingsPage() {
     filters.transactionType === "Rent" ? "offices for rent"
     : filters.transactionType === "Sale" ? "offices for sale"
     : filters.transactionType === "Income Property" ? "income properties"
-    : "offices";
-  const count = sortedListings.length;
-  const headlineNoun = count === 1 ? dealPhrase.replace(/^offices/, "office").replace(/^income properties/, "income property") : dealPhrase;
+    : "offices for rent and sale";
+  // No result count in the heading (29 Nov).
+  const headlineNoun = dealPhrase;
 
   return (
     <div className="min-h-screen flex flex-col bg-muted font-sans">
@@ -358,10 +358,7 @@ export default function ListingsPage() {
               {isLoading ? (
                 <span className="text-3xl md:text-5xl font-bold">Offices in Cairo</span>
               ) : (
-                <>
-                  <span className="text-4xl md:text-6xl font-bold">{count.toLocaleString()}</span>{" "}
-                  <span className="text-2xl md:text-4xl text-primary/60">{headlineNoun} found</span>
-                </>
+                <span className="text-3xl md:text-5xl font-bold">{headlineNoun.charAt(0).toUpperCase()}{headlineNoun.slice(1)}</span>
               )}
             </h1>
             <p className="mt-2 text-sm md:text-base text-muted-foreground">

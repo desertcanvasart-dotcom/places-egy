@@ -16,7 +16,7 @@ import { RequirementsTrigger } from "@/components/RequirementsForm";
 import NotFound from "@/pages/not-found";
 import { ListingCardAr } from "@/components/listings/ListingCardAr";
 import { englishPath, langOfPath, localHref, arabicPath } from "@/lib/i18n";
-import { CAIRO_AR, dealHeadingAr, hubCopyAr, medianFigureAr, medianLabelAr, unitsAr } from "@/lib/landing-pages-ar";
+import { CAIRO_AR, dealHeadingAr, hubCopyAr, kindAr, medianFigureAr, medianLabelAr } from "@/lib/landing-pages-ar";
 
 const SITE = "https://places-egy.com";
 const BATCH = 24;
@@ -64,14 +64,12 @@ export default function DealHubPage() {
   const rentDeal = DEALS[dealSlug]?.tx === "rent";
   const heroStats: Array<{ label: string; value: string | null }> = isAr
     ? [
-        { label: dealSlug === "income-property" ? "عقارات مدرة للدخل متاحة" : rentDeal ? "مكاتب إدارية للإيجار" : "مكاتب إدارية للبيع", value: stats ? stats.count.toLocaleString("en-US") : null },
         // Arabic number agreement: 1 منطقة، 2 منطقتا، 3–10 مناطق، 11+ منطقة.
         { label: !copy ? "مناطق أعمال" : copy.areas.length === 2 ? "منطقتا أعمال" : copy.areas.length >= 3 && copy.areas.length <= 10 ? "مناطق أعمال" : "منطقة أعمال", value: copy ? String(copy.areas.length) : null },
         { label: rentDeal ? "متوسط إيجار المتر شهريًا (ج.م)" : "متوسط سعر المتر (ج.م)", value: stats?.perSqm ? medianFigureAr(dealSlug, stats.perSqm[1]) : stats ? "—" : null },
         { label: "المساحات المتاحة (م²)", value: stats && stats.areaMin && stats.areaMax ? `${stats.areaMin.toLocaleString("en-US")}–${stats.areaMax.toLocaleString("en-US")}` : stats ? "—" : null },
       ]
     : [
-    { label: dealSlug === "income-property" ? "income properties available" : `offices ${deal?.label ?? ""}`, value: stats ? stats.count.toLocaleString("en-US") : null },
     { label: copy?.areas.length === 1 ? "business district" : "business districts", value: copy ? String(copy.areas.length) : null },
     // Figures only in the big type (units go in the label) so nothing wraps.
     {
@@ -95,7 +93,7 @@ export default function DealHubPage() {
         market: "السوق الآن",
         byArea: `${heading} حسب المنطقة`,
         pricesOnListing: "السعر في صفحة كل وحدة",
-        more: (n: number) => `عرض المزيد (متبقي ${n})`,
+        more: (_n: number) => "عرض المزيد",
         faqs: `أسئلة شائعة: ${heading}`,
         moreOffices: "مكاتب أخرى في القاهرة",
         allListings: "كل المكاتب المتاحة",
@@ -147,7 +145,7 @@ export default function DealHubPage() {
             <h2 className="text-xl md:text-2xl font-serif font-bold text-white">{T ? T.market : "The market right now"}</h2>
             <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-8">
               {heroStats.map((st) => (
-                <div key={st.label} className="flex flex-col-reverse justify-end gap-1">
+                <div key={st.label} className="flex flex-col-reverse justify-end gap-1 last:col-span-2">
                   <dt className="text-sm text-white/65 leading-snug">{st.label}</dt>
                   <dd className="font-serif text-3xl md:text-[2.6rem] font-bold leading-none tracking-[-0.03em] text-white whitespace-nowrap">
                     {/* Digits read left to right ("30–9,000") but the figure sits on
@@ -190,7 +188,7 @@ export default function DealHubPage() {
                       <ArrowRight className="mt-1 h-4 w-4 md:h-5 md:w-5 shrink-0 text-accent transition-transform rotate-180 group-hover:-translate-x-1" aria-hidden />
                     </span>
                     <span className="relative flex flex-col gap-0.5">
-                      <span className="text-sm md:text-base font-semibold text-primary">{unitsAr(dealSlug, a.count)}</span>
+                      <span className="text-sm md:text-base font-semibold text-primary">{kindAr(dealSlug)}</span>
                       <span className="text-xs md:text-sm text-primary/70">{a.median ? medianLabelAr(dealSlug, a.median) : T?.pricesOnListing}</span>
                     </span>
                   </Link>
@@ -202,11 +200,8 @@ export default function DealHubPage() {
               {copy.areas.map((a) => {
                 const photo = areaPhoto(a.loc.slug);
                 const rent = DEALS[dealSlug].tx === "rent";
-                // "749 offices for rent" / "12 offices for sale" / "3 income properties"
-                const kindLabel = (n: number) =>
-                  dealSlug === "income-property"
-                    ? n === 1 ? "income property" : "income properties"
-                    : `${n === 1 ? "office" : "offices"} ${deal.label}`;
+                // "Offices for rent" / "Income properties": no counts (29 Nov).
+                const kindLabel = dealSlug === "income-property" ? "Income properties" : `Offices ${deal.label}`;
                 return (
                   <li key={a.loc.slug} className="flex">
                     {/* Slim card, faded area photo behind the text (same style as the
@@ -229,7 +224,7 @@ export default function DealHubPage() {
                       </span>
                       <span className="relative flex flex-col gap-0.5">
                         <span className="text-sm md:text-base font-semibold text-primary">
-                          {a.count} {kindLabel(a.count)}
+                          {kindLabel}
                         </span>
                         <span className="text-xs md:text-sm text-primary/70">
                           {a.median ? `Median ${medianFigure(dealSlug, a.median)} / m²${rent ? " / month" : ""}` : "Prices on each listing"}
@@ -290,7 +285,7 @@ export default function DealHubPage() {
               {shown < rows.length && (
                 <div className="mt-10 flex justify-center">
                   <Button variant="outline" className="bg-white rounded-full px-8" onClick={() => setShown((n) => n + BATCH)}>
-                    {T ? T.more(rows.length - shown) : `Show more (${rows.length - shown} left)`}
+                    {T ? T.more(rows.length - shown) : "Show more"}
                   </Button>
                 </div>
               )}

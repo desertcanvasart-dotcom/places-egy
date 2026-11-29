@@ -378,7 +378,7 @@ export default function LocationDetail() {
                 href={activeTab.href}
                 className="hidden md:inline-flex items-center text-primary font-medium hover:text-accent transition-colors"
               >
-                {activeTab.linkText} ({activeTab.count}) <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
+                {activeTab.linkText} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
               </Link>
             </div>
             {unitTabs.length > 1 && (
@@ -396,7 +396,7 @@ export default function LocationDetail() {
                         : "bg-white text-foreground/70 border-border hover:border-accent hover:text-accent"
                     }`}
                   >
-                    {t.label} ({t.count})
+                    {t.label}
                   </button>
                 ))}
               </div>
@@ -410,7 +410,7 @@ export default function LocationDetail() {
               href={activeTab.href}
               className="md:hidden mt-6 flex w-full items-center justify-center rounded-full bg-primary text-white font-medium px-5 py-3 text-sm"
             >
-              {activeTab.linkText} ({activeTab.count}) <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
+              {activeTab.linkText} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
             </Link>
           </div>
         </section>

@@ -631,7 +631,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                   href={landingPage.path}
                   className="inline-flex items-center text-sm font-medium text-primary hover:text-accent transition-colors"
                 >
-                  See all {DEALS[landingPage.deal].heading(landingPage.loc.name)} ({landingPage.count})
+                  See all {DEALS[landingPage.deal].heading(landingPage.loc.name)}
                   <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
                 </Link>
               ) : (
