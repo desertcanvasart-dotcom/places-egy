@@ -92,6 +92,14 @@ export function emailImageUrl(supabaseUrl: string): string {
 // auto-reply includes a real download button; when unset (or set to the
 // placeholder), the auto-reply politely says an advisor will send within 24h.
 const MARKET_REPORT_URL = process.env.MARKET_REPORT_URL ?? null;
+// Arabic edition (29 Nov): same bucket, "-ar" file name, built by the same
+// monthly job. MARKET_REPORT_URL_AR overrides; otherwise derived from the
+// English URL.
+const MARKET_REPORT_URL_AR =
+  process.env.MARKET_REPORT_URL_AR ??
+  (MARKET_REPORT_URL && MARKET_REPORT_URL.includes("cairo-office-market-report-2026.pdf")
+    ? MARKET_REPORT_URL.replace("cairo-office-market-report-2026.pdf", "cairo-office-market-report-2026-ar.pdf")
+    : null);
 
 // The Cairo Developer Price Survey PDF lives in Supabase Storage (public
 // bucket 'developer-survey'). We hardcode the public URL as a fallback so
@@ -633,15 +641,17 @@ export async function sendMarketReportReply(opts: {
   const isAr = lang === "ar";
   const first = firstNameOf(opts.toName);
   const monthYear = new Date().toLocaleDateString(
-    isAr ? "ar-EG" : "en-GB",
-    { month: "long", year: "numeric" },
+    isAr ? "ar-EG-u-nu-latn" : "en-GB",
+    { month: "long", year: "numeric", timeZone: "Africa/Cairo" },
   );
+  // Arabic sign-ups get the Arabic PDF (falls back to the English one).
+  const reportUrl = (isAr && MARKET_REPORT_URL_AR) || MARKET_REPORT_URL;
 
-  const downloadPdfUrl = MARKET_REPORT_URL
-    ? `${MARKET_REPORT_URL}${MARKET_REPORT_URL.includes("?") ? "&" : "?"}utm_source=places-egy.com&utm_medium=email&utm_campaign=email_market_report&utm_content=download_pdf`
+  const downloadPdfUrl = reportUrl
+    ? `${reportUrl}${reportUrl.includes("?") ? "&" : "?"}utm_source=places-egy.com&utm_medium=email&utm_campaign=email_market_report&utm_content=download_pdf`
     : "";
 
-  const downloadHero = MARKET_REPORT_URL
+  const downloadHero = reportUrl
     ? `
       <div style="margin:0 0 28px 0; padding:28px 24px; background:linear-gradient(135deg,#171717 0%,#2A2A2A 100%); border-radius:14px; text-align:center;">
         <p style="margin:0 0 10px 0; font-size:11px; font-weight:700; color:#E11D48; text-transform:uppercase; letter-spacing:3px;">

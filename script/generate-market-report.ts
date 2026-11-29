@@ -10,7 +10,7 @@ import { join } from "path";
 //   → outputs to dist/cairo-office-market-report-2026.pdf
 //   → uploads to Supabase Storage bucket `market-reports` (public URL stable)
 
-const BRAND = {
+export const BRAND = {
   primary: "#171717",
   primarySoft: "#2A2A2A",
   accent: "#E11D48",
@@ -29,7 +29,7 @@ const BRAND = {
   },
 } as const;
 
-type Listing = {
+export type Listing = {
   id: number;
   title: string;
   location: string | null;
@@ -46,7 +46,7 @@ type Listing = {
 // "Cairo office rents jump 20% as demand outpaces supply of Grade A space"
 // (Jul 2026); Sands of Wealth Cairo Rents 2026; Cairo Global Property Guide
 // Rental Yields Q2 2026; IWG regional flexible-office growth data 2025-2026.
-type DistrictResearch = {
+export type DistrictResearch = {
   slug: string;
   name: string;
   positioning: string;
@@ -58,7 +58,7 @@ type DistrictResearch = {
   demandDrivers: string;
 };
 
-const DISTRICT_RESEARCH: DistrictResearch[] = [
+export const DISTRICT_RESEARCH: DistrictResearch[] = [
   {
     slug: "New Cairo",
     name: "New Cairo (incl. Fifth Settlement)",
@@ -151,7 +151,7 @@ const DISTRICT_RESEARCH: DistrictResearch[] = [
   },
 ];
 
-const CITYWIDE = {
+export const CITYWIDE = {
   totalStockSqm: 2_800_000, // JLL Q1 2026
   vacancyPct: 9,
   primeRentGrowthYoyPct: 1.8, // JLL — USD terms
@@ -179,7 +179,7 @@ const SERVICE_ROLE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.VITE_SUPABASE_ANON_KEY!;
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
 
-async function fetchListings(): Promise<Listing[]> {
+export async function fetchListings(): Promise<Listing[]> {
   const { data, error } = await supabase
     .from("listings")
     .select(
@@ -189,7 +189,7 @@ async function fetchListings(): Promise<Listing[]> {
   return (data ?? []) as Listing[];
 }
 
-function normalizeLoc(loc: string | null): string {
+export function normalizeLoc(loc: string | null): string {
   if (!loc) return "";
   const s = loc.trim().toLowerCase();
   if (s.includes("new cairo") || s === "new-cairo") return "New Cairo";
@@ -201,7 +201,7 @@ function normalizeLoc(loc: string | null): string {
   return loc.trim();
 }
 
-function formatEGP(n: number): string {
+export function formatEGP(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000) return `${Math.round(n / 1_000)}K`;
   return `${Math.round(n)}`;
@@ -211,6 +211,8 @@ function formatCurrency(n: number, currency: "EGP" | "USD" = "EGP"): string {
   return `${formatEGP(n)} ${currency}`;
 }
 
+// Light text on the dark cover/CTA uses solid greys: pdfkit misreads
+// "#RRGGBBAA" colours (they printed green), and opacity would carry over.
 // ── PDF helpers ────────────────────────────────────────────────────────────
 type Doc = PDFKit.PDFDocument;
 
@@ -222,7 +224,7 @@ function drawCover(doc: Doc, monthYear: string) {
   doc.rect(0, 0, doc.page.width, doc.page.height).fill(BRAND.primary);
   doc.fillColor(BRAND.accent).fontSize(11).font("Helvetica-Bold");
   doc.text("PLACES", 48, 60, { characterSpacing: 3 });
-  doc.fillColor("#FFFFFF80").fontSize(10).font("Helvetica");
+  doc.fillColor("#8B8B8B").fontSize(10).font("Helvetica");
   doc.text("Egypt's specialized office real estate partner", 48, 78);
 
   doc.fillColor(BRAND.accent).fontSize(11).font("Helvetica-Bold");
@@ -235,7 +237,7 @@ function drawCover(doc: Doc, monthYear: string) {
   doc.text("Market Report", 48, doc.y, { width: pageWidth(doc) });
 
   doc.moveDown(1);
-  doc.fillColor("#FFFFFFB0").fontSize(14).font("Helvetica");
+  doc.fillColor("#B7B7B7").fontSize(14).font("Helvetica");
   doc.text(
     "Data-driven benchmarks on pricing, supply, and yields across Cairo's six most active administrative office districts.",
     48,
@@ -243,7 +245,7 @@ function drawCover(doc: Doc, monthYear: string) {
     { width: pageWidth(doc), lineGap: 6 },
   );
 
-  doc.fillColor("#FFFFFF60").fontSize(9).font("Helvetica");
+  doc.fillColor("#6F6F6F").fontSize(9).font("Helvetica");
   doc.text(
     `Prepared by the PLACES advisory team · ${monthYear} · places-egy.com`,
     48,
@@ -368,9 +370,12 @@ export async function buildPdf(): Promise<Buffer> {
     (l) => l.transaction_type?.toLowerCase() === "sale",
   ).length;
 
+  // Cairo time: the monthly job runs at 00:05 Cairo on the 1st, which is
+  // still the previous month in UTC (the November report said "October").
   const monthYear = new Date().toLocaleDateString("en-GB", {
     month: "long",
     year: "numeric",
+    timeZone: "Africa/Cairo",
   });
 
   const doc = new PDFDocument({
@@ -770,7 +775,7 @@ export async function buildPdf(): Promise<Buffer> {
   doc.text("Book a 15-minute call", 72, ctaY + 45, {
     width: pageWidth(doc) - 48,
   });
-  doc.fillColor("#FFFFFFAA").fontSize(11).font("Helvetica");
+  doc.fillColor("#B2B2B2").fontSize(11).font("Helvetica");
   doc.text(
     "A PLACES advisor will walk you through the districts and price bands you care about most — no pressure, no pitch.",
     72,
@@ -897,6 +902,25 @@ async function main() {
   const { data: pub } = supabase.storage.from(bucket).getPublicUrl(filename);
   console.log("\n✅ Done. Public URL:\n");
   console.log(`  ${pub.publicUrl}\n`);
+
+  // Arabic edition (29 Nov), same bucket.
+  const { AR_REPORT_FILENAME, buildPdfAr } = await import("./generate-market-report-ar");
+  const arBuffer = await buildPdfAr();
+  try {
+    writeFileSync(join("dist", AR_REPORT_FILENAME), arBuffer);
+  } catch (err) {
+    console.warn("[market-report] local Arabic write skipped:", err);
+  }
+  const { error: arErr } = await supabase.storage.from(bucket).upload(AR_REPORT_FILENAME, arBuffer, {
+    contentType: "application/pdf",
+    cacheControl: "3600",
+    upsert: true,
+  });
+  if (arErr) {
+    console.error("[market-report] Arabic upload failed:", arErr.message);
+    process.exit(1);
+  }
+  console.log(`  ${supabase.storage.from(bucket).getPublicUrl(AR_REPORT_FILENAME).data.publicUrl}\n`);
 }
 
 // Only run main() when this file is invoked directly (via npm script /

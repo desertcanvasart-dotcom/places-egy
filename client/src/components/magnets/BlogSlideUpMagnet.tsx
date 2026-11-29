@@ -44,7 +44,7 @@ function isSuppressed(): boolean {
   }
 }
 
-// Popup text in both languages (29 Nov). The report PDF itself is English.
+// Popup text in both languages (29 Nov). Arabic sign-ups get the Arabic PDF.
 const RT = {
   en: {
     close: "Close",
@@ -63,7 +63,7 @@ const RT = {
     badgeOpen: "مجاني · PDF · 2026",
     badge: "تقرير مجاني · 2026",
     title: "تقرير سوق المكاتب في القاهرة",
-    sub: "الأسعار والمعروض والعائد الإيجاري، يصلك على بريدك الإلكتروني (التقرير باللغة الإنجليزية).",
+    sub: "الأسعار والمعروض والعائد الإيجاري، يصلك على بريدك الإلكتروني.",
     cta: "احصل عليه مجانًا",
     submit: "أرسل لي التقرير",
     successTitle: "تم تسجيل طلبك.",

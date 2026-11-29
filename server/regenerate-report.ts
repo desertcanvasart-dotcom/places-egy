@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { createClient } from "@supabase/supabase-js";
 import { timingSafeEqual } from "crypto";
 import { buildPdf } from "../script/generate-market-report";
+import { AR_REPORT_FILENAME, buildPdfAr } from "../script/generate-market-report-ar";
 
 // POST /api/admin/regenerate-market-report
 //
@@ -71,6 +72,20 @@ export async function regenerateMarketReportHandler(
       res.status(500).json({ message: `Upload failed: ${error.message}` });
       return;
     }
+    // Arabic edition (29 Nov). A failure here never blocks the English report.
+    let arabic: { ok: boolean; sizeKb?: number; message?: string };
+    try {
+      const arBuffer = await buildPdfAr();
+      const { error: arErr } = await supabase.storage.from(bucket).upload(AR_REPORT_FILENAME, arBuffer, {
+        contentType: "application/pdf",
+        cacheControl: "3600",
+        upsert: true,
+      });
+      arabic = arErr ? { ok: false, message: arErr.message } : { ok: true, sizeKb: Math.round(arBuffer.length / 1024) };
+    } catch (err) {
+      arabic = { ok: false, message: (err as Error).message };
+    }
+    if (!arabic.ok) console.error("[cron] Arabic report failed:", arabic.message);
     const elapsed = Date.now() - started;
     console.log(
       `[cron] regenerated market report (${(buffer.length / 1024).toFixed(1)} KB) in ${elapsed}ms`,
@@ -82,6 +97,7 @@ export async function regenerateMarketReportHandler(
       filename,
       bucket,
       generatedAt: new Date().toISOString(),
+      arabic: { ...arabic, filename: AR_REPORT_FILENAME },
     });
   } catch (err) {
     console.error("[cron] regenerate failed:", err);

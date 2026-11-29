@@ -8,8 +8,8 @@ import { FileText, BarChart3, MapPin, Building2 } from "lucide-react";
 import { useLang } from "@/lib/ui-text";
 import { AR_PAGE_META } from "@/lib/page-meta";
 
-// Arabic twin /ar/resources/market-report (29 Nov). The PDF itself is English
-// for now, and the page says so.
+// Arabic twin /ar/resources/market-report (29 Nov). Arabic sign-ups get the
+// Arabic edition of the PDF (script/generate-market-report-ar.ts).
 const MR_AR = {
   home: "الرئيسية",
   crumb: "تقرير السوق",
@@ -20,7 +20,7 @@ const MR_AR = {
     { title: "أسعار مرجعية حسب المنطقة", text: "أسعار البيع والإيجار للمتر في التجمع الخامس والشيخ زايد و6 أكتوبر ووسط البلد وشيراتون والمعادي." },
     { title: "المعروض القادم", text: "المشروعات التي تُسلَّم في 2026-2027 وكيف يغير ذلك المتاح في منطقتك المستهدفة." },
     { title: "أين تتجه الاستثمارات الذكية", text: "تحليل العوائد ومعدلات الاستيعاب، وقائمة قصيرة بالمناطق التي يتابعها مستشارونا هذا العام." },
-    { title: "تقرير PDF من 12 صفحة", text: "يصلك على بريدك الإلكتروني فور التسجيل. التقرير متاح حاليًا باللغة الإنجليزية." },
+    { title: "تقرير PDF من 12 صفحة", text: "يصلك على بريدك الإلكتروني باللغة العربية فور التسجيل." },
   ],
   formTitle: "احصل على التقرير",
   formText: "أدخل بياناتك وسنرسله إلى بريدك الإلكتروني خلال دقائق.",
