@@ -77,7 +77,9 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
 
   return (
     <header className={cn(
-      "fixed top-0 z-50 w-full transition-all duration-500 text-white",
+      "fixed top-0 w-full transition-all duration-500 text-white",
+      // Open phone menu sits above the corner popups (also z-50).
+      isMobileMenuOpen ? "z-[60]" : "z-50",
       useSolid
         ? "bg-primary/95 backdrop-blur-lg border-b border-white/5 shadow-sm shadow-primary/5"
         : "bg-transparent border-b border-transparent"
@@ -203,7 +205,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             <button
               onClick={() => toggleSection("properties")}
               className={cn(
-                "w-full flex items-center justify-between text-lg font-medium py-3 px-3 -mx-3 rounded-md transition-colors hover:text-accent",
+                "w-[calc(100%+1.5rem)] flex items-center justify-between text-lg font-medium py-3 px-3 -mx-3 rounded-md transition-colors hover:text-accent",
                 openMobileSection === "properties" ? "text-accent bg-white/5" : "text-white",
               )}
             >
@@ -250,7 +252,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             <button
               onClick={() => toggleSection("services")}
               className={cn(
-                "w-full flex items-center justify-between text-lg font-medium py-3 px-3 -mx-3 rounded-md transition-colors hover:text-accent",
+                "w-[calc(100%+1.5rem)] flex items-center justify-between text-lg font-medium py-3 px-3 -mx-3 rounded-md transition-colors hover:text-accent",
                 openMobileSection === "services" ? "text-accent bg-white/5" : "text-white",
               )}
             >
@@ -276,7 +278,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             <button
               onClick={() => toggleSection("resources")}
               className={cn(
-                "w-full flex items-center justify-between text-lg font-medium py-3 px-3 -mx-3 rounded-md transition-colors hover:text-accent",
+                "w-[calc(100%+1.5rem)] flex items-center justify-between text-lg font-medium py-3 px-3 -mx-3 rounded-md transition-colors hover:text-accent",
                 openMobileSection === "resources" ? "text-accent bg-white/5" : "text-white",
               )}
             >
