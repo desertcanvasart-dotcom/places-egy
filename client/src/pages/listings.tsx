@@ -16,7 +16,7 @@ import { formatEgpShort, priceInEgp, useUsdEgpRate } from "@/lib/currency";
 import { DEVELOPER_DISPLAY_NAMES } from "@/lib/projects";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
-import { listingUrl } from "@/lib/listings";
+import { LISTINGS_RETRY, LISTING_BROWSE_FIELDS, listingUrl } from "@/lib/listings";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/lib/ui-text";
 import { hasArabicTwin } from "@/lib/i18n";
@@ -148,10 +148,11 @@ export default function ListingsPage() {
     // so navigating away and back is instant.
     staleTime: 60 * 1000,
     gcTime: 5 * 60 * 1000,
+    ...LISTINGS_RETRY,
     queryFn: async () => {
       const { data, error } = await supabase
         .from<Listing>("listings")
-        .select("*")
+        .select(LISTING_BROWSE_FIELDS)
         .eq('is_test', false)
         .eq("property_type", "admin")
         .order("updated_at", { ascending: false });

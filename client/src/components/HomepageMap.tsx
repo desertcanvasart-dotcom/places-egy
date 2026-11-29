@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { SafeListingsMap, canDrawMaps } from "@/components/listings/SafeMap";
 import { supabase, type Listing } from "@/lib/supabase";
+import { LISTINGS_RETRY, LISTING_BROWSE_FIELDS } from "@/lib/listings";
 import { ArrowRight, MapPin } from "lucide-react";
 
 // Homepage master map. Fetches all admin listings + renders them on
@@ -19,10 +20,11 @@ export function HomepageMap() {
     queryKey: ["listings", "map-homepage"],
     staleTime: 60 * 1000,
     gcTime: 5 * 60 * 1000,
+    ...LISTINGS_RETRY,
     queryFn: async () => {
       const { data, error } = await supabase
         .from<Listing>("listings")
-        .select("*")
+        .select(LISTING_BROWSE_FIELDS)
         .eq('is_test', false)
         .eq("property_type", "admin")
         .order("updated_at", { ascending: false });

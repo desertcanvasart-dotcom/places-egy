@@ -33,3 +33,16 @@ export function parseListingId(idSlug: string | undefined): number | null {
   const id = Number.parseInt(idStr, 10);
   return Number.isInteger(id) && id > 0 ? id : null;
 }
+
+/**
+ * Columns for the pages that load every listing at once (/listings in both
+ * languages and the home-page map). Everything except the Arabic description
+ * (description_ar…: since the 29 Nov backfill it was ~45% of the download and
+ * these pages never show it) and the Hotdesk id. Add a column here if a card,
+ * filter or the search box starts using it.
+ */
+export const LISTING_BROWSE_FIELDS =
+  "area_sqm,building_name,created_at,currency,delivery_date,description,developer,floor,furnishing,id,images,latitude,location,location_area,longitude,maintenance_fees,maintenance_status,outdoor_area_sqm,outdoor_area_type,outdoor_price_per_meter,parking,price,price_is_lump_sum,price_per_meter,project,property_type,rental_end,rental_start,rental_status,street_name,subtype,title,title_ar,transaction_type,updated_at";
+
+/** Retry a failed listings download twice (1s, then 2s) before showing an error: one dropped connection shouldn't blank the page. */
+export const LISTINGS_RETRY = { retry: 2, retryDelay: (attempt: number) => 1000 * 2 ** attempt } as const;
