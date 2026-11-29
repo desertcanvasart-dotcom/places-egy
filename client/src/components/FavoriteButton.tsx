@@ -18,6 +18,8 @@ type Props = {
   className?: string;
 };
 
+import { useLang } from "@/lib/ui-text";
+
 export function FavoriteButton({
   listingId,
   size = "sm",
@@ -25,6 +27,7 @@ export function FavoriteButton({
   className,
 }: Props) {
   const { isFavorited, toggle } = useFavorite(listingId);
+  const { isAr } = useLang();
 
   // Mobile gets a larger tap target (44×44 min per iOS/Android guidelines).
   // Desktop keeps the tighter visual for the smaller/lg presets.
@@ -55,7 +58,7 @@ export function FavoriteButton({
         // early so the heart always wins.
         e.stopPropagation();
       }}
-      aria-label={isFavorited ? "Remove from favorites" : "Save to favorites"}
+      aria-label={isAr ? (isFavorited ? "إزالة من المحفوظات" : "حفظ في المحفوظات") : isFavorited ? "Remove from favorites" : "Save to favorites"}
       aria-pressed={isFavorited}
       className={`${positioning} ${dimensions} flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200 cursor-pointer ${className ?? ""}`}
     >

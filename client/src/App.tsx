@@ -311,6 +311,10 @@ function Router() {
       <Route path="/listings" component={ListingsPage} />
       <Route path="/listings/page/:page" component={ListingsPage} />
       <Route path="/listings/:idSlug" component={ListingDetailPage} />
+      {/* Arabic listing pages (29 Nov): same components, Arabic via useLang. */}
+      <Route path="/ar/listings" component={ListingsPage} />
+      <Route path="/ar/listings/page/:page" component={ListingsPage} />
+      <Route path="/ar/listings/:idSlug" component={ListingDetailPage} />
       <Route path="/why-places" component={WhyPlaces} />
       <Route path="/admin/business-building" component={BusinessBuilding} />
       <Route path="/admin/business-park" component={BusinessPark} />

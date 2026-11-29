@@ -123,9 +123,15 @@ export function langOfPath(path: string): Lang {
 }
 
 /** Does this page (given in either language) have a live Arabic twin? */
+// Listing pages (29 Nov): /listings, /listings/page/N and /listings/{id}-{slug}
+// all have Arabic twins once "/listings" is in AR_LIVE. (A listing whose Arabic
+// text isn't ready yet redirects back to English; the server pairs listing
+// pages in hreflang/sitemaps only when the Arabic text exists.)
+const LISTING_PAGE = /^\/listings(?:\/page\/\d+|\/\d+(?:-[^/]*)?)?$/;
+
 export function hasArabicTwin(path: string): boolean {
   const p = englishPath(path.split(/[?#]/)[0].replace(/\/+$/, "") || "/");
-  return AR_LIVE.includes(p);
+  return AR_LIVE.includes(p) || (AR_LIVE.includes("/listings") && LISTING_PAGE.test(p));
 }
 
 /** The same page in the other language, or null when there is no twin. */

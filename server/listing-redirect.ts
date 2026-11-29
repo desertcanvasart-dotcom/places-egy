@@ -34,9 +34,9 @@ export function locationFromSlug(urlPath: string): string | null {
 
 const CACHE_TTL_MS = 60_000;
 
-// id -> { exists, path, expires }. A tiny in-memory cache; fine for a single instance.
+// id -> { exists, path, arabic, expires }. A tiny in-memory cache; fine for a single instance.
 // path is the listing's current canonical URL (null when unknown → no slug redirect).
-const existenceCache = new Map<number, { exists: boolean; path: string | null; expires: number }>();
+const existenceCache = new Map<number, { exists: boolean; path: string | null; arabic: boolean; expires: number }>();
 
 // Called after admin saves/deletes so a title edit redirects correctly immediately.
 export function forgetListing(id: number): void {
@@ -69,21 +69,25 @@ export function canonicalListingPath(l: {
   return fallback ? `/listings/${l.id}-${fallback}` : `/listings/${l.id}`;
 }
 
-// Matches /listings/{id}-{slug} or /listings/{id}. Captures the leading numeric
-// id. Does NOT match /listings itself or /listings?query (those are the index).
-const LISTING_PATH = /^\/listings\/(\d+)(?:-[^/]*)?$/;
+// Matches /listings/{id}-{slug} or /listings/{id}, and the Arabic twins under
+// /ar (29 Nov). Captures the optional /ar prefix and the leading numeric id.
+// Does NOT match /listings itself or /listings?query (those are the index).
+const LISTING_PATH = /^(\/ar)?\/listings\/(\d+)(?:-[^/]*)?$/;
 
-async function lookupListing(id: number, now: number): Promise<{ exists: boolean; path: string | null }> {
+async function lookupListing(
+  id: number,
+  now: number,
+): Promise<{ exists: boolean; path: string | null; arabic: boolean }> {
   const cached = existenceCache.get(id);
   if (cached && cached.expires > now) return cached;
 
   // If Supabase isn't configured (e.g. local without env), don't redirect —
   // fail open so we never wrongly 301 a real listing.
-  if (!supabaseAdmin) return { exists: true, path: null };
+  if (!supabaseAdmin) return { exists: true, path: null, arabic: true };
 
   const { data, error } = await supabaseAdmin
     .from("listings")
-    .select("id,title,property_type,location,area_sqm")
+    .select("id,title,property_type,location,area_sqm,title_ar")
     .eq("id", id)
     .eq("is_test", false)
     .maybeSingle();
@@ -91,8 +95,12 @@ async function lookupListing(id: number, now: number): Promise<{ exists: boolean
   // On a query error, fail open (treat as existing) rather than risk redirecting
   // a live listing because of a transient DB hiccup.
   const result = error
-    ? { exists: true, path: null }
-    : { exists: data !== null, path: data ? canonicalListingPath(data) : null };
+    ? { exists: true, path: null, arabic: true }
+    : {
+        exists: data !== null,
+        path: data ? canonicalListingPath(data) : null,
+        arabic: !!(data as { title_ar?: string | null } | null)?.title_ar?.trim(),
+      };
   existenceCache.set(id, { ...result, expires: now + CACHE_TTL_MS });
   return result;
 }
@@ -104,24 +112,34 @@ export function registerListingRedirects(app: Express) {
     const match = LISTING_PATH.exec(req.path);
     if (!match) return next();
 
-    const id = Number.parseInt(match[1], 10);
+    const ar = match[1] === "/ar";
+    const id = Number.parseInt(match[2], 10);
     if (!Number.isInteger(id) || id <= 0) return next();
 
     const now = Date.now();
     lookupListing(id, now)
-      .then(({ exists, path }) => {
+      .then(({ exists, path, arabic }) => {
+        const query = req.url.slice(req.path.length);
         if (exists) {
+          if (ar) {
+            // No Arabic text yet: the Arabic page doesn't exist; send people to
+            // the English one for now (temporary: it appears once translated).
+            if (!arabic && path) return res.redirect(302, path + query);
+            if (path && req.path !== `/ar${path}`) return res.redirect(301, `/ar${path}${query}`);
+            return next();
+          }
           // Title edits change the slug; send old URLs to the current one.
           if (path && req.path !== path) {
-            return res.redirect(301, path + req.url.slice(req.path.length));
+            return res.redirect(301, path + query);
           }
           return next();
         }
         // Retired listing: 301 to the location named in the old slug when
-        // there is a clear match, otherwise 410 Gone with a helpful page.
-        const location = locationFromSlug(req.path);
-        if (location) return res.redirect(301, `/locations/${location}`);
-        res.status(410).type("html").send(renderNotFound("410"));
+        // there is a clear match, otherwise 410 Gone with a helpful page. The
+        // Arabic twin does the same in Arabic.
+        const location = locationFromSlug(req.path.replace(/^\/ar/, ""));
+        if (location) return res.redirect(301, `${ar ? "/ar" : ""}/locations/${location}`);
+        res.status(410).type("html").send(renderNotFound("410", ar ? "ar" : "en"));
       })
       .catch(() => next()); // fail open on unexpected errors
   });

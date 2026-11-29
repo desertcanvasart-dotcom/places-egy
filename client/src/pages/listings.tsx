@@ -4,10 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CornerSlideMagnet } from "@/components/magnets/CornerSlideMagnet";
-import { DEFAULT_FILTERS, locationLabel, type Filters } from "@/components/listings/FilterSidebar";
+import { DEFAULT_FILTERS, locationLabel, locationLabelAr, subtypeLabelAr, type Filters } from "@/components/listings/FilterSidebar";
 import { ListingsFilterBar } from "@/components/listings/ListingsFilterBar";
 import { buildListingsSearch, parseListingsSearch, type ListingsUrlState, type SortOption, type ViewMode } from "@/lib/listing-filters-url";
 import { ListingCard } from "@/components/listings/ListingCard";
+import { ListingCardAr } from "@/components/listings/ListingCardAr";
 import { SafeListingsMap, canDrawMaps } from "@/components/listings/SafeMap";
 import { supabase, type Listing } from "@/lib/supabase";
 import { FURNISHING_OPTIONS, getEnumLabel } from "@/lib/enums";
@@ -17,6 +18,11 @@ import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { listingUrl } from "@/lib/listings";
 import { trackEvent } from "@/lib/analytics";
+import { useLang } from "@/lib/ui-text";
+import { hasArabicTwin } from "@/lib/i18n";
+import { useDocumentMeta } from "@/lib/use-document-meta";
+import { arabicListingTitle, furnishingAr } from "@/lib/listing-text-ar";
+import { LISTINGS_AR } from "@/lib/listings-browse-ar";
 import { Button } from "@/components/ui/button";
 import { Search, LayoutGrid, List, Map as MapIcon } from "lucide-react";
 import {
@@ -39,15 +45,19 @@ const SORT_LABELS: Record<SortOption, string> = {
 };
 
 const LISTINGS_CANONICAL = "https://places-egy.com/listings";
+const LISTINGS_CANONICAL_AR = "https://places-egy.com/ar/listings";
 
 // Faceted-navigation SEO: filtered/search views of /listings (any ?query) are
 // near-infinite low-value URL variations and render an empty "no matches" state
 // when a filter has no results — which Google reports as soft 404s. We mark any
 // filtered view noindex,follow and canonicalize it to the clean /listings page,
 // so only /listings itself is indexed. The clean page gets a self-canonical.
-function useListingsIndexability(page: number, search: string) {
+function useListingsIndexability(page: number, search: string, isAr = false) {
   useEffect(() => {
     const hasParams = search.length > 0;
+    // The Arabic page stays noindex until /listings is switched on in AR_LIVE.
+    const indexable = !hasParams && (!isAr || hasArabicTwin("/listings"));
+    const base = isAr ? LISTINGS_CANONICAL_AR : LISTINGS_CANONICAL;
 
     let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
@@ -55,7 +65,7 @@ function useListingsIndexability(page: number, search: string) {
       robots.setAttribute("name", "robots");
       document.head.appendChild(robots);
     }
-    robots.setAttribute("content", hasParams ? "noindex,follow" : "index,follow");
+    robots.setAttribute("content", indexable ? "index,follow" : "noindex,follow");
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -63,16 +73,30 @@ function useListingsIndexability(page: number, search: string) {
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute("href", page > 1 ? `${LISTINGS_CANONICAL}/page/${page}` : LISTINGS_CANONICAL);
+    canonical.setAttribute("href", page > 1 ? `${base}/page/${page}` : base);
 
     return () => {
       // Restore indexability when leaving so the next page isn't left noindexed.
       robots?.setAttribute("content", "index,follow");
     };
-  }, [page, search]);
+  }, [page, search, isAr]);
+}
+
+// Arabic page title / description (the English ones come from the server render).
+function ArabicListingsMeta({ page }: { page: number }) {
+  useDocumentMeta({
+    title: LISTINGS_AR.metaTitle(page),
+    description: LISTINGS_AR.metaDescription,
+    url: page > 1 ? `${LISTINGS_CANONICAL_AR}/page/${page}` : LISTINGS_CANONICAL_AR,
+  });
+  return null;
 }
 
 export default function ListingsPage() {
+  const { isAr } = useLang();
+  const A = isAr ? LISTINGS_AR : null;
+  // Every URL this page writes stays on its own language: /listings or /ar/listings.
+  const listingsBase = isAr ? "/ar/listings" : "/listings";
   // Filters, search, sort and view live in the query string (P1-3), so a
   // filtered view can be shared, bookmarked and restored with Back.
   const search = useSearch();
@@ -100,7 +124,7 @@ export default function ListingsPage() {
   }, [search]);
 
   const routeParams = useParams<{ page?: string }>();
-  useListingsIndexability(Math.max(1, Number(routeParams.page) || 1), search);
+  useListingsIndexability(Math.max(1, Number(routeParams.page) || 1), search, isAr);
 
   // Write state changes back to the URL (replace, so typing doesn't flood
   // history). Anything but a view switch sends the visitor back to page 1.
@@ -111,7 +135,7 @@ export default function ListingsPage() {
     const next = buildListingsSearch(urlState, window.location.search);
     const resetPage = resultsKey !== lastResultsKey.current;
     lastResultsKey.current = resultsKey;
-    const path = resetPage ? "/listings" : window.location.pathname;
+    const path = resetPage ? listingsBase : window.location.pathname;
     if (path === window.location.pathname && next === window.location.search) return;
     navigate(path + next, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -243,8 +267,8 @@ export default function ListingsPage() {
   const pagedListings = sortedListings.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   // Filters can shrink the result set below the current page.
   useEffect(() => {
-    if (!isLoading && page > pageCount) navigate("/listings" + window.location.search, { replace: true });
-  }, [isLoading, page, pageCount, navigate]);
+    if (!isLoading && page > pageCount) navigate(listingsBase + window.location.search, { replace: true });
+  }, [isLoading, page, pageCount, navigate, listingsBase]);
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [page]);
@@ -295,9 +319,9 @@ export default function ListingsPage() {
     const chips: { label: string; clear: () => void }[] = [];
     // propertyType chip removed — site is admin-only, so the chip would
     // always appear and have nothing meaningful to clear to.
-    filters.subtype.forEach((s) => chips.push({ label: s, clear: () => setFilters((p) => ({ ...p, subtype: p.subtype.filter((x) => x !== s) })) }));
+    filters.subtype.forEach((s) => chips.push({ label: A ? subtypeLabelAr(s) : s, clear: () => setFilters((p) => ({ ...p, subtype: p.subtype.filter((x) => x !== s) })) }));
     if (filters.developer) chips.push({ label: DEVELOPER_DISPLAY_NAMES[filters.developer] ?? filters.developer, clear: () => setFilters((p) => ({ ...p, developer: null })) });
-    filters.furnishing.forEach((f) => chips.push({ label: getEnumLabel(FURNISHING_OPTIONS, f), clear: () => setFilters((p) => ({ ...p, furnishing: p.furnishing.filter((x) => x !== f) })) }));
+    filters.furnishing.forEach((f) => chips.push({ label: (A && furnishingAr(f)) || getEnumLabel(FURNISHING_OPTIONS, f), clear: () => setFilters((p) => ({ ...p, furnishing: p.furnishing.filter((x) => x !== f) })) }));
     return chips;
   })();
   const hasAnyFilter =
@@ -322,22 +346,45 @@ export default function ListingsPage() {
     : "offices for rent and sale";
   // No result count in the heading (29 Nov).
   const headlineNoun = dealPhrase;
+  const headlineAr = !A
+    ? ""
+    : filters.transactionType === "Rent" ? A.dealRent
+    : filters.transactionType === "Sale" ? A.dealSale
+    : filters.transactionType === "Income Property" ? A.dealIncome
+    : A.dealAny;
+  const sortLabels: Record<SortOption, string> = A ? A.sort : SORT_LABELS;
 
   return (
-    <div className="min-h-screen flex flex-col bg-muted font-sans">
+    <div className="min-h-screen flex flex-col bg-muted font-sans" lang={isAr ? "ar" : undefined}>
+      {isAr && <ArabicListingsMeta page={Math.max(1, Number(routeParams.page) || 1)} />}
       <SchemaMarkup
-        schema={breadcrumbSchema([
-          { name: "Home", url: "/" },
-          { name: "Listings", url: "/listings" },
-        ])}
+        schema={breadcrumbSchema(
+          A
+            ? [
+                { name: A.breadcrumbHome, url: "/ar" },
+                { name: A.breadcrumbListings, url: "/ar/listings" },
+              ]
+            : [
+                { name: "Home", url: "/" },
+                { name: "Listings", url: "/listings" },
+              ],
+        )}
       />
       {sortedListings.length > 0 && (
         <SchemaMarkup
-          schema={itemListSchema({
-            name: "PLACES Listings",
-            url: "/listings",
-            items: sortedListings.slice(0, 30).map((l) => ({ name: l.title, url: listingUrl(l) })),
-          })}
+          schema={itemListSchema(
+            A
+              ? {
+                  name: A.itemListName,
+                  url: "/ar/listings",
+                  items: sortedListings.slice(0, 30).map((l) => ({ name: l.title_ar?.trim() || arabicListingTitle(l), url: `/ar${listingUrl(l)}` })),
+                }
+              : {
+                  name: "PLACES Listings",
+                  url: "/listings",
+                  items: sortedListings.slice(0, 30).map((l) => ({ name: l.title, url: listingUrl(l) })),
+                },
+          )}
         />
       )}
       <Navbar solid />
@@ -356,14 +403,25 @@ export default function ListingsPage() {
           <div>
             <h1 className="font-serif text-primary leading-none">
               {isLoading ? (
-                <span className="text-3xl md:text-5xl font-bold">Offices in Cairo</span>
+                <span className="text-3xl md:text-5xl font-bold">{A ? A.loadingHeading : "Offices in Cairo"}</span>
+              ) : A ? (
+                <span className="text-3xl md:text-5xl font-bold">{headlineAr}</span>
               ) : (
                 <span className="text-3xl md:text-5xl font-bold">{headlineNoun.charAt(0).toUpperCase()}{headlineNoun.slice(1)}</span>
               )}
             </h1>
             <p className="mt-2 text-sm md:text-base text-muted-foreground">
-              In <span className="text-primary font-medium">{filters.location ? locationLabel(filters.location) : "Cairo"}</span>
-              {searchQuery.trim() && <> · matching “{searchQuery.trim()}”</>}
+              {A ? (
+                <>
+                  {A.inWord} <span className="text-primary font-medium">{filters.location ? locationLabelAr(filters.location) : A.cairo}</span>
+                  {searchQuery.trim() && <> · {A.matching(searchQuery.trim())}</>}
+                </>
+              ) : (
+                <>
+                  In <span className="text-primary font-medium">{filters.location ? locationLabel(filters.location) : "Cairo"}</span>
+                  {searchQuery.trim() && <> · matching “{searchQuery.trim()}”</>}
+                </>
+              )}
               {hasAnyFilter && (
                 <>
                   {" · "}
@@ -372,7 +430,7 @@ export default function ListingsPage() {
                     onClick={() => { setFilters(DEFAULT_FILTERS); setSearchQuery(""); }}
                     className="underline underline-offset-4 decoration-border hover:text-accent hover:decoration-accent transition-colors"
                   >
-                    Clear all
+                    {A ? A.clearAll : "Clear all"}
                   </button>
                 </>
               )}
@@ -382,14 +440,14 @@ export default function ListingsPage() {
             <div className="hidden md:flex items-center gap-1 bg-white border border-border/60 rounded-full p-1">
               <button
                 onClick={() => setViewMode("grid")}
-                aria-label="Grid view"
+                aria-label={A ? A.gridView : "Grid view"}
                 className={`p-2 rounded-full transition-colors ${resultsView === "grid" ? "bg-primary text-white" : "text-muted-foreground hover:text-primary"}`}
               >
                 <LayoutGrid className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode("list")}
-                aria-label="List view"
+                aria-label={A ? A.listView : "List view"}
                 className={`p-2 rounded-full transition-colors ${resultsView === "list" ? "bg-primary text-white" : "text-muted-foreground hover:text-primary"}`}
               >
                 <List className="w-4 h-4" />
@@ -398,23 +456,23 @@ export default function ListingsPage() {
             {!mapUnavailable && (
               <button
                 onClick={() => (isDesktop ? setDesktopMapHidden((h) => !h) : setViewMode((v) => (v === "map" ? "grid" : "map")))}
-                aria-label={mapOpen ? "Hide map" : "Show map"}
+                aria-label={A ? (mapOpen ? A.hideMap : A.showMap) : mapOpen ? "Hide map" : "Show map"}
                 aria-pressed={mapOpen}
                 className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border text-sm font-medium transition-colors ${
                   mapOpen ? "bg-primary text-white border-primary" : "bg-white text-primary border-border/60 hover:border-primary/40"
                 }`}
               >
                 <MapIcon className="w-4 h-4" />
-                {mapOpen ? "Hide map" : "Show map"}
+                {A ? (mapOpen ? A.hideMap : A.showMap) : mapOpen ? "Hide map" : "Show map"}
               </button>
             )}
             <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
-              <SelectTrigger aria-label="Sort listings" className="w-auto h-10 px-4 gap-1.5 rounded-full bg-white border-border/60 text-sm">
-                <span className="text-muted-foreground">Sort:</span>
+              <SelectTrigger aria-label={A ? A.sortAria : "Sort listings"} className="w-auto h-10 px-4 gap-1.5 rounded-full bg-white border-border/60 text-sm">
+                <span className="text-muted-foreground">{A ? A.sortLabel : "Sort:"}</span>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {(Object.entries(SORT_LABELS) as [SortOption, string][]).map(([value, label]) => (
+                {(Object.entries(sortLabels) as [SortOption, string][]).map(([value, label]) => (
                   <SelectItem key={value} value={value}>{label}</SelectItem>
                 ))}
               </SelectContent>
@@ -467,15 +525,23 @@ export default function ListingsPage() {
           </div>
         ) : error ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <p className="text-destructive mb-2">Failed to load listings</p>
-            <p className="text-muted-foreground text-sm">Please try again later.</p>
+            <p className="text-destructive mb-2">{A ? A.loadFailed : "Failed to load listings"}</p>
+            <p className="text-muted-foreground text-sm">{A ? A.tryLater : "Please try again later."}</p>
           </div>
         ) : sortedListings.length > 0 ? (
           <>
             {resultsView === "grid" ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {pagedListings.map((listing) =>
+                  isAr ? <ListingCardAr key={listing.id} listing={listing} /> : <ListingCard key={listing.id} listing={listing} variant="feature" />,
+                )}
+              </div>
+            ) : isAr ? (
+              // The Arabic card has no list variant: the list view shows the
+              // same cards one per row.
+              <div className="space-y-3">
                 {pagedListings.map((listing) => (
-                  <ListingCard key={listing.id} listing={listing} variant="feature" />
+                  <ListingCardAr key={listing.id} listing={listing} />
                 ))}
               </div>
             ) : (
@@ -485,21 +551,21 @@ export default function ListingsPage() {
                 ))}
               </div>
             )}
-            <Pagination page={page} pageCount={pageCount} search={search} />
+            <Pagination page={page} pageCount={pageCount} search={search} base={listingsBase} ar={isAr} />
           </>
         ) : (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4">
               <Search className="h-8 w-8 text-muted-foreground" />
             </div>
-            <h2 className="text-xl font-serif font-bold text-primary mb-2">No listings match your filters</h2>
+            <h2 className="text-xl font-serif font-bold text-primary mb-2">{A ? A.emptyTitle : "No listings match your filters"}</h2>
             <p className="text-muted-foreground max-w-md mx-auto mb-6">
-              Try removing some filters to see more results, or browse all available units.
+              {A ? A.emptyText : "Try removing some filters to see more results, or browse all available units."}
             </p>
             <div className="flex gap-3">
-              <Button onClick={() => { setFilters(DEFAULT_FILTERS); setSearchQuery(""); }} variant="outline">Clear all filters</Button>
-              <a href="/listings">
-                <Button className="bg-primary text-white">Browse all units</Button>
+              <Button onClick={() => { setFilters(DEFAULT_FILTERS); setSearchQuery(""); }} variant="outline">{A ? A.clearAllFilters : "Clear all filters"}</Button>
+              <a href={listingsBase}>
+                <Button className="bg-primary text-white">{A ? A.browseAll : "Browse all units"}</Button>
               </a>
             </div>
           </div>
@@ -524,16 +590,17 @@ function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-function Pagination({ page, pageCount, search }: { page: number; pageCount: number; search: string }) {
+function Pagination({ page, pageCount, search, base = "/listings", ar = false }: { page: number; pageCount: number; search: string; base?: string; ar?: boolean }) {
   if (pageCount <= 1) return null;
   const qs = search ? `?${search}` : "";
-  const href = (n: number) => (n === 1 ? "/listings" : `/listings/page/${n}`) + qs;
+  const href = (n: number) => (n === 1 ? base : `${base}/page/${n}`) + qs;
+  const A = ar ? LISTINGS_AR : null;
   const linkClass = "min-w-9 h-9 px-3 inline-flex items-center justify-center rounded-full border text-sm font-medium transition-colors";
   return (
-    <nav aria-label="Listings pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+    <nav aria-label={A ? A.pagesAria : "Listings pages"} className="mt-10 flex flex-wrap items-center justify-center gap-2">
       {page > 1 && (
         <Link href={href(page - 1)} rel="prev" className={`${linkClass} border-border/60 hover:bg-primary/5`}>
-          Previous
+          {A ? A.previous : "Previous"}
         </Link>
       )}
       {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) =>
@@ -549,7 +616,7 @@ function Pagination({ page, pageCount, search }: { page: number; pageCount: numb
       )}
       {page < pageCount && (
         <Link href={href(page + 1)} rel="next" className={`${linkClass} border-border/60 hover:bg-primary/5`}>
-          Next
+          {A ? A.next : "Next"}
         </Link>
       )}
     </nav>

@@ -9,6 +9,9 @@ import { listingUrl } from "@/lib/listings";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowRight } from "lucide-react";
 import type { Listing } from "@/lib/supabase";
+import { useLang } from "@/lib/ui-text";
+import { currencyAr } from "@/lib/listing-text-ar";
+import { MAP_AR, projectsAr, unitsAr, unitsAvailableAr } from "@/lib/listings-browse-ar";
 
 const CAIRO_CENTER: [number, number] = [31.2357, 30.0444];
 // Every PLACES listing is in Greater Cairo/Giza. A saved pin outside this box
@@ -70,12 +73,14 @@ type GroupedProject = {
   units: Listing[];
 };
 
-function fromPrice(units: Listing[]): string {
+function fromPrice(units: Listing[], ar = false): string {
   const priced = units.filter((u) => u.price != null && u.price > 0);
-  if (priced.length === 0) return "Price on request";
+  if (priced.length === 0) return ar ? MAP_AR.priceOnRequest : "Price on request";
   // Cheapest compared in EGP, shown in that unit's own currency.
   const cheapest = priced.reduce((a, b) => ((priceInEgp(b) ?? Infinity) < (priceInEgp(a) ?? Infinity) ? b : a));
-  return `From ${new Intl.NumberFormat("en-US").format(cheapest.price!)} ${listingCurrency(cheapest)}`;
+  const amount = new Intl.NumberFormat("en-US").format(cheapest.price!);
+  if (ar) return MAP_AR.from(amount, currencyAr(listingCurrency(cheapest)));
+  return `From ${amount} ${listingCurrency(cheapest)}`;
 }
 
 // Public map. Groups listings by their `project` field, joins each project
@@ -85,6 +90,11 @@ function fromPrice(units: Listing[]): string {
 // chip in the legend.
 export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false, heightClassName, onFail, cluster = false }: Props) {
   const [mapInstance, setMapInstance] = useState<MapLibreGL.Map | null>(null);
+  // Arabic pages: Arabic labels, and links stay on the Arabic site.
+  const { isAr } = useLang();
+  const A = isAr ? MAP_AR : null;
+  const unitHref = (l: Listing) => (isAr ? `/ar${listingUrl(l)}` : listingUrl(l));
+  const projectHref = (name: string) => `${isAr ? "/ar" : ""}/listings?q=${encodeURIComponent(name)}`;
   // Keys of the project(s) shown in the preview card (several when a bubble
   // holds projects saved at the same spot).
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
@@ -296,11 +306,11 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
       <div className="h-[70vh] rounded-2xl border border-border/40 bg-white flex items-center justify-center text-center px-8">
         <div>
           <p className="text-sm font-medium text-primary mb-1">
-            No mapped projects
+            {A ? A.noMappedTitle : "No mapped projects"}
           </p>
           <p className="text-xs text-muted-foreground">
-            None of the current listings belong to a project with saved
-            coordinates. Set project locations in the dashboard listing form.
+            {A ? A.noMappedText : <>None of the current listings belong to a project with saved
+            coordinates. Set project locations in the dashboard listing form.</>}
           </p>
         </div>
       </div>
@@ -348,7 +358,11 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
               >
                 <MarkerContent>
                   <div
-                    aria-label={single ? `${c.units} ${c.units === 1 ? "office" : "offices"} in ${c.members[0].projectName}` : `${c.units} offices in ${c.members.length} projects`}
+                    aria-label={
+                      A
+                        ? single ? A.officesIn(c.units, c.members[0].projectName) : A.officesInProjects(c.units, c.members.length)
+                        : single ? `${c.units} ${c.units === 1 ? "office" : "offices"} in ${c.members[0].projectName}` : `${c.units} offices in ${c.members.length} projects`
+                    }
                     className={`${size} inline-flex items-center justify-center rounded-full font-semibold tabular-nums shadow-[0_2px_8px_rgba(0,0,0,0.18)] border transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-accent text-white border-accent"
@@ -369,25 +383,25 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
             <button
               type="button"
               onClick={() => setSelectedKeys([])}
-              aria-label="Close preview"
-              className="absolute top-2 right-2 z-10 w-7 h-7 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors text-lg leading-none"
+              aria-label={A ? A.closePreview : "Close preview"}
+              className="absolute top-2 end-2 z-10 w-7 h-7 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors text-lg leading-none"
             >
               ×
             </button>
             <p className="text-[10px] font-semibold uppercase tracking-wider text-accent mb-2">
-              {selectedGroup.length} projects here
+              {A ? A.projectsHere(selectedGroup.length) : `${selectedGroup.length} projects here`}
             </p>
             <ul className="space-y-1 max-h-48 overflow-y-auto">
               {selectedGroup.map((g) => (
                 <li key={projKey(g)}>
                   <Link
-                    href={g.units.length === 1 ? listingUrl(g.units[0]) : `/listings?q=${encodeURIComponent(g.projectName)}`}
+                    href={g.units.length === 1 ? unitHref(g.units[0]) : projectHref(g.projectName)}
                     onClick={() => trackEvent("listings_map_popup_click", { project_name: g.projectName, unit_count: g.units.length })}
                     className="flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 -mx-2 hover:bg-muted"
                   >
                     <span className="font-medium text-primary text-sm truncate">{g.projectName}</span>
                     <span className="shrink-0 text-xs text-muted-foreground">
-                      {g.units.length} {g.units.length === 1 ? "unit" : "units"}
+                      {A ? unitsAr(g.units.length) : `${g.units.length} ${g.units.length === 1 ? "unit" : "units"}`}
                     </span>
                   </Link>
                 </li>
@@ -403,14 +417,14 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
             <button
               type="button"
               onClick={() => setSelectedKeys([])}
-              aria-label="Close preview"
-              className="absolute top-2 right-2 z-10 w-7 h-7 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors text-lg leading-none"
+              aria-label={A ? A.closePreview : "Close preview"}
+              className="absolute top-2 end-2 z-10 w-7 h-7 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors text-lg leading-none"
             >
               ×
             </button>
             <div className="p-5">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-accent mb-1">
-                Project
+                {A ? A.project : "Project"}
               </p>
               <p className="font-serif font-bold text-primary text-lg leading-tight mb-1">
                 {selected.projectName}
@@ -422,11 +436,11 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
               )}
               <div className="flex items-center justify-between mb-3">
                 <span className="text-sm font-medium text-primary">
-                  {selected.units.length}{" "}
-                  {selected.units.length === 1 ? "unit" : "units"} available
+                  {A ? unitsAvailableAr(selected.units.length) : <>{selected.units.length}{" "}
+                  {selected.units.length === 1 ? "unit" : "units"} available</>}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {fromPrice(selected.units)}
+                  {fromPrice(selected.units, isAr)}
                 </span>
               </div>
               {/* Single-unit projects deep-link straight to the listing
@@ -434,7 +448,7 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
                   page keyed on the project name so the user can compare. */}
               {selected.units.length === 1 ? (
                 <Link
-                  href={listingUrl(selected.units[0])}
+                  href={unitHref(selected.units[0])}
                   onClick={() =>
                     trackEvent("listings_map_popup_click", {
                       project_name: selected.projectName,
@@ -444,12 +458,12 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
                   }
                   className="inline-flex items-center justify-center gap-1 w-full bg-primary hover:bg-primary/90 text-white text-sm font-medium py-2.5 rounded-full transition-colors"
                 >
-                  See this unit
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  {A ? A.seeThisUnit : "See this unit"}
+                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </Link>
               ) : (
                 <Link
-                  href={`/listings?q=${encodeURIComponent(selected.projectName)}`}
+                  href={projectHref(selected.projectName)}
                   onClick={() =>
                     trackEvent("listings_map_popup_click", {
                       project_name: selected.projectName,
@@ -458,8 +472,8 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
                   }
                   className="inline-flex items-center justify-center gap-1 w-full bg-primary hover:bg-primary/90 text-white text-sm font-medium py-2.5 rounded-full transition-colors"
                 >
-                  See {selected.units.length} units in {selected.projectName}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  {A ? A.seeUnitsIn(selected.units.length, selected.projectName) : <>See {selected.units.length} units in {selected.projectName}</>}
+                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </Link>
               )}
             </div>
@@ -467,9 +481,9 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
         </div>
       )}
 
-      <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1.5 text-xs font-medium text-primary shadow-md border border-border/40">
+      <div className="absolute top-3 start-3 z-10 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1.5 text-xs font-medium text-primary shadow-md border border-border/40">
         <span className="w-2 h-2 rounded-full bg-accent" />
-        {grouped.length} {grouped.length === 1 ? "project" : "projects"}
+        {A ? projectsAr(grouped.length) : <>{grouped.length} {grouped.length === 1 ? "project" : "projects"}</>}
         {/* Unmapped-count intentionally omitted from the public UI —
             admin can see it via /dashboard rather than surfacing it as
             marketing UI. Kept unmappedCount computed above so future

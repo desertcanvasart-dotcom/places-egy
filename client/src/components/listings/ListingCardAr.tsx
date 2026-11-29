@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { listingUrl } from "@/lib/listings";
+import { localHref } from "@/lib/i18n";
 import { DEVELOPER_OPTIONS, getEnumLabel } from "@/lib/enums";
 import { supabaseImage, supabaseImageOnError } from "@/lib/image-url";
 import { trackEvent, listingEventParams } from "@/lib/analytics";
@@ -24,12 +25,15 @@ const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1497366216548-37526070
 
 /**
  * Arabic version of the standard listing card (same look as ListingCard's
- * default card), for /ar pages. Title is built from the listing's fields;
- * the card links to the listing page (English until listings get Arabic text).
+ * default card), for /ar pages. Title: the translated title_ar (29 Nov), else
+ * one built from the listing's fields. Links to the Arabic listing page once
+ * the listing has Arabic text and Arabic listings are switched on; otherwise
+ * to the English page.
  */
 export function ListingCardAr({ listing }: { listing: Listing }) {
   const image = listing.images?.[0] ?? FALLBACK_IMAGE;
-  const title = arabicListingTitle(listing);
+  const title = listing.title_ar?.trim() || arabicListingTitle(listing);
+  const href = listing.title_ar?.trim() ? localHref(listingUrl(listing), "ar") : listingUrl(listing);
   const tx = (listing.transaction_type ?? "").toLowerCase();
   const rent = tx === "rent";
   // Some listings have the area typed in as the project ("new cairo"): skip it.
@@ -82,7 +86,7 @@ export function ListingCardAr({ listing }: { listing: Listing }) {
           )}
         </div>
         <h3 className="font-serif-ar text-base font-semibold leading-snug line-clamp-2">
-          <Link href={listingUrl(listing)} onClick={open} className="hover:text-accent transition-colors">
+          <Link href={href} onClick={open} className="hover:text-accent transition-colors">
             {title}
           </Link>
         </h3>
@@ -136,7 +140,7 @@ export function ListingCardAr({ listing }: { listing: Listing }) {
 
       <CardFooter className="px-4 pb-3 pt-0">
         <Link
-          href={listingUrl(listing)}
+          href={href}
           onClick={open}
           className="flex-1 inline-flex items-center justify-center h-9 rounded-md bg-secondary hover:bg-primary hover:text-white text-secondary-foreground text-sm font-medium transition-colors"
         >

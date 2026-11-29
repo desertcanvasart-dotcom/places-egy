@@ -5,6 +5,41 @@ import { Input } from "@/components/ui/input";
 import { submitLead, readUtmFromLocation } from "@/lib/leads";
 import { trackEvent } from "@/lib/analytics";
 import type { Listing } from "@/lib/supabase";
+import { useLang } from "@/lib/ui-text";
+
+// Popup text in both languages (29 Nov): Arabic on /ar pages.
+const VR = {
+  en: {
+    close: "Close",
+    doneTitle: "Request received",
+    doneText: "A PLACES advisor will contact you shortly to arrange the viewing and send similar options.",
+    eyebrow: "Book a viewing",
+    title: "Book a viewing or get a shortlist.",
+    intro: "Tell us how to reach you. An advisor will arrange a viewing of this office and send similar options that fit your needs.",
+    name: "Name",
+    email: "Email",
+    phone: "Phone (WhatsApp works best)",
+    sending: "Sending…",
+    submit: "Request a viewing",
+    consent: "By submitting, you agree PLACES may contact you about this and similar office listings.",
+    error: "Something went wrong",
+  },
+  ar: {
+    close: "إغلاق",
+    doneTitle: "تم استلام طلبك",
+    doneText: "سيتواصل معك مستشار من PLACES قريبًا لترتيب المعاينة وإرسال وحدات مشابهة.",
+    eyebrow: "احجز معاينة",
+    title: "احجز معاينة أو اطلب قائمة مختصرة",
+    intro: "أخبرنا كيف نتواصل معك، وسيرتب مستشار معاينة لهذا المكتب ويرسل لك وحدات مشابهة تناسب احتياجك.",
+    name: "الاسم",
+    email: "البريد الإلكتروني",
+    phone: "رقم الهاتف (يفضل واتساب)",
+    sending: "جارٍ الإرسال…",
+    submit: "اطلب معاينة",
+    consent: "بالإرسال، توافق على أن تتواصل معك PLACES بخصوص هذه الوحدة ووحدات مكتبية مشابهة.",
+    error: "حدث خطأ، من فضلك حاول مرة أخرى",
+  },
+};
 
 // "Book a viewing / Get a shortlist" request for one listing. Same fields and
 // POST /api/leads path (rate limit, honeypot, zod) as every other lead form.
@@ -16,6 +51,8 @@ interface Props {
 }
 
 export function ViewingRequestModal({ listing, open, onClose }: Props) {
+  const { lang, isAr } = useLang();
+  const T = VR[lang];
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -57,6 +94,7 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
         phone: phone.trim(),
         locations: [],
         lead_source: "viewing_request",
+        preferred_language: lang,
         listing_id: listing?.id,
         page_url: typeof window !== "undefined" ? window.location.href : undefined,
         website, // honeypot
@@ -76,7 +114,7 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
         setStatus("idle");
       }, 2200);
     } catch (err) {
-      setErrorText((err as Error).message ?? "Something went wrong");
+      setErrorText(isAr ? T.error : (err as Error).message ?? T.error);
       setStatus("error");
     }
   };
@@ -93,14 +131,16 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
+        dir={isAr ? "rtl" : "ltr"}
+        lang={isAr ? "ar" : undefined}
         className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
       >
         {/* Close button */}
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-primary/5 hover:text-primary transition-colors"
+          aria-label={T.close}
+          className="absolute end-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-primary/5 hover:text-primary transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
@@ -111,11 +151,10 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
               <Check className="h-6 w-6 text-white" strokeWidth={3} />
             </div>
             <h3 className="font-serif text-xl font-bold text-primary mb-2">
-              Request received
+              {T.doneTitle}
             </h3>
             <p className="text-sm text-muted-foreground">
-              A PLACES advisor will contact you shortly to arrange the viewing
-              and send similar options.
+              {T.doneText}
             </p>
           </div>
         ) : (
@@ -127,18 +166,17 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
                   <CalendarCheck className="h-4 w-4 text-accent" />
                 </div>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-accent">
-                  Book a viewing
+                  {T.eyebrow}
                 </p>
               </div>
               <h3
                 id="viewing-request-title"
                 className="font-serif text-xl md:text-2xl font-bold text-primary leading-tight"
               >
-                Book a viewing or get a shortlist.
+                {T.title}
               </h3>
               <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                Tell us how to reach you. An advisor will arrange a viewing of
-                this office and send similar options that fit your needs.
+                {T.intro}
               </p>
             </div>
 
@@ -167,7 +205,7 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
                   htmlFor="viewing-name"
                   className="block text-xs font-medium text-primary mb-1"
                 >
-                  Name
+                  {T.name}
                 </label>
                 <Input
                   ref={nameInputRef}
@@ -186,7 +224,7 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
                   htmlFor="viewing-email"
                   className="block text-xs font-medium text-primary mb-1"
                 >
-                  Email
+                  {T.email}
                 </label>
                 <Input
                   id="viewing-email"
@@ -204,13 +242,14 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
                   htmlFor="viewing-phone"
                   className="block text-xs font-medium text-primary mb-1"
                 >
-                  Phone (WhatsApp works best)
+                  {T.phone}
                 </label>
                 <Input
                   id="viewing-phone"
                   type="tel"
                   required
                   autoComplete="tel"
+                  dir="ltr"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   disabled={status === "sending"}
@@ -225,13 +264,13 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
               >
                 {status === "sending" ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Sending…
+                    <Loader2 className="w-4 h-4 me-2 animate-spin" />
+                    {T.sending}
                   </>
                 ) : (
                   <>
-                    <CalendarCheck className="w-4 h-4 mr-2" />
-                    Request a viewing
+                    <CalendarCheck className="w-4 h-4 me-2" />
+                    {T.submit}
                   </>
                 )}
               </Button>
@@ -241,8 +280,7 @@ export function ViewingRequestModal({ listing, open, onClose }: Props) {
               )}
 
               <p className="text-[11px] text-muted-foreground text-center leading-relaxed pt-1">
-                By submitting, you agree PLACES may contact you about this and
-                similar office listings.
+                {T.consent}
               </p>
             </form>
           </>

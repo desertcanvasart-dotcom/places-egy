@@ -9,17 +9,18 @@
 // <head> tags (alternatesFor in client/src/lib/i18n.ts).
 import type { Express } from "express";
 import { buildPostEntries, fetchAllPosts, type WpPost } from "../../script/build-sitemap";
-import { getInventory } from "./data";
+import { arabicListingPath, getInventory, hasArabic } from "./data";
 import { isRedirectedPath } from "../redirects";
-import { builtFile, SITE } from "./render";
+import { builtFile, listingAlternates, SITE } from "./render";
 import { DEAL_SLUGS, eligibleLandingPages, hubRows, landingRows } from "../../client/src/lib/landing-pages";
 import { AR_LIVE, alternatesFor, arabicPath } from "../../client/src/lib/i18n";
 
 const XML_HEAD = `<?xml version="1.0" encoding="UTF-8"?>\n`;
 const URLSET_OPEN = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
-const PARTS = ["static", "locations", "listings", "blog", "ar-pages"] as const;
+const PARTS = ["static", "locations", "listings", "blog", "ar-pages", "listings-ar"] as const;
 // Parts in the index right now: the Arabic one only once it has pages.
-const activeParts = () => PARTS.filter((p) => p !== "ar-pages" || AR_LIVE.length > 0);
+const activeParts = () =>
+  PARTS.filter((p) => (p !== "ar-pages" || AR_LIVE.length > 0) && (p !== "listings-ar" || AR_LIVE.includes("/listings")));
 
 const day = (iso: string | null | undefined) => (iso ? new Date(iso).toISOString().slice(0, 10) : null);
 const url = (loc: string, lastmod: string | null, changefreq: string, priority: string) =>
@@ -70,9 +71,22 @@ function staticEntries(): { staticXml: string; locationXml: string } {
   };
 }
 
+const pairLinks = (pair: Array<{ hreflang: string; url: string }>) =>
+  pair.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.url}"/>\n`).join("");
+
 async function listingsXml(): Promise<string> {
   const rows = await getInventory();
-  return rows.map((l) => url(`${SITE}${l.path}`, day(l.updated_at ?? l.created_at), "weekly", "0.8")).join("\n");
+  return rows
+    .map((l) => url(`${SITE}${l.path}`, day(l.updated_at ?? l.created_at), "weekly", "0.8").replace(/(<\/loc>\n)/, `$1${pairLinks(listingAlternates(l))}`))
+    .join("\n");
+}
+
+// Arabic listing pages (29 Nov): only listings whose Arabic text exists.
+async function listingsArXml(): Promise<string> {
+  const rows = (await getInventory()).filter(hasArabic);
+  return rows
+    .map((l) => url(`${SITE}${arabicListingPath(l)}`, day(l.updated_at ?? l.created_at), "weekly", "0.8").replace(/(<\/loc>\n)/, `$1${pairLinks(listingAlternates(l))}`))
+    .join("\n");
 }
 
 const BLOG_TTL = 10 * 60_000;
@@ -116,6 +130,7 @@ async function landingXml(): Promise<string> {
 
 async function part(name: (typeof PARTS)[number]): Promise<string> {
   if (name === "listings") return listingsXml();
+  if (name === "listings-ar") return listingsArXml();
   if (name === "blog") return blogXml();
   if (name === "ar-pages") return arPagesXml();
   const { staticXml, locationXml } = staticEntries();

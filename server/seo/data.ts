@@ -10,7 +10,15 @@ export type SeoListing = ListingRow & {
   updated_at: string | null;
   created_at: string | null;
   path: string;
+  // Arabic text (29 Nov). A listing has an Arabic page only once title_ar exists.
+  title_ar?: string | null;
+  description_ar?: string | null;
 };
+
+/** The listing's Arabic page exists (and is paired with the English one). */
+export const hasArabic = (l: { title_ar?: string | null }) => !!l.title_ar?.trim();
+/** "/listings/12-office…" → "/ar/listings/12-office…" */
+export const arabicListingPath = (l: { path: string }) => `/ar${l.path}`;
 
 const TTL_MS = 60_000;
 let cache: { at: number; rows: SeoListing[] } | null = null;
@@ -19,12 +27,12 @@ let inflight: Promise<SeoListing[]> | null = null;
 const FIELDS =
   "id,title,description,transaction_type,property_type,subtype,developer,project,location,location_area,street_name,building_name," +
   "price,currency,price_per_meter,area_sqm,outdoor_area_sqm,outdoor_price_per_meter,outdoor_area_type,price_is_lump_sum,floor,parking,furnishing,maintenance_fees,maintenance_status," +
-  "delivery_date,images,is_test,rental_status,rental_start,rental_end,updated_at,created_at";
+  "delivery_date,images,is_test,rental_status,rental_start,rental_end,updated_at,created_at,title_ar,description_ar";
 
 // Columns added by sql/listings-outdoor-and-fx.sql. If the code is deployed
 // before that migration runs, the query is retried without them so listing
 // pages keep working (the extra-area features just stay off until it runs).
-const NEW_COLUMNS = ["outdoor_area_sqm", "outdoor_price_per_meter", "outdoor_area_type", "price_is_lump_sum", "street_name", "building_name"];
+const NEW_COLUMNS = ["outdoor_area_sqm", "outdoor_price_per_meter", "outdoor_area_type", "price_is_lump_sum", "street_name", "building_name", "title_ar", "description_ar"];
 const LEGACY_FIELDS = FIELDS.split(",").filter((f) => !NEW_COLUMNS.includes(f)).join(",");
 let fields = FIELDS;
 

@@ -1,3 +1,4 @@
+import { arabicListingPageTitle } from "../../client/src/lib/listing-detail-ar";
 // On-request HTML for pages whose content comes from the live inventory, so
 // crawlers get real links and copy without waiting for a rebuild.
 import { readFileSync, existsSync } from "fs";
@@ -31,9 +32,9 @@ import {
 } from "../../client/src/lib/landing-pages";
 import { landingFaqTopics, type RelatedLink } from "../../client/src/lib/landing-related";
 import { TENANT_REP_PATH, tenantRepHtml } from "../../client/src/lib/tenant-rep-cta";
-import { arabicPath, hasArabicTwin, localHref } from "../../client/src/lib/i18n";
+import { AR_LIVE, arabicPath, hasArabicTwin, localHref } from "../../client/src/lib/i18n";
 import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, hubCopyAr, medianLabelAr, projectLineAr } from "../../client/src/lib/landing-pages-ar";
-import { arabicListingTitle, areaAr } from "../../client/src/lib/listing-text-ar";
+import { areaLabelAr, arabicListingTitle, areaAr, currencyAr, furnishingAr, rentedLabelAr, txAr } from "../../client/src/lib/listing-text-ar";
 import { HOME_AR, SERVICES_AR } from "../../client/src/lib/home-ar";
 import { beforeGuidesAr } from "../../client/src/lib/guides-ar";
 import { LOCATION_CONTENT_AR } from "../../client/src/lib/location-content-ar";
@@ -51,7 +52,7 @@ const SERVICE_LINKS = [
 
 const LOCATIONS = Object.values(LOCATION_CONTENT);
 import { arabicSkipNav, esc, injectBody, injectJsonLd, injectMeta, prerenderInner, type PageMeta } from "./html";
-import { getInventory, type SeoListing } from "./data";
+import { arabicListingPath, getInventory, hasArabic, type SeoListing } from "./data";
 
 export const SITE = "https://places-egy.com";
 export const PAGE_SIZE = 48;
@@ -432,7 +433,7 @@ export async function renderListingsIndex(page: number): Promise<string | null> 
   const inventory = await getInventory();
   const pages = Math.max(1, Math.ceil(inventory.length / PAGE_SIZE));
   if (page < 1 || page > pages) return null;
-  const base = builtFile("listings.html") ?? shell();
+  const base = withoutAlternates(builtFile("listings.html") ?? shell());
   const rows = inventory.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const meta: PageMeta =
     page === 1
@@ -674,8 +675,206 @@ export async function renderListing(l: SeoListing): Promise<string> {
   return injectBody(injectJsonLd(injectMeta(shell(), meta), listingSchema({ ...l, title })), body);
 }
 
+// ── Arabic listing pages (29 Nov) ───────────────────────────────────────────
+// /ar/listings, /ar/listings/page/N and /ar/listings/{id}-{slug} (same slug as
+// English). A listing has an Arabic page only once title_ar exists (see
+// hasArabic); each page is canonical to itself and paired with English through
+// hreflang (routes.ts). Links between Arabic pages stay in Arabic.
+
+// The built /listings page carries page 1's hreflang tags; pages 2+ (and the
+// Arabic twin built from it) must get their own, so drop the inherited ones.
+const withoutAlternates = (html: string) => html.replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/?>/gi, "");
+
+/** Arabic listing pages are switched on (indexable, paired) once "/listings" is in AR_LIVE. */
+export const arabicListingsLive = () => AR_LIVE.includes("/listings");
+
+/** en / ar / x-default for one listing: only when switched on AND its Arabic text exists. */
+export function listingAlternates(l: SeoListing): Array<{ hreflang: string; url: string }> {
+  if (!arabicListingsLive() || !hasArabic(l)) return [];
+  const en = `${SITE}${l.path}`;
+  return [
+    { hreflang: "en", url: en },
+    { hreflang: "ar", url: `${SITE}${arabicListingPath(l)}` },
+    { hreflang: "x-default", url: en },
+  ];
+}
+
+/** Arabic title of a listing: the translated one, else one built from its fields. */
+export function listingTitleAr(l: SeoListing): string {
+  return l.title_ar?.trim() || arabicListingTitle(l);
+}
+
+/** "<title> | PLACES", at most 60 characters, no colon (same rules as English titles). */
+export function listingPageTitleAr(l: SeoListing): string {
+  // Same rule as the page itself (client/src/lib/listing-detail-ar.ts).
+  return arabicListingPageTitle(listingTitleAr(l));
+}
+
+function formatPriceAr(l: SeoListing): string {
+  if (!l.price) return "السعر عند الطلب";
+  const per = l.transaction_type === "rent" ? " شهريًا" : "";
+  return `${Number(l.price).toLocaleString("en-US")} ${currencyAr(l.currency)}${per}`;
+}
+
+function factsAr(l: SeoListing): string {
+  return [
+    l.location ? areaAr(l.location) : null,
+    l.area_sqm ? `${Number(l.area_sqm).toLocaleString("en-US")} م²` : null,
+    furnishingAr(l.furnishing) || null,
+    formatPriceAr(l),
+    l.rental_status === "rented" ? "مؤجر" : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** Arabic link list: Arabic page when it exists, else the English page. */
+export function listingLinksAr(rows: SeoListing[]): string {
+  if (rows.length === 0) return "<p>لا توجد مكاتب متاحة حاليًا.</p>";
+  return (
+    "<ul>" +
+    rows
+      .map((l) => `<li><a href="${esc(hasArabic(l) ? arabicListingPath(l) : l.path)}">${esc(listingTitleAr(l))}</a> <span>${esc(factsAr(l))}</span></li>`)
+      .join("") +
+    "</ul>"
+  );
+}
+
+const LISTINGS_INDEX_AR = {
+  h1: "المكاتب الإدارية للإيجار والبيع في مصر",
+  description:
+    "تصفح المكاتب الإدارية للإيجار والبيع في التجمع الخامس والشيخ زايد و6 أكتوبر والمعادي ووسط البلد وشيراتون، مع السعر والمساحة والتشطيب لكل مكتب.",
+};
+
+function paginationAr(page: number, pages: number): string {
+  if (pages <= 1) return "";
+  const href = (n: number) => (n === 1 ? "/ar/listings" : `/ar/listings/page/${n}`);
+  const items: string[] = [];
+  if (page > 1) items.push(`<li><a href="${href(page - 1)}" rel="prev">السابق</a></li>`);
+  for (let n = 1; n <= pages; n++) {
+    items.push(n === page ? `<li><span aria-current="page">${n}</span></li>` : `<li><a href="${href(n)}">${n}</a></li>`);
+  }
+  if (page < pages) items.push(`<li><a href="${href(page + 1)}" rel="next">التالي</a></li>`);
+  return `<nav aria-label="صفحات المكاتب"><ul>${items.join("")}</ul></nav>`;
+}
+
+const locationNavAr = () =>
+  "<h2>المكاتب حسب المنطقة</h2><ul>" +
+  LOCATIONS.map((l) => `<li><a href="${localHref(`/locations/${l.slug}`, "ar")}">${esc(`مكاتب في ${areaAr(l.slug)}`)}</a></li>`).join("") +
+  "</ul>";
+
+export async function renderListingsIndexAr(page: number): Promise<string | null> {
+  const inventory = await getInventory();
+  const pages = Math.max(1, Math.ceil(inventory.length / PAGE_SIZE));
+  if (page < 1 || page > pages) return null;
+  const rows = inventory.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const url = page === 1 ? `${SITE}/ar/listings` : `${SITE}/ar/listings/page/${page}`;
+  const meta: PageMeta = {
+    title: page === 1 ? `${LISTINGS_INDEX_AR.h1} | PLACES` : `${LISTINGS_INDEX_AR.h1} — صفحة ${page} | PLACES`,
+    description: LISTINGS_INDEX_AR.description,
+    url,
+    ...(arabicListingsLive() ? {} : { robots: "noindex, follow" }),
+  };
+  let html = arabicSkipNav(injectMeta(withoutAlternates(builtFile("listings.html") ?? shell()), meta, { lang: "ar" }));
+  html = injectJsonLd(
+    html,
+    breadcrumbSchema([
+      { name: "الرئيسية", url: `${SITE}/ar` },
+      { name: "المكاتب", url },
+    ]),
+  );
+  return injectBody(
+    html,
+    `<h1>${esc(LISTINGS_INDEX_AR.h1)}${page > 1 ? ` — صفحة ${page}` : ""}</h1>` +
+      `<p>${esc(LISTINGS_INDEX_AR.description)}</p>` +
+      listingLinksAr(rows) +
+      paginationAr(page, pages) +
+      locationNavAr(),
+    "ar",
+  );
+}
+
+export async function renderListingAr(l: SeoListing): Promise<string> {
+  const all = await getInventory();
+  const title = listingTitleAr(l);
+  const ar = (p: string) => localHref(p, "ar");
+  const locSlug = locationSlugFor(l.location);
+  const photo = (l.images ?? []).find(Boolean);
+  const url = `${SITE}${arabicListingPath(l)}`;
+  const descriptionAr = l.description_ar?.trim() ?? "";
+  const meta: PageMeta = {
+    title: listingPageTitleAr(l),
+    description: listingSnippet(descriptionAr) || `${title}، ${factsAr(l)}.`,
+    url,
+    image: photo,
+    ...(arabicListingsLive() ? {} : { robots: "noindex, follow" }),
+  };
+  const condition = furnishingAr(l.furnishing);
+  const rows: Array<[string, string]> = [
+    ["السعر", esc(formatPriceAr(l))],
+    ["المساحة", l.area_sqm ? esc(areaLabelAr(l)) : "عند الطلب"],
+    ["المنطقة", locSlug ? `<a href="${ar(`/locations/${locSlug}`)}">${esc(areaAr(l.location))}</a>` : esc(areaAr(l.location))],
+    ...(l.location_area ? ([["الحي", esc(l.location_area.replace(/^[\s|]+|[\s|]+$/g, ""))]] as Array<[string, string]>) : []),
+    ...(l.building_name?.trim() ? ([["المبنى", esc(l.building_name.trim())]] as Array<[string, string]>) : []),
+    ...(l.street_name?.trim() ? ([["الشارع", esc(l.street_name.trim())]] as Array<[string, string]>) : []),
+    ...(condition ? ([["التشطيب", esc(condition)]] as Array<[string, string]>) : []),
+    ["نوع الصفقة", esc(l.transaction_type === "income-property" ? "عقار مدر للدخل" : txAr(l.transaction_type))],
+    ...(l.rental_status === "rented" ? ([["الإتاحة", esc(rentedLabelAr(l))]] as Array<[string, string]>) : []),
+  ];
+  const similar = similarListings(l, all);
+  const landing = landingFor(l, all);
+  const body =
+    `<article><h1>${esc(title)}</h1>` +
+    (photo ? `<img src="${esc(photo)}" alt="${esc(title)}" width="1200" height="800">` : "") +
+    `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` +
+    (descriptionParagraphs(descriptionAr) || `<p>${esc(meta.description)}</p>`) +
+    `</article>` +
+    (landing ? `<p><a href="${ar(landing.path)}">${esc(`تصفح كل ${dealHeadingAr(landing.path.split("/")[1] as DealSlug, areaAr(l.location))}`)}</a></p>` : "") +
+    (locSlug ? `<p><a href="${ar(`/locations/${locSlug}`)}">${esc(`المزيد من المكاتب في ${areaAr(l.location)}`)}</a></p>` : "") +
+    (similar.length ? `<h2>وحدات مشابهة</h2>${listingLinksAr(similar)}` : "") +
+    `<p><a href="/ar/listings">تصفح كل المكاتب</a></p>`;
+
+  // Same structured data as English, in Arabic and on the Arabic URL.
+  const en = listingSchema({ ...l, title: listingTitle(l) }) as Record<string, unknown> & { image?: Array<Record<string, unknown>> };
+  const schema = {
+    ...en,
+    "@id": `${url}#listing`,
+    url,
+    name: title,
+    inLanguage: "ar",
+    ...(descriptionAr ? { description: listingSnippet(descriptionAr, 5000) } : {}),
+    ...(en.image ? { image: en.image.map((i) => ({ ...i, caption: title })) } : {}),
+  };
+  let html = arabicSkipNav(injectMeta(shell(), meta, { lang: "ar" }));
+  html = injectJsonLd(html, schema);
+  html = injectJsonLd(
+    html,
+    breadcrumbSchema([
+      { name: "الرئيسية", url: `${SITE}/ar` },
+      { name: "المكاتب", url: `${SITE}/ar/listings` },
+      { name: title, url },
+    ]),
+  );
+  return injectBody(html, body, "ar");
+}
+
 // 404 / 410 page: noindex, no canonical, with ways back into the site.
 export function renderNotFound(kind: "404" | "410" = "404", lang: "en" | "ar" = "en"): string {
+  if (lang === "ar" && kind === "410") {
+    // Retired listing on its Arabic address (29 Nov): same page as English, in Arabic.
+    const ar = (p: string) => localHref(p, "ar");
+    const lead = "تم تأجير هذا المكتب أو بيعه أو سحبه من السوق. ستجد مكاتب مشابهة متاحة الآن.";
+    const html = arabicSkipNav(injectMeta(shell(), { title: "هذا المكتب لم يعد متاحًا | PLACES", description: lead, url: null, robots: "noindex, follow" }, { lang: "ar" }));
+    return injectBody(
+      html,
+      `<h1>هذا المكتب لم يعد متاحًا</h1><p>${lead}</p>` +
+        `<p><a href="/ar/listings">تصفح كل المكاتب</a> · <a href="${ar("/rent")}">${esc(dealHeadingAr("rent", CAIRO_AR))}</a> · <a href="${ar("/buy")}">${esc(dealHeadingAr("buy", CAIRO_AR))}</a></p>` +
+        `<h2>المكاتب حسب المنطقة</h2><ul>` +
+        LOCATIONS.map((l) => `<li><a href="${ar(`/locations/${l.slug}`)}">${esc(`مكاتب في ${areaAr(l.slug)}`)}</a></li>`).join("") +
+        `</ul>`,
+      "ar",
+    );
+  }
   if (lang === "ar" && kind === "404") {
     // Unknown /ar/ addresses (29 Nov): the same page in Arabic, right-to-left.
     const ar = (p: string) => localHref(p, "ar");

@@ -1,7 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
-import { renderDealHub, renderDealHubAr, renderHomeAr, renderLocationAr, renderDeveloperAr, renderLandingAr, renderDeveloper, renderHome, renderLanding, renderListing, renderListingsIndex, renderLocation, renderNotFound, setDistPath, shell } from "./render";
+import { listingAlternates, renderDealHub, renderDealHubAr, renderHomeAr, renderLocationAr, renderDeveloperAr, renderLandingAr, renderDeveloper, renderHome, renderLanding, renderListing, renderListingAr, renderListingsIndex, renderListingsIndexAr, renderLocation, renderNotFound, setDistPath, shell } from "./render";
 import { findBlogPost, getBlogData, renderBlogHub, renderBlogPost, type BlogLang } from "./blog";
-import { getListingById } from "./data";
+import { getListingById, hasArabic } from "./data";
 import { registerSitemapRoutes } from "./sitemap";
 import { ensureAlternates } from "./html";
 import { alternatesFor } from "../../client/src/lib/i18n";
@@ -20,13 +20,17 @@ export function registerSeoRoutes(app: Express, distPath: string): void {
 
   registerSitemapRoutes(app);
 
-  const send = (render: (req: Request) => Promise<string | null>) =>
+  // `pair` overrides the path-based hreflang (listing pages are paired one by
+  // one: only when their Arabic text exists). An empty pair = no hreflang.
+  type Pair = Array<{ hreflang: string; url: string }>;
+  const send = (render: (req: Request) => Promise<string | null | { html: string; pair: Pair }>) =>
     async (req: Request, res: Response, next: NextFunction) => {
       try {
-        const rendered = await render(req);
-        if (rendered === null) return next();
+        const out = await render(req);
+        if (out === null) return next();
+        const rendered = typeof out === "string" ? out : out.html;
         // Pages with a live Arabic twin carry en / ar / x-default hreflang.
-        const html = ensureAlternates(rendered, alternatesFor(req.path));
+        const html = ensureAlternates(rendered, typeof out === "string" ? alternatesFor(req.path) : out.pair);
         res.setHeader("Cache-Control", "no-cache");
         res.type("html").send(html);
       } catch (err) {
@@ -56,7 +60,25 @@ export function registerSeoRoutes(app: Express, distPath: string): void {
       if (!Number.isInteger(id) || id <= 0) return null;
       const listing = await getListingById(id);
       if (!listing || listing.path !== req.path) return null;
-      return renderListing(listing);
+      return { html: await renderListing(listing), pair: listingAlternates(listing) };
+    }),
+  );
+  // Arabic listing pages (29 Nov): same rules as English, under /ar.
+  app.get(["/ar/listings", "/ar/listings/index.html"], send(() => renderListingsIndexAr(1)));
+  app.get("/ar/listings/page/:n", (req, res, next) => {
+    const n = Number(req.params.n);
+    if (!Number.isInteger(n) || String(n) !== req.params.n) return next();
+    if (n === 1) return res.redirect(301, "/ar/listings");
+    return send(() => renderListingsIndexAr(n))(req, res, next);
+  });
+  app.get(
+    "/ar/listings/:idSlug",
+    send(async (req) => {
+      const id = Number(String(req.params.idSlug).split("-")[0]);
+      if (!Number.isInteger(id) || id <= 0) return null;
+      const listing = await getListingById(id);
+      if (!listing || `/ar${listing.path}` !== req.path || !hasArabic(listing)) return null;
+      return { html: await renderListingAr(listing), pair: listingAlternates(listing) };
     }),
   );
   // Blog (EN + AR), rendered from WordPress on request (10-minute cache, refreshed

@@ -14,6 +14,9 @@ import {
 import { RotateCcw } from "lucide-react";
 import { FURNISHING_OPTIONS } from "@/lib/enums";
 import { currentUsdEgpRate, formatEgpShort, useUsdEgpRate, type Currency } from "@/lib/currency";
+import { useLang } from "@/lib/ui-text";
+import { areaAr, furnishingAr, subtypeAr } from "@/lib/listing-text-ar";
+import { budgetShortAr, FILTERS_AR } from "@/lib/listings-browse-ar";
 
 export type Filters = {
   transactionType: "Sale" | "Rent" | "Income Property" | null;
@@ -51,6 +54,10 @@ const normLoc = (s: string) => s.toLowerCase().replace(/[\s-]/g, "");
 /** Links pass locations as slugs ("new-cairo"); show the proper name. */
 export const locationLabel = (v: string) => LOCATIONS.find((l) => normLoc(l) === normLoc(v)) ?? v;
 export const sameLocation = (a: string | null, b: string) => !!a && normLoc(a) === normLoc(b);
+/** Arabic name of a location (slug or label); unknown names stay as written. */
+export const locationLabelAr = (v: string) => areaAr(locationLabel(v));
+/** "Business Park" → "بيزنس بارك" (falls back to the English label). */
+export const subtypeLabelAr = (v: string) => subtypeAr(v.toLowerCase().trim().replace(/\s+/g, "-")) || v;
 
 
 interface FilterSidebarProps {
@@ -74,8 +81,9 @@ export const budgetKindFor = (t: Filters["transactionType"]): BudgetKind | null 
 const egpToShown = (egp: number, cur: Currency) => (cur === "USD" ? Math.round(egp / currentUsdEgpRate()) : egp);
 const shownToEgp = (n: number, cur: Currency) => (cur === "USD" ? Math.round(n * currentUsdEgpRate()) : n);
 
-/** Short label for a stored EGP amount in the visitor's chosen currency: "EGP 850K", "$15K". */
-export function formatBudgetShort(egp: number, cur: Currency): string {
+/** Short label for a stored EGP amount in the visitor's chosen currency: "EGP 850K", "$15K" (Arabic: "850 ألف ج.م"). */
+export function formatBudgetShort(egp: number, cur: Currency, ar = false): string {
+  if (ar) return budgetShortAr(egpToShown(egp, cur), cur);
   if (cur === "EGP") return formatEgpShort(egp);
   const v = egpToShown(egp, cur);
   if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(v >= 10_000_000 ? 0 : 1)}M`;
@@ -96,6 +104,8 @@ export function BudgetFields({
   inputClassName?: string;
 }) {
   useUsdEgpRate(); // re-render with the live rate once it loads
+  const { isAr } = useLang();
+  const A = isAr ? FILTERS_AR : null;
   const cur = filters.budgetCurrency;
   const hints = BUDGET_HINTS[kind];
   const setPrice = (key: "priceMin" | "priceMax", raw: string) => {
@@ -104,11 +114,12 @@ export function BudgetFields({
   };
   const shown = (egp: number | null) => (egp == null ? "" : formatAmount(egpToShown(egp, cur)));
   const label = `${hints.label} in ${cur}`;
+  const heading = A ? A.budgetLabel[kind] : hints.label;
   return (
     <div>
       <div className="flex items-center justify-between gap-3 mb-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{hints.label}</p>
-        <div role="radiogroup" aria-label="Budget currency" className="inline-flex rounded-full bg-muted p-0.5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{heading}</p>
+        <div role="radiogroup" aria-label={A ? A.budgetCurrencyAria : "Budget currency"} className="inline-flex rounded-full bg-muted p-0.5">
           {(["EGP", "USD"] as const).map((c) => (
             <button
               key={c}
@@ -120,15 +131,15 @@ export function BudgetFields({
                 cur === c ? "bg-white text-primary shadow-sm" : "text-muted-foreground hover:text-primary"
               }`}
             >
-              {c}
+              {A ? A.currency[c] : c}
             </button>
           ))}
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <Input inputMode="numeric" placeholder={hints[cur].min} aria-label={`Minimum ${label.toLowerCase()}`} className={inputClassName} value={shown(filters.priceMin)} onChange={(e) => setPrice("priceMin", e.target.value)} />
+        <Input inputMode="numeric" dir={A ? "ltr" : undefined} placeholder={A ? A.example(hints[cur].min.replace("e.g. ", "")) : hints[cur].min} aria-label={A ? A.minBudgetAria(heading, A.currencyName[cur]) : `Minimum ${label.toLowerCase()}`} className={inputClassName} value={shown(filters.priceMin)} onChange={(e) => setPrice("priceMin", e.target.value)} />
         <span className="text-muted-foreground">–</span>
-        <Input inputMode="numeric" placeholder={hints[cur].max} aria-label={`Maximum ${label.toLowerCase()}`} className={inputClassName} value={shown(filters.priceMax)} onChange={(e) => setPrice("priceMax", e.target.value)} />
+        <Input inputMode="numeric" dir={A ? "ltr" : undefined} placeholder={A ? A.example(hints[cur].max.replace("e.g. ", "")) : hints[cur].max} aria-label={A ? A.maxBudgetAria(heading, A.currencyName[cur]) : `Maximum ${label.toLowerCase()}`} className={inputClassName} value={shown(filters.priceMax)} onChange={(e) => setPrice("priceMax", e.target.value)} />
       </div>
     </div>
   );
@@ -141,6 +152,8 @@ export const parseAmount = (raw: string): number | null => {
 export const formatAmount = (n: number | null) => (n == null ? "" : n.toLocaleString("en-US"));
 
 export function FilterSidebar({ filters, setFilters, listings, className }: FilterSidebarProps) {
+  const { isAr } = useLang();
+  const A = isAr ? FILTERS_AR : null;
 
   const locations = useMemo(
     () => Array.from(new Set([...LOCATIONS, ...listings.map(l => l.location).filter(Boolean)])).sort(),
@@ -204,7 +217,7 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
           className="text-xs text-muted-foreground hover:text-accent h-auto p-0"
           onClick={() => setFilters(DEFAULT_FILTERS)}
         >
-          <RotateCcw className="w-3 h-3 mr-1" /> Reset
+          <RotateCcw className="w-3 h-3 me-1" /> {A ? A.reset : "Reset"}
         </Button>
       </div>
 
@@ -212,7 +225,7 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
           that income-property is a real option. Compact enough to still
           fit horizontally on desktop; wraps naturally on narrow columns. */}
       <div className="space-y-3">
-        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">Transaction</Label>
+        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">{A ? A.transaction : "Transaction"}</Label>
         <div className="flex flex-wrap gap-2 p-1 bg-secondary/50 rounded-lg">
           {(["Sale", "Rent", "Income Property"] as const).map((type) => (
             <button
@@ -224,7 +237,7 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
                   : "text-muted-foreground hover:text-primary"
               }`}
             >
-              {type}
+              {A ? A.deals[type] : type}
             </button>
           ))}
         </div>
@@ -234,7 +247,7 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
 
       {/* Filter 2 — Subtype (multi-select pills) */}
       <div className="space-y-3">
-        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">Subtype</Label>
+        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">{A ? A.subtype : "Subtype"}</Label>
         <div className="flex flex-wrap gap-2">
           {subtypeOptions.map((opt) => {
             const isSelected = filters.subtype.includes(opt);
@@ -249,7 +262,7 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
                     : "bg-white text-foreground/70 border-border hover:border-accent hover:text-accent"
                 }`}
               >
-                {opt}
+                {A ? subtypeLabelAr(opt) : opt}
               </button>
             );
           })}
@@ -260,15 +273,15 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
 
       {/* Filter 4 — Location dropdown */}
       <div className="space-y-3">
-        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">Location</Label>
+        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">{A ? A.location : "Location"}</Label>
         <Select value={filters.location ?? "all"} onValueChange={setLocation}>
           <SelectTrigger className="w-full bg-white">
-            <SelectValue placeholder="All locations" />
+            <SelectValue placeholder={A ? A.allLocations : "All locations"} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All locations</SelectItem>
+            <SelectItem value="all">{A ? A.allLocations : "All locations"}</SelectItem>
             {locations.map((loc) => (
-              <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+              <SelectItem key={loc} value={loc}>{A ? locationLabelAr(loc) : loc}</SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -282,8 +295,8 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
           <BudgetFields filters={filters} setFilters={setFilters} kind={budget} inputClassName="bg-white" />
         ) : (
           <>
-            <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">Budget</Label>
-            <p className="text-xs text-muted-foreground">Choose Sale, Rent or Income Property above to set a budget.</p>
+            <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">{A ? A.budget : "Budget"}</Label>
+            <p className="text-xs text-muted-foreground">{A ? A.budgetHint : "Choose Sale, Rent or Income Property above to set a budget."}</p>
           </>
         )}
       </div>
@@ -292,14 +305,15 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
 
       {/* Area (m²) — numeric min/max */}
       <div className="space-y-3">
-        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">Area (m²)</Label>
+        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">{A ? A.areaHeading : "Area (m²)"}</Label>
         <div className="flex items-center gap-2">
           <Input
             type="number"
             inputMode="numeric"
             min={0}
-            placeholder="Min"
-            aria-label="Minimum area in square metres"
+            dir={A ? "ltr" : undefined}
+            placeholder={A ? A.min : "Min"}
+            aria-label={A ? A.minAreaAria : "Minimum area in square metres"}
             className="bg-white"
             value={filters.areaMin ?? ""}
             onChange={(e) => setArea("areaMin", e.target.value)}
@@ -309,8 +323,9 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
             type="number"
             inputMode="numeric"
             min={0}
-            placeholder="Max"
-            aria-label="Maximum area in square metres"
+            dir={A ? "ltr" : undefined}
+            placeholder={A ? A.max : "Max"}
+            aria-label={A ? A.maxAreaAria : "Maximum area in square metres"}
             className="bg-white"
             value={filters.areaMax ?? ""}
             onChange={(e) => setArea("areaMax", e.target.value)}
@@ -322,7 +337,7 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
 
       {/* Filter 6 — Furnishing (compact pills) */}
       <div className="space-y-3">
-        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">Handover condition</Label>
+        <Label className="block mb-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">{A ? A.handover : "Handover condition"}</Label>
         <div className="flex flex-wrap gap-2">
           {furnishingOptions.map((opt) => {
             const isSelected = filters.furnishing.includes(opt.value);
@@ -337,7 +352,7 @@ export function FilterSidebar({ filters, setFilters, listings, className }: Filt
                     : "bg-white text-foreground/70 border-border hover:border-accent hover:text-accent"
                 }`}
               >
-                {opt.label}
+                {A ? furnishingAr(opt.value) || opt.label : opt.label}
               </button>
             );
           })}
