@@ -46,7 +46,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const resources = isAr ? RESOURCES.filter((r) => r.key !== "faqs" && r.key !== "glossary") : RESOURCES;
   // Menu text: Arabic gets its own size and weight (Cairo reads larger than
   // Plus Jakarta at the same px; semibold is how Arabic menus usually look).
-  const navText = isAr ? "text-[15px] font-semibold px-2.5 xl:px-3" : "text-base px-2.5 xl:px-3.5";
+  const navText = isAr ? "text-[15px] font-semibold px-2 xl:px-3" : "text-[15px] font-medium px-2 xl:px-3";
   // The Arabic blog lives on WordPress: its own switcher sits on the page.
   const blogPage = /^\/(ar\/)?blog(\/|$)/.test(location);
   const enLocation = englishPath(location);
@@ -84,21 +84,21 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
         ? "bg-primary/95 backdrop-blur-lg border-b border-white/5 shadow-sm shadow-primary/5"
         : "bg-transparent border-b border-transparent"
     )}>
-      {/* English: logo | centred menu | buttons. Arabic (30 Nov): the menu follows
-          the logo in reading order and the buttons sit at the far end, as on
-          native Arabic sites; the longer Arabic labels made a centred menu
-          crowd the buttons. */}
+      {/* Both languages (30 Nov): the menu follows the logo in reading order
+          and the buttons sit at the far end (logo on the left in English, on
+          the right in Arabic). Replaced a mathematically centred menu, which
+          crowded the buttons when labels ran long. */}
       <div className={cn(
         "w-full px-6 md:px-10 h-20 flex items-center justify-between",
-        isAr ? "lg:justify-start lg:gap-8 xl:gap-10" : "lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4",
+        "lg:justify-start lg:gap-5 xl:gap-10",
       )}>
-        {/* Column 1 — logo (left-aligned) */}
-        <Link href={href("/")} className="flex items-center gap-2 shrink-0 lg:justify-self-start">
+        {/* Logo (start of the bar) */}
+        <Link href={href("/")} className="flex items-center gap-2 shrink-0">
           <img src="/images/places-logo.png" alt="PLACES" className="h-10 w-auto brightness-0 invert shrink-0" />
         </Link>
 
-        {/* Column 2 — nav (center column, auto-sized, mathematically centered) */}
-        <div className="hidden lg:flex items-center gap-2 justify-self-center">
+        {/* Menu, right after the logo */}
+        <div className="hidden lg:flex items-center gap-2">
           <NavigationMenu delayDuration={0} skipDelayDuration={0} dir={isAr ? "rtl" : "ltr"}>
             <NavigationMenuList className="gap-0">
               {/* Properties */}
@@ -160,8 +160,8 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
           </NavigationMenu>
         </div>
 
-        {/* Column 3 — Desktop CTAs (right-aligned) */}
-        <div className={cn("hidden lg:flex items-center gap-3 shrink-0 lg:justify-self-end", isAr && "lg:ms-auto")}>
+        {/* Desktop buttons, pushed to the end of the bar */}
+        <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0 lg:ms-auto">
           {/* Language picker: every page except the blog (WordPress has its own). */}
           {!blogPage && <LanguagePicker />}
           <Link href={href("/contact")} className="hidden xl:block">
