@@ -25,7 +25,7 @@ export function FaqAccordionList({ faqs }: { faqs: Array<{ question: string; ans
               <span className="hidden group-open:inline">−</span>
             </span>
           </summary>
-          <div className="pb-6 pr-12 max-w-3xl">
+          <div className="pb-6 pe-12 max-w-3xl">
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{f.answer}</p>
           </div>
         </details>

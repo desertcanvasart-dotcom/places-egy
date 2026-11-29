@@ -465,7 +465,7 @@ function FAQAccordion({ slug, question, answer, isCopied, onCopyLink, searchQuer
           </span>
         </div>
       </summary>
-      <div className="pb-6 pr-12 max-w-3xl">
+      <div className="pb-6 pe-12 max-w-3xl">
         <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
           {highlightMatch(answer, searchQuery)}
         </p>
