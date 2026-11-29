@@ -32,7 +32,7 @@ import NotFound from "@/pages/not-found";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { ListingCardAr } from "@/components/listings/ListingCardAr";
 import { arabicPath, englishPath, langOfPath, localHref } from "@/lib/i18n";
-import { areaAr } from "@/lib/listing-text-ar";
+import { areaAr, projectNameAr } from "@/lib/listing-text-ar";
 import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, kindAr, medianLabelAr, projectLineAr } from "@/lib/landing-pages-ar";
 
 const SITE = "https://places-egy.com";
@@ -242,7 +242,7 @@ export default function LandingPage() {
                     decoding="async"
                     className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.28]"
                   />
-                  <span className="relative block text-lg font-serif font-bold text-primary" dir="auto">{p.name}</span>
+                  <span className="relative block text-lg font-serif font-bold text-primary" dir="auto">{isAr ? projectNameAr(p.name) : p.name}</span>
                   <span className="relative block mt-1 text-sm text-muted-foreground">
                     {isAr ? projectLineAr(dealSlug, p.count, p.median) : p.median ? `${medianLabel(dealSlug, p.median).charAt(0).toUpperCase()}${medianLabel(dealSlug, p.median).slice(1)}` : "Units available"}
                   </span>

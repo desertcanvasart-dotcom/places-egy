@@ -9,7 +9,8 @@ import { ArrowRight, MapPin, Building2, ChevronRight, Building, ShoppingBag, Bri
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { listingUrl } from "@/lib/listings";
-import { getProjectsByType } from "@/lib/projects";
+import { DEVELOPER_DISPLAY_NAMES, getProjectsByType } from "@/lib/projects";
+import { developerNameAr } from "@/lib/developers-ar";
 import { useDocumentMeta } from "@/lib/use-document-meta";
 import { AR_PAGE_META } from "@/lib/page-meta";
 import { localHref } from "@/lib/i18n";
@@ -161,7 +162,7 @@ export default function BusinessBuildingAr() {
                     {developer && (
                       <div className="flex items-center gap-2">
                         <Building2 className="w-3.5 h-3.5 text-white/80" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-white/80">{developer.replace(/-/g, " ")}</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-white/80">{developerNameAr(developer, DEVELOPER_DISPLAY_NAMES[developer] ?? developer.replace(/-/g, " "))}</span>
                       </div>
                     )}
                     <div>

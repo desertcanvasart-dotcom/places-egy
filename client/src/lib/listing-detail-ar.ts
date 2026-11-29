@@ -2,7 +2,7 @@
 // Keep free of "@/" imports, like listing-text-ar.ts. Western digits; the
 // brand stays "PLACES"; project and developer names stay as written.
 
-import { arabicListingTitle, areaAr, txAr } from "./listing-text-ar";
+import { arabicListingTitle, areaAr, projectNameAr, txAr } from "./listing-text-ar";
 import { cleanListingTitle } from "./listing-text";
 
 export const DETAIL_AR = {
@@ -100,7 +100,10 @@ export function arabicFallbackDescription(l: {
   const kind = (l.property_type ?? "admin") === "commercial" ? "وحدة تجارية" : "مكتب إداري";
   const tx = (l.transaction_type ?? "").toLowerCase() === "income-property" ? "مؤجر للبيع" : txAr(l.transaction_type);
   const where = l.location ? ` في ${areaAr(l.location)}` : "";
-  const project = l.project?.trim() ? `، مشروع ${l.project.trim()}` : "";
+  const proj = l.project?.trim() ?? "";
+  const projAr = proj ? projectNameAr(proj) : "";
+  // A street typed as the project ("north 90") is a place, not a project name.
+  const project = !proj ? "" : projAr !== proj ? `، ${projAr}` : `، مشروع ${proj}`;
   const size = l.area_sqm ? `، بمساحة ${n(l.area_sqm)} م²` : "";
   return `${kind} ${tx}${where}${project}${size}. تواصل مع PLACES لمعرفة التفاصيل وحجز معاينة.`.replace(/\s+/g, " ").trim();
 }

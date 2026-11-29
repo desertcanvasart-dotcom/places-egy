@@ -2,7 +2,7 @@
 // HTML. Used at build time (script/prerender.ts) and on request by the server
 // (server/seo/routes.ts), so a post published in WordPress is a proper page
 // immediately instead of after the next deploy.
-import { attr, esc, injectBody, injectJsonLd, injectMeta } from "./html";
+import { arabicSkipNav, attr, esc, injectBody, injectJsonLd, injectMeta } from "./html";
 import { isRedirectedPath } from "../redirects";
 
 const SITE = "https://places-egy.com";
@@ -251,11 +251,12 @@ export function renderBlogPost(shell: string, post: BlogPostMeta, lang: BlogLang
     // Arabic-only post: it is its own default version.
     alternates.push({ hreflang: "x-default", url });
   }
-  const html = injectMeta(
+  const html0 = injectMeta(
     shell,
     { title: post.title, description: post.description, url, image: post.featuredImage ?? undefined },
     { lang, alternates },
   );
+  const html = lang === "ar" ? arabicSkipNav(html0) : html0;
   return injectBody(injectJsonLd(html, articleJsonLd(post, url, lang)), postBody(post, lang, data), lang);
 }
 
@@ -277,7 +278,7 @@ export const BLOG_HUB_META = {
 /** Full HTML for the /blog or /ar/blog hub, from the SPA shell. */
 export function renderBlogHub(shell: string, lang: BlogLang, data: BlogData): string {
   const m = BLOG_HUB_META[lang];
-  const html = injectMeta(
+  const html0 = injectMeta(
     shell,
     { title: m.title, description: m.description, url: `${SITE}${base(lang)}` },
     {
@@ -289,6 +290,7 @@ export function renderBlogHub(shell: string, lang: BlogLang, data: BlogData): st
       ],
     },
   );
+  const html = lang === "ar" ? arabicSkipNav(html0) : html0;
   const otherHub =
     lang === "en"
       ? `<p><a href="/ar/blog" hreflang="ar">Read our blog in Arabic →</a></p>`

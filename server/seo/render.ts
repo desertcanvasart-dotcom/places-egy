@@ -34,7 +34,7 @@ import { landingFaqTopics, type RelatedLink } from "../../client/src/lib/landing
 import { TENANT_REP_PATH, tenantRepHtml } from "../../client/src/lib/tenant-rep-cta";
 import { AR_LIVE, arabicPath, hasArabicTwin, localHref } from "../../client/src/lib/i18n";
 import { CAIRO_AR, FAQ_TOPIC_LABELS_AR, areaCopyAr, dealHeadingAr, hubCopyAr, medianLabelAr, projectLineAr } from "../../client/src/lib/landing-pages-ar";
-import { areaLabelAr, arabicListingTitle, areaAr, currencyAr, furnishingAr, rentedLabelAr, txAr } from "../../client/src/lib/listing-text-ar";
+import { areaLabelAr, arabicListingTitle, areaAr, currencyAr, furnishingAr, projectLocationAr, projectNameAr, rentedLabelAr, txAr } from "../../client/src/lib/listing-text-ar";
 import { HOME_AR, SERVICES_AR } from "../../client/src/lib/home-ar";
 import { beforeGuidesAr } from "../../client/src/lib/guides-ar";
 import { LOCATION_CONTENT_AR } from "../../client/src/lib/location-content-ar";
@@ -326,7 +326,7 @@ export async function renderLandingAr(dealSlug: string, locSlug: string): Promis
       (deal === "rent" ? tenantRepHtml("rent", esc, "ar", ar(TENANT_REP_PATH)) : "") +
       (projects.length >= 2
         ? `<h2>${esc(`أكثر المشروعات بها ${txWord} في ${place}`)}</h2><ul>` +
-          projects.map((p) => `<li>${esc(p.name)}: ${esc(projectLineAr(deal, p.count, p.median))}</li>`).join("") +
+          projects.map((p) => `<li>${esc(projectNameAr(p.name))}: ${esc(projectLineAr(deal, p.count, p.median))}</li>`).join("") +
           `</ul>`
         : "") +
       `<h2>${esc(copy.listHeading)}</h2><ul>` +
@@ -814,7 +814,8 @@ export async function renderListingAr(l: SeoListing): Promise<string> {
     ["السعر", esc(formatPriceAr(l))],
     ["المساحة", l.area_sqm ? esc(areaLabelAr(l)) : "عند الطلب"],
     ["المنطقة", locSlug ? `<a href="${ar(`/locations/${locSlug}`)}">${esc(areaAr(l.location))}</a>` : esc(areaAr(l.location))],
-    ...(l.location_area ? ([["الحي", esc(l.location_area.replace(/^[\s|]+|[\s|]+$/g, ""))]] as Array<[string, string]>) : []),
+    // District, unless it only repeats the area ("new cairo" under التجمع الخامس).
+    ...(l.location_area && projectLocationAr(l.location_area) && projectLocationAr(l.location_area) !== areaAr(l.location) ?([["الحي", esc(projectLocationAr(l.location_area))]] as Array<[string, string]>) : []),
     ...(l.building_name?.trim() ? ([["المبنى", esc(l.building_name.trim())]] as Array<[string, string]>) : []),
     ...(l.street_name?.trim() ? ([["الشارع", esc(l.street_name.trim())]] as Array<[string, string]>) : []),
     ...(condition ? ([["التشطيب", esc(condition)]] as Array<[string, string]>) : []),

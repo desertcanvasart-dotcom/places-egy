@@ -18,7 +18,7 @@ const PROJECTS = getProjectsByDeveloper("kvrd");
 const FACT_BULLETS = [
   "الاسم اختصار لـ Knowledge, Vision, Research, Development (المعرفة، الرؤية، البحث، التطوير)، بنهج قائم على البحث تدعمه مؤسسة بحثية داخلية (Research Foundation)",
   "مشروعان تجاريان رئيسيان في التجمع الخامس: Polaris (شارع التسعين الشمالي) وSidewalk (المربع الذهبي)",
-  "Polaris أول مشروع تجاري في مصر يضم تقنية pixel mapping وتقنية \"Magic in the Air\" الغامرة",
+  "Polaris أول مشروع تجاري في مصر يضم تقنية الإضاءة التفاعلية للواجهة (pixel mapping) وتقنية \"Magic in the Air\" الغامرة",
   "يُقدَّم Sidewalk كأول ستريب مول متكامل بالكامل في التجمع الخامس، وقد طُوِّر بالشراكة مع OUD",
   "مواقع استراتيجية على مسافة قريبة سيرًا من الجامعة الأمريكية بالقاهرة (AUC) وجامعة المستقبل (FUE) والكلية الكندية الدولية (CIC) والكمبوندات السكنية عالية الكثافة في التجمع الخامس",
 ];
@@ -160,7 +160,7 @@ export default function KvrdPageAr() {
               تتركز محفظة KVRD التجارية في اثنين من أهم محاور المحلات التجارية والمكاتب في التجمع الخامس. يقع{" "}
               <span className="text-accent font-medium">Polaris</span>
               {" "}على شارع التسعين الشمالي بالقرب من الجامعة الأمريكية بالقاهرة (AUC) وجامعة المستقبل (FUE) والكلية الكندية الدولية (CIC)، ويُقدَّم كمول متعدد الاستخدامات يجمع المكاتب والمحلات التجارية والمطاعم والمقاهي والترفيه، وهو أول مشروع تجاري في مصر يقدم{" "}
-              <strong className="text-primary font-semibold">تقنية pixel mapping وتقنية &quot;Magic in the Air&quot; الحسية الغامرة</strong>
+              <strong className="text-primary font-semibold">تقنية الإضاءة التفاعلية للواجهة (pixel mapping) وتقنية &quot;Magic in the Air&quot; الحسية الغامرة</strong>
               .{" "}
               أما{" "}
               <span className="text-accent font-medium">Sidewalk</span>

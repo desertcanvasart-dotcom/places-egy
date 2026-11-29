@@ -16,6 +16,7 @@ import {
   areaLabelAr,
   currencyAr,
   furnishingAr,
+  projectNameAr,
   rentedLabelAr,
   subtypeAr,
   txAr,
@@ -43,6 +44,10 @@ export function ListingCardAr({ listing }: { listing: Listing }) {
     rawProject && !Object.keys(AREA_AR).some((k) => norm(k) === norm(rawProject)) && norm(rawProject) !== norm(listing.location ?? "")
       ? rawProject
       : "";
+  // A street or area typed as the project ("north 90") reads in Arabic; real
+  // project names stay in Latin letters.
+  const projectAr = project ? projectNameAr(project) : "";
+  const projectIsAr = projectAr !== project;
   const open = () => trackEvent("view_full_details_click", { ...listingEventParams(listing), lang: "ar" });
 
   return (
@@ -100,7 +105,7 @@ export function ListingCardAr({ listing }: { listing: Listing }) {
             {project && (
               <>
                 <span aria-hidden className="shrink-0 text-muted-foreground/60">·</span>
-                <bdi dir="ltr" className="truncate">{project}</bdi>
+                <bdi dir={projectIsAr ? "rtl" : "ltr"} className="truncate">{projectIsAr ? projectAr : project}</bdi>
               </>
             )}
           </span>

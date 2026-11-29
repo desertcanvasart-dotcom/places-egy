@@ -48,17 +48,49 @@ const PLACE_PART_AR: Record<string, string> = {
   "Shofiat": "الشويفات",
   "Smart Village East": "القرية الذكية الشرقية",
   "Suez Road": "طريق السويس",
+  // Variants typed in listing districts (29 Nov audit).
+  "Fifth Settlement": "التجمع الخامس",
+  "5th Settlement": "التجمع الخامس",
+  "Sokhna Road": "طريق السخنة",
+  "North 90th Street": "شارع التسعين الشمالي",
+  "North 90th": "شارع التسعين الشمالي",
+  "North 90": "شارع التسعين الشمالي",
+  north90: "شارع التسعين الشمالي",
+  "South 90th Street": "شارع التسعين الجنوبي",
+  "South 90th": "شارع التسعين الجنوبي",
+  "South 90": "شارع التسعين الجنوبي",
+  "South Teseen": "شارع التسعين الجنوبي",
+  "South 90th Street-New Cairo": "شارع التسعين الجنوبي، التجمع الخامس",
+  "Directly on South 90th": "على شارع التسعين الجنوبي مباشرة",
+  "Ben Zayed Axis": "محور بن زايد",
+  "El Rehab": "الرحاب",
+  "Banking District, New Cairo": "الحي المالي، التجمع الخامس",
 };
 
 /** "New Cairo · South 90 Street" → "التجمع الخامس · شارع التسعين الجنوبي" (unknown parts stay as written). */
+// Case-insensitive lookup: listing districts are typed by hand ("new cairo", "NEW CAIRO").
+const PART_AR_LOWER = new Map(
+  Object.entries({ ...PLACE_PART_AR, ...AREA_AR }).map(([k, v]) => [k.toLowerCase(), v]),
+);
+
+/** Also accepts "|" separators (listing districts are often "New Cairo | 90 Street"). */
 export const projectLocationAr = (location: string): string =>
   location
-    .split("·")
-    .map((part) => {
-      const p = part.trim();
-      return AREA_AR[p] ?? PLACE_PART_AR[p] ?? p;
-    })
+    .split(/[·|]/)
+    .map((part) => part.trim().replace(/\s+/g, " "))
+    .filter(Boolean)
+    .map((p) => AREA_AR[p] ?? PLACE_PART_AR[p] ?? PART_AR_LOWER.get(p.toLowerCase()) ?? p)
     .join(" · ");
+
+/**
+ * A listing's "project" field, for Arabic pages: a street or area typed there
+ * ("north 90", "North 90th Street") reads in Arabic; a real project name
+ * ("Mivida Business Park") stays as written.
+ */
+export const projectNameAr = (name: string): string => {
+  const ar = projectLocationAr(name);
+  return /[؀-ۿ]/.test(ar) ? ar : name;
+};
 
 const FURNISHING_AR: Record<string, string> = {
   "core-shell": "كور آند شل",

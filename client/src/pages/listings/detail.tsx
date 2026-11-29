@@ -27,7 +27,7 @@ import { marked } from "marked";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { useLang } from "@/lib/ui-text";
 import { arabicPath, localHref } from "@/lib/i18n";
-import { areaAr, currencyAr, furnishingAr, projectLocationAr, rentedLabelAr, subtypeAr, txAr } from "@/lib/listing-text-ar";
+import { areaAr, currencyAr, furnishingAr, projectLocationAr, projectNameAr, rentedLabelAr, subtypeAr, txAr } from "@/lib/listing-text-ar";
 import { dealHeadingAr } from "@/lib/landing-pages-ar";
 import {
   DETAIL_AR,
@@ -587,7 +587,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                 </h2>
                 {A ? (
                   <div className="grid sm:grid-cols-2 gap-3">
-                    <DetailRow icon={MapPin} label={A.labels.project} value={listing.project ? <bdi>{formatLabel(listing.project)}</bdi> : null} />
+                    <DetailRow icon={MapPin} label={A.labels.project} value={listing.project ? <bdi>{projectNameAr(listing.project) !== listing.project ? projectNameAr(listing.project) : formatLabel(listing.project)}</bdi> : null} />
                     <DetailRow icon={MapPin} label={A.labels.location} value={areaAr(listing.location)} />
                     {listing.location_area && (
                       <DetailRow icon={MapPin} label={A.labels.area} value={<bdi>{projectLocationAr(listing.location_area)}</bdi>} />

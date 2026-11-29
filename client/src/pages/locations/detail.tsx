@@ -38,7 +38,7 @@ import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { ListingCardAr } from "@/components/listings/ListingCardAr";
 import { LOCATION_CONTENT_AR } from "@/lib/location-content-ar";
 import { useLang } from "@/lib/ui-text";
-import { areaAr, subtypeAr } from "@/lib/listing-text-ar";
+import { areaAr, projectLocationAr, subtypeAr } from "@/lib/listing-text-ar";
 
 // Arabic area guides (/ar/locations/{slug}, 29 Nov): same template, Arabic
 // content from lib/location-content-ar.ts, Arabic labels below.
@@ -486,7 +486,7 @@ export default function LocationDetail() {
                         </h3>
                         <div className="flex items-center gap-1.5 text-sm text-white/80">
                           <MapPin className="w-3.5 h-3.5 text-accent" />
-                          {A ? project.location.split("·").map((p) => areaAr(p.trim())).join(" · ") : project.location}
+                          {A ? projectLocationAr(project.location) : project.location}
                         </div>
                       </div>
                     </div>
