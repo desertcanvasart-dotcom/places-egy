@@ -4,7 +4,7 @@ import { COMPANY_PROFILE_DOWNLOAD_NAME, COMPANY_PROFILE_HREF } from "@/lib/compa
 import { Footer } from "@/components/layout/Footer";
 import { CornerSlideMagnet } from "@/components/magnets/CornerSlideMagnet";
 import { ClientsStrip } from "@/components/ClientsStrip";
-import { ShieldCheck, TrendingUp, Users, Award, Building2, HeartHandshake, Download } from "lucide-react";
+import { ShieldCheck, TrendingUp, Users, Award, Building2, HeartHandshake, Download, MapPin, Handshake, FileCheck2, LineChart } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { aboutPageSchema, breadcrumbSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
@@ -22,6 +22,12 @@ const WHY_AR = {
     "في PLACES نقدم حلولًا عقارية متخصصة بخبرة عميقة في قطاع واحد: المكاتب الإدارية، بيعًا وإيجارًا واستشارة.",
     "ومن خلال معرفتنا القوية بالسوق وعلاقاتنا الواسعة في القطاع، نساعد المطورين والملاك والمستثمرين والمستأجرين على اتخاذ قرارات واثقة والحصول على أفضل الفرص المتاحة.",
   ],
+  focusEyebrow: "تخصصنا",
+  focusLine: "نتخصص في المكاتب الإدارية، ولا شيء غيرها.",
+  whoLabel: "نعمل مع",
+  who: ["المطورين", "ملاك العقارات", "المستثمرين", "المستأجرين"],
+  stepsTitle: "كيف نعمل معك",
+  stepsCount: "5 خطوات",
   steps: [
     { label: "اختيار الموقع", desc: "تحديد الموقع المثالي لنشاطك." },
     { label: "تحديد العقار", desc: "إيجاد المباني والمساحات المكتبية المناسبة." },
@@ -66,6 +72,19 @@ const WHY_AR = {
   whatsapp: "مرحبًا، أود حجز استشارة لمدة 15 دقيقة مع أحد مستشاري PLACES.",
   schemaName: "لماذا PLACES",
 };
+
+const ABOUT_EN = [
+  "At PLACES, we provide specialized real estate solutions with deep expertise in one focused sector: administrative office real estate — including sales, leasing, and consultancy.",
+  "Through strong market knowledge and extensive industry relationships, we help developers, property owners, investors, and tenants make confident decisions and secure the best available opportunities.",
+];
+const WHO_EN = ["Developers", "Property owners", "Investors", "Tenants"];
+const STEPS_EN = [
+  { n: "01", icon: MapPin, label: "Site selection", desc: "Identifying the ideal location for your business." },
+  { n: "02", icon: Building2, label: "Property identification", desc: "Sourcing the right buildings and office spaces." },
+  { n: "03", icon: Handshake, label: "Negotiation", desc: "Securing the best possible terms on every deal." },
+  { n: "04", icon: FileCheck2, label: "Contract review", desc: "Making sure paperwork protects your interests." },
+  { n: "05", icon: LineChart, label: "Investment advisory", desc: "Strategic guidance for long-term asset performance." },
+];
 
 export default function WhyPlaces() {
   const { isAr, href: L } = useLang();
@@ -150,53 +169,67 @@ export default function WhyPlaces() {
         </div>
       </section>
 
-      {/* About: two-column split — narrative on the left, numbered service
-          list on the right. Breaks the wall-of-text into something scannable. */}
-      <section className="bg-secondary/30 pt-2 pb-16">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-stretch">
-            <div className="border-s-2 border-accent ps-6 space-y-5">
-              {A ? (
-                A.about.map((t) => (
-                  <p key={t} className="text-base md:text-lg text-primary font-medium leading-relaxed">{t}</p>
-                ))
-              ) : (
-                <>
-              <p className="text-base md:text-lg text-primary font-medium leading-relaxed">
-                At PLACES, we provide specialized real estate solutions with
-                deep expertise in one focused sector: administrative office
-                real estate — including sales, leasing, and consultancy.
+      {/* About (30 Nov redesign): a dark statement panel (what we focus on,
+          who we help) beside the five steps as a connected journey with
+          icons. Logical properties (start/end) so Arabic mirrors itself. */}
+      <section className="bg-secondary/30 pt-2 pb-16 md:pb-20">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+            {/* Statement panel */}
+            <div className="lg:col-span-5 relative overflow-hidden rounded-3xl bg-primary text-white p-7 md:p-10 flex flex-col">
+              <div aria-hidden className="pointer-events-none absolute -top-28 -end-28 h-72 w-72 rounded-full bg-accent/30 blur-3xl" />
+              <div aria-hidden className="pointer-events-none absolute -bottom-32 -start-24 h-64 w-64 rounded-full bg-white/5 blur-3xl" />
+              <span className="relative text-xs font-bold uppercase tracking-widest text-accent">
+                {A ? A.focusEyebrow : "Our focus"}
+              </span>
+              <p className="relative mt-4 text-2xl md:text-[2rem] font-serif font-bold leading-snug text-balance">
+                {A ? A.focusLine : "Administrative offices. Nothing else."}
               </p>
-              <p className="text-base md:text-lg text-primary font-medium leading-relaxed">
-                Through strong market knowledge and extensive industry
-                relationships, we help developers, property owners, investors,
-                and tenants make confident decisions and secure the best
-                available opportunities.
-              </p>
-                </>
-              )}
+              <div className="relative mt-6 space-y-4 text-[15px] md:text-base text-white/75 leading-relaxed">
+                {(A ? A.about : ABOUT_EN).map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
+              <div className="relative mt-auto pt-8">
+                <p className="text-xs text-white/50 mb-3">{A ? A.whoLabel : "Who we work with"}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {(A ? A.who : WHO_EN).map((w) => (
+                    <li key={w} className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs md:text-sm text-white/85">
+                      {w}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <ul className="space-y-2">
-              {[
-                { n: "01", label: "Site selection", desc: "Identifying the ideal location for your business." },
-                { n: "02", label: "Property identification", desc: "Sourcing the right buildings and office spaces." },
-                { n: "03", label: "Negotiation", desc: "Securing the best possible terms on every deal." },
-                { n: "04", label: "Contract review", desc: "Making sure paperwork protects your interests." },
-                { n: "05", label: "Investment advisory", desc: "Strategic guidance for long-term asset performance." },
-              ].map((item, i) => (A ? { ...item, ...A.steps[i] } : item)).map((item) => (
-                <li
-                  key={item.n}
-                  className="flex gap-3 rounded-lg border border-border/40 bg-background/40 px-3 py-2.5 transition-colors hover:border-accent/40 hover:bg-background/70"
-                >
-                  <span className="text-[11px] font-bold text-accent tracking-widest pt-0.5 shrink-0">{item.n}</span>
-                  <div>
-                    <p className="text-sm font-serif font-semibold text-primary leading-tight">{item.label}</p>
-                    <p className="text-xs text-muted-foreground leading-snug mt-0.5">{item.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            {/* The five steps, as one connected journey */}
+            <div className="lg:col-span-7 flex flex-col rounded-3xl bg-background border border-border/50 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.25)] p-6 md:p-9">
+              <div className="flex items-baseline justify-between gap-4 mb-7">
+                <h2 className="text-xl md:text-2xl font-serif font-bold text-primary">
+                  {A ? A.stepsTitle : "How we work with you"}
+                </h2>
+                <span className="text-xs font-semibold text-accent shrink-0">{A ? A.stepsCount : "5 steps"}</span>
+              </div>
+              <ol className="flex flex-1 flex-col">
+                {STEPS_EN.map((item, i) => (A ? { ...item, ...A.steps[i] } : item)).map((item, i, all) => (
+                  <li key={item.n} className="group relative flex gap-4 md:gap-5 pb-6 last:pb-0 lg:flex-1 lg:last:flex-none">
+                    {i < all.length - 1 && (
+                      <span aria-hidden className="absolute start-5 top-12 bottom-1 w-px bg-gradient-to-b from-accent/40 to-border" />
+                    )}
+                    <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent ring-4 ring-background transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                      <item.icon className="h-[18px] w-[18px]" aria-hidden />
+                    </span>
+                    <div className="flex-1 pt-1">
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="text-xs font-bold text-accent/70 tabular-nums">{item.n}</span>
+                        <h3 className="text-base md:text-lg font-serif font-semibold text-primary leading-tight">{item.label}</h3>
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed mt-1">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
