@@ -343,7 +343,7 @@ export default function AmerGroupPageAr() {
         <div className="container mx-auto px-6 md:px-10">
           <div className="bg-primary rounded-3xl p-12 md:p-20 text-center">
             <span className="text-xs font-bold uppercase tracking-wider text-accent">
-              اعثر على مساحتك
+              اكتشف المساحات المتاحة
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-bold text-white mt-3 mb-4">
               تبحث عن مكتب أو مساحة تجارية في أحد مشروعات عامر جروب؟

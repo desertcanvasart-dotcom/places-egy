@@ -107,7 +107,7 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
   "/ar/services/income-generating-property": {
     title: "عقارات مدرة للدخل في مصر | مكاتب بعائد إيجاري | PLACES",
     description:
-      "اعثر على مكاتب ووحدات تجارية تحقق دخلًا إيجاريًا ثابتًا في مصر: نتحقق من طلب المستأجرين ونحسب العائد الصافي ونراجع عقد الإيجار قبل أن تشتري.",
+      "نوفر لك مكاتب ووحدات تجارية تحقق دخلًا إيجاريًا ثابتًا في مصر، ونتحقق من طلب المستأجرين ونحسب العائد الصافي ونراجع عقد الإيجار قبل أن تشتري.",
     url: `${SITE}/ar/services/income-generating-property`,
   },
   "/ar/guides": {
