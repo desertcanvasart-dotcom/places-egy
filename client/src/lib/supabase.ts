@@ -60,4 +60,10 @@ export type Listing = {
   rental_status?: "available" | "rented";
   rental_start?: string | null;
   rental_end?: string | null;
+  // Arabic text (29 Nov). Filled automatically after a save ("auto"), or
+  // corrected by the team in the admin ("edited", never overwritten).
+  title_ar?: string | null;
+  description_ar?: string | null;
+  description_ar_source?: "auto" | "edited" | null;
+  description_ar_updated_at?: string | null;
 };

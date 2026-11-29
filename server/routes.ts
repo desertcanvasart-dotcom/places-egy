@@ -10,6 +10,7 @@ import multer from "multer";
 import { supabaseAdmin } from "./supabase";
 import { requireAdmin } from "./admin-auth";
 import { strictLimiter, adminLimiter, uploadLimiter } from "./rate-limit";
+import { queueListingTranslation } from "./listing-translate";
 import { listingInsertSchema, listingUpdateSchema } from "./listing-schema";
 import { dealInsertSchema, dealUpdateSchema } from "./deal-schema";
 import { clientLogoInsertSchema, clientLogoUpdateSchema } from "./client-logo-schema";
@@ -991,7 +992,14 @@ export async function registerRoutes(
         return res.status(503).json({ message: "Supabase not configured" });
       }
       // updated_at/created_at/hotdesk_listing_id are server-owned; the dashboard may echo them back.
-      const { updated_at: _ignored, created_at: _ignoredCreated, hotdesk_listing_id: _hotdeskId, ...body } = req.body ?? {};
+      const {
+        updated_at: _ignored,
+        created_at: _ignoredCreated,
+        hotdesk_listing_id: _hotdeskId,
+        description_ar_source: _arSource,
+        description_ar_updated_at: _arUpdated,
+        ...body
+      } = req.body ?? {};
       const parsed = listingInsertSchema.safeParse(body);
       if (!parsed.success) {
         return res.status(400).json({ message: "Invalid listing payload" });
@@ -1000,9 +1008,13 @@ export async function registerRoutes(
       if (problems.length) {
         return res.status(422).json({ message: `Listing not saved. ${problems.join(" | ")}` });
       }
+      const arTyped = !!(parsed.data.title_ar?.trim() || parsed.data.description_ar?.trim());
+      const insertRow = arTyped
+        ? { ...parsed.data, description_ar_source: "edited", description_ar_updated_at: new Date().toISOString() }
+        : (({ title_ar: _t, description_ar: _d, ...rest }) => rest)(parsed.data);
       let { error, data } = await supabaseAdmin
         .from("listings")
-        .insert(parsed.data)
+        .insert(insertRow)
         .select()
         .single();
       if (error && missingNewColumns(error.message)) {
@@ -1011,6 +1023,7 @@ export async function registerRoutes(
       if (error) return res.status(400).json({ message: error.message });
       syncListingToHotdesk(data, data.id, "created");
       invalidateInventory();
+      if (!arTyped) queueListingTranslation(data.id, invalidateInventory);
       res.json(data);
     },
   );
@@ -1028,7 +1041,14 @@ export async function registerRoutes(
         return res.status(400).json({ message: "Invalid id" });
       }
       // updated_at/created_at/hotdesk_listing_id are server-owned; the dashboard may echo them back.
-      const { updated_at: _ignored, created_at: _ignoredCreated, hotdesk_listing_id: _hotdeskId, ...body } = req.body ?? {};
+      const {
+        updated_at: _ignored,
+        created_at: _ignoredCreated,
+        hotdesk_listing_id: _hotdeskId,
+        description_ar_source: _arSource,
+        description_ar_updated_at: _arUpdated,
+        ...body
+      } = req.body ?? {};
       const parsed = listingUpdateSchema.safeParse(body);
       if (!parsed.success) {
         return res.status(400).json({ message: "Invalid listing payload" });
@@ -1042,7 +1062,30 @@ export async function registerRoutes(
           }
         }
       }
-      const changes = { ...parsed.data, updated_at: new Date().toISOString() };
+      // Arabic text (29 Nov). The form echoes title_ar/description_ar back;
+      // only a non-empty value that differs from the stored one counts as the
+      // team's own edit (an empty echo never clears a translation that arrived
+      // after the form was opened).
+      const { data: before } = await supabaseAdmin
+        .from("listings")
+        .select("title,description,title_ar,description_ar,description_ar_source")
+        .eq("id", id)
+        .single();
+      const { title_ar: bodyTitleAr, description_ar: bodyDescAr, ...englishFields } = parsed.data;
+      const arChanges: Record<string, unknown> = {};
+      if (bodyTitleAr?.trim() && bodyTitleAr.trim() !== (before?.title_ar ?? "")) arChanges.title_ar = bodyTitleAr.trim();
+      if (bodyDescAr?.trim() && bodyDescAr.trim() !== (before?.description_ar ?? "")) arChanges.description_ar = bodyDescAr.trim();
+      const arEdited = Object.keys(arChanges).length > 0;
+      if (arEdited) {
+        arChanges.description_ar_source = "edited";
+        arChanges.description_ar_updated_at = new Date().toISOString();
+      }
+      const englishChanged =
+        (englishFields.title !== undefined && englishFields.title !== (before?.title ?? "")) ||
+        (englishFields.description !== undefined && (englishFields.description ?? "") !== (before?.description ?? ""));
+      const translateAfter =
+        !arEdited && before?.description_ar_source !== "edited" && (englishChanged || !before?.title_ar);
+      const changes = { ...englishFields, ...arChanges, updated_at: new Date().toISOString() };
       let { error, data } = await supabaseAdmin.from("listings").update(changes).eq("id", id).select().single();
       if (error && missingNewColumns(error.message)) {
         ({ error, data } = await supabaseAdmin.from("listings").update(withoutNewColumns(changes)).eq("id", id).select().single());
@@ -1051,6 +1094,7 @@ export async function registerRoutes(
       forgetListing(id);
       syncListingToHotdesk(data, id, "updated");
       invalidateInventory();
+      if (translateAfter) queueListingTranslation(id, invalidateInventory);
       res.json(data);
     },
   );

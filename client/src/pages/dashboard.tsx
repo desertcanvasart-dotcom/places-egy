@@ -595,6 +595,40 @@ function ListingFormDialog({
               />
             </div>
 
+            {/* Arabic text (29 Nov): translated automatically after saving. Editing
+                it here marks it as the team's own text, which is never overwritten. */}
+            <div className="col-span-2 space-y-1.5 rounded-xl border border-border/60 bg-muted/40 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label className="text-sm font-medium text-primary">Arabic title and description</Label>
+                <span className="text-xs text-muted-foreground">
+                  {!form.id
+                    ? "Translated automatically after you save"
+                    : form.description_ar_source === "edited"
+                      ? "Edited by the team: kept as is"
+                      : form.title_ar
+                        ? "Translated automatically: edit to correct it"
+                        : "Translation on its way: reopen in a minute"}
+                </span>
+              </div>
+              <input
+                dir="rtl"
+                lang="ar"
+                value={form.title_ar ?? ""}
+                onChange={(e) => set("title_ar", e.target.value)}
+                placeholder="العنوان بالعربية"
+                className="flex h-9 w-full rounded-full border border-input bg-white px-4 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              />
+              <textarea
+                dir="rtl"
+                lang="ar"
+                value={form.description_ar ?? ""}
+                onChange={(e) => set("description_ar", e.target.value)}
+                rows={4}
+                placeholder="الوصف بالعربية"
+                className="flex w-full rounded-2xl border border-input bg-white px-4 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              />
+            </div>
+
             <div className="col-span-2 space-y-2">
               <Label className="text-sm font-medium text-primary">Images</Label>
               <label className="flex items-center justify-center gap-2 bg-white border-2 border-dashed border-border/60 rounded-xl py-6 hover:border-accent/50 transition-colors cursor-pointer">

@@ -61,6 +61,11 @@ const listingFields = z
     rental_status: z.enum(["available", "rented"]).optional(),
     rental_start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
     rental_end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
+    // Arabic text (29 Nov). Filled automatically after a save; the team can
+    // correct it in the admin (then it is never overwritten). The source and
+    // timestamp columns are server-owned and stripped in the routes.
+    title_ar: z.string().max(500).nullable().optional(),
+    description_ar: z.string().max(30000).nullable().optional(),
   })
   .strict();
 
