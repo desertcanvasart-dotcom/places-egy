@@ -30,7 +30,10 @@ export function registerSeoRoutes(app: Express, distPath: string): void {
         if (out === null) return next();
         const rendered = typeof out === "string" ? out : out.html;
         // Pages with a live Arabic twin carry en / ar / x-default hreflang.
-        const html = ensureAlternates(rendered, typeof out === "string" ? alternatesFor(req.path) : out.pair);
+        // Cloudflare rewrites some paths to ".../index.html" (e.g. /listings):
+        // pair them under their real address.
+        const pagePath = req.path.replace(/\/index\.html$/, "") || "/";
+        const html = ensureAlternates(rendered, typeof out === "string" ? alternatesFor(pagePath) : out.pair);
         res.setHeader("Cache-Control", "no-cache");
         res.type("html").send(html);
       } catch (err) {
