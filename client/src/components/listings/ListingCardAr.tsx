@@ -11,6 +11,7 @@ import { supabaseImage, supabaseImageOnError } from "@/lib/image-url";
 import { trackEvent, listingEventParams } from "@/lib/analytics";
 import {
   AREA_AR,
+  arabicBidi,
   arabicListingTitle,
   areaAr,
   areaLabelAr,
@@ -92,7 +93,7 @@ export function ListingCardAr({ listing }: { listing: Listing }) {
         </div>
         <h3 className="font-serif-ar text-base font-semibold leading-snug line-clamp-2">
           <Link href={href} onClick={open} className="hover:text-accent transition-colors">
-            {title}
+            {arabicBidi(title)}
           </Link>
         </h3>
         <div className="flex items-center gap-1.5 text-muted-foreground text-sm mt-0.5">

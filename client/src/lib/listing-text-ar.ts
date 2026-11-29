@@ -82,6 +82,32 @@ export const projectLocationAr = (location: string): string =>
     .map((p) => AREA_AR[p] ?? PLACE_PART_AR[p] ?? PART_AR_LOWER.get(p.toLowerCase()) ?? p)
     .join(" · ");
 
+// ── Mixed Arabic + Latin text on screen (30 Nov) ─────────────────────────────
+// In right-to-left text a Latin name followed by a number becomes one
+// left-to-right chunk: "في The Ark – 8,000 م²" showed as "في 8,000 – The Ark م²".
+// Wrapping each Latin run in an isolate (U+2068 … U+2069) keeps it in place;
+// spaced phone numbers get a left-to-right isolate (U+2066) so "+20 10 63618217"
+// doesn't come out as "63618217 10 20+". Display only: never in <title>,
+// meta tags or structured data.
+const LATIN_TOKEN = "(?=[A-Za-z0-9.&'’-]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9.&'’-]*";
+const LATIN_RUN = new RegExp(`(?<![A-Za-z0-9])${LATIN_TOKEN}(?:[ \\t]+(?:\\d+[ \\t]+)*${LATIN_TOKEN})*`, "g");
+const SPACED_PHONE = /(?:\+\d|\b0\d)[\d ]{7,}\d/g;
+
+/** Isolate Latin runs and spaced phone numbers inside Arabic text. */
+export function arabicBidi(text: string): string {
+  return text
+    .replace(SPACED_PHONE, (m) => (/\s/.test(m) ? `⁦${m}⁩` : m))
+    .replace(LATIN_RUN, (m) => `⁨${m}⁩`);
+}
+
+/** Same, for Markdown: link targets, bare URLs and inline code stay untouched. */
+export function arabicBidiMarkdown(markdown: string): string {
+  return markdown
+    .split(/(\]\([^)]*\)|https?:\/\/\S+|`[^`]*`|<[^>]+>)/)
+    .map((part, i) => (i % 2 ? part : arabicBidi(part)))
+    .join("");
+}
+
 /**
  * A listing's "project" field, for Arabic pages: a street or area typed there
  * ("north 90", "North 90th Street") reads in Arabic; a real project name

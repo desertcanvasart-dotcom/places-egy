@@ -27,7 +27,8 @@ import { marked } from "marked";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { useLang } from "@/lib/ui-text";
 import { arabicPath, localHref } from "@/lib/i18n";
-import { areaAr, currencyAr, furnishingAr, projectLocationAr, projectNameAr, rentedLabelAr, subtypeAr, txAr } from "@/lib/listing-text-ar";
+import { arabicBidi, arabicBidiMarkdown, areaAr, currencyAr, furnishingAr, projectLocationAr, projectNameAr, rentedLabelAr, subtypeAr, txAr } from "@/lib/listing-text-ar";
+import { developerNameAr } from "@/lib/developers-ar";
 import { dealHeadingAr } from "@/lib/landing-pages-ar";
 import {
   DETAIL_AR,
@@ -378,7 +379,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
             <ChevronRightIcon className="w-3.5 h-3.5 rtl:rotate-180" />
             <Link href={LISTINGS} className="hover:text-primary transition-colors">{A ? A.listings : "Listings"}</Link>
             <ChevronRightIcon className="w-3.5 h-3.5 rtl:rotate-180" />
-            <span className="text-primary line-clamp-1">{pageTitle}</span>
+            <span className="text-primary line-clamp-1">{A ? arabicBidi(pageTitle) : pageTitle}</span>
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -394,7 +395,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                 </span>
               )}
               <h1 className="text-2xl md:text-4xl font-serif font-bold text-primary leading-tight">
-                {pageTitle}
+                {A ? arabicBidi(pageTitle) : pageTitle}
               </h1>
               <div className="flex items-center gap-2 md:gap-3 mt-3 text-muted-foreground flex-wrap">
                 <div className="flex items-center gap-2 shrink-0">
@@ -413,9 +414,8 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                 {listing.developer && (
                   <span
                     className="text-[10px] font-bold uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-full shrink-0"
-                    dir={A ? "ltr" : undefined}
                   >
-                    {getEnumLabel(DEVELOPER_OPTIONS, listing.developer)}
+                    {A ? developerNameAr(listing.developer, getEnumLabel(DEVELOPER_OPTIONS, listing.developer)) : getEnumLabel(DEVELOPER_OPTIONS, listing.developer)}
                   </span>
                 )}
               </div>
@@ -575,7 +575,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                         // Descriptions often start with "# Title" in Markdown; the
                         // page already has its H1 (the listing title), so headings
                         // inside the description start at H2.
-                        (marked.parse(description, { async: false }) as string).replace(/<(\/?)h1\b/gi, "<$1h2"),
+                        (marked.parse(A && arDescription ? arabicBidiMarkdown(description) : description, { async: false }) as string).replace(/<(\/?)h1\b/gi, "<$1h2"),
                       ),
                     }}
                   />
@@ -607,7 +607,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                       <DetailRow
                         icon={Building2}
                         label={A.labels.developer}
-                        value={<bdi dir="ltr">{getEnumLabel(DEVELOPER_OPTIONS, listing.developer)}</bdi>}
+                        value={<bdi>{developerNameAr(listing.developer, getEnumLabel(DEVELOPER_OPTIONS, listing.developer))}</bdi>}
                       />
                     )}
                     {listing.area_sqm != null && (

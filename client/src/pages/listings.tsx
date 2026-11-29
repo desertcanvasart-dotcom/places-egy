@@ -466,7 +466,7 @@ export default function ListingsPage() {
                 {A ? (mapOpen ? A.hideMap : A.showMap) : mapOpen ? "Hide map" : "Show map"}
               </button>
             )}
-            <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
+            <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)} dir={A ? "rtl" : "ltr"}>
               <SelectTrigger aria-label={A ? A.sortAria : "Sort listings"} className="w-auto h-10 px-4 gap-1.5 rounded-full bg-white border-border/60 text-sm">
                 <span className="text-muted-foreground">{A ? A.sortLabel : "Sort:"}</span>
                 <SelectValue />
