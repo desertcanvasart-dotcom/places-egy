@@ -16,6 +16,39 @@ import {
   addServerFavorite,
 } from "@/lib/account";
 import { trackEvent } from "@/lib/analytics";
+import { useLang } from "@/lib/ui-text";
+
+// Popup text in both languages (29 Nov).
+const SG = {
+  en: {
+    close: "Close",
+    eyebrow: "Quick signup · 15 seconds",
+    title: "Save more listings to your account",
+    intro: "Your first favorite is already saved. Create a free account to keep saving, view them on any device, and get matched with new listings.",
+    doneTitle: "Account created — you're in.",
+    doneText: "Your saved list is now synced to your account.",
+    name: "Full name",
+    email: "Email",
+    phone: "Phone",
+    creating: "Creating account…",
+    create: "Create my account",
+    note: "We'll only use your info to save your list and share matching listings. No spam.",
+  },
+  ar: {
+    close: "إغلاق",
+    eyebrow: "تسجيل سريع · 15 ثانية",
+    title: "احفظ المزيد من الوحدات في حسابك",
+    intro: "تم حفظ أول وحدة بالفعل. أنشئ حسابًا مجانيًا لتواصل الحفظ، وتطّلع على وحداتك المحفوظة من أي جهاز، وتصلك الوحدات الجديدة المناسبة لك.",
+    doneTitle: "تم إنشاء حسابك بنجاح",
+    doneText: "قائمتك المحفوظة أصبحت متاحة الآن في حسابك.",
+    name: "الاسم بالكامل",
+    email: "البريد الإلكتروني",
+    phone: "رقم الهاتف",
+    creating: "جارٍ إنشاء الحساب…",
+    create: "أنشئ حسابي",
+    note: "نستخدم بياناتك فقط لحفظ قائمتك وإرسال الوحدات المناسبة لك، دون رسائل مزعجة.",
+  },
+};
 
 // Blocking modal that appears when an anonymous visitor hits the favorites
 // cap. Sits at App root so any FavoriteButton can trigger it via the
@@ -36,6 +69,8 @@ import { trackEvent } from "@/lib/analytics";
 
 export function SignupGateModal() {
   const qc = useQueryClient();
+  const { lang, isAr } = useLang();
+  const T = SG[lang];
   const [open, setOpen] = useState(false);
   const [pendingListingId, setPendingListingId] = useState<number | undefined>();
 
@@ -132,6 +167,8 @@ export function SignupGateModal() {
       onClick={() => setOpen(false)}
     >
       <div
+        dir={isAr ? "rtl" : "ltr"}
+        lang={isAr ? "ar" : undefined}
         className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-primary/10 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -139,24 +176,22 @@ export function SignupGateModal() {
         <div className="bg-primary text-white px-6 py-5 relative">
           <button
             onClick={() => setOpen(false)}
-            aria-label="Close"
-            className="absolute top-3 right-3 text-white/60 hover:text-white transition-colors"
+            aria-label={T.close}
+            className="absolute top-3 end-3 text-white/60 hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2 mb-2">
             <Heart className="w-4 h-4 text-accent fill-accent" />
             <span className="text-[10px] font-bold uppercase tracking-widest text-accent">
-              Quick signup · 15 seconds
+              {T.eyebrow}
             </span>
           </div>
           <h2 className="text-xl font-serif font-bold text-white leading-tight">
-            Save more listings to your account
+            {T.title}
           </h2>
           <p className="text-xs text-white/70 mt-1.5">
-            Your first favorite is already saved. Create a free account to
-            keep saving, view them on any device, and get matched with new
-            listings.
+            {T.intro}
           </p>
         </div>
 
@@ -166,10 +201,10 @@ export function SignupGateModal() {
             <div className="flex flex-col items-center text-center gap-3 py-4">
               <CheckCircle2 className="w-10 h-10 text-emerald-500" />
               <h3 className="text-lg font-serif font-bold text-primary">
-                Account created — you're in.
+                {T.doneTitle}
               </h3>
               <p className="text-sm text-muted-foreground max-w-sm">
-                Your saved list is now synced to your account.
+                {T.doneText}
               </p>
             </div>
           ) : (
@@ -192,7 +227,7 @@ export function SignupGateModal() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="sg-name" className="text-sm text-primary">
-                  Full name <span className="text-accent">*</span>
+                  {T.name} <span className="text-accent">*</span>
                 </Label>
                 <Input
                   id="sg-name"
@@ -206,7 +241,7 @@ export function SignupGateModal() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="sg-email" className="text-sm text-primary">
-                  Email <span className="text-accent">*</span>
+                  {T.email} <span className="text-accent">*</span>
                 </Label>
                 <Input
                   id="sg-email"
@@ -221,7 +256,7 @@ export function SignupGateModal() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="sg-phone" className="text-sm text-primary">
-                  Phone <span className="text-accent">*</span>
+                  {T.phone} <span className="text-accent">*</span>
                 </Label>
                 <Input
                   id="sg-phone"
@@ -231,6 +266,7 @@ export function SignupGateModal() {
                   className="bg-white"
                   autoComplete="tel"
                   placeholder="+20 100 000 0000"
+                  dir="ltr"
                   required
                 />
               </div>
@@ -244,17 +280,16 @@ export function SignupGateModal() {
               >
                 {submitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Creating account…
+                    <Loader2 className="w-4 h-4 me-2 animate-spin" />
+                    {T.creating}
                   </>
                 ) : (
-                  "Create my account"
+                  T.create
                 )}
               </Button>
 
               <p className="text-[11px] text-center text-muted-foreground">
-                We'll only use your info to save your list and share matching
-                listings. No spam.
+                {T.note}
               </p>
             </form>
           )}

@@ -23,6 +23,34 @@ import {
   type ProjectType,
 } from "@/lib/projects";
 import { LOCATION_OPTIONS } from "@/lib/enums";
+import { useLang } from "@/lib/ui-text";
+import { localHref } from "@/lib/i18n";
+import { developerNameAr } from "@/lib/developers-ar";
+import { areaAr, projectLocationAr, subtypeAr } from "@/lib/listing-text-ar";
+
+// Arabic copy for /ar/projects (29 Nov). Project and brand names stay in Latin.
+const PROJECTS_AR = {
+  title: "مشروعات المكاتب الإدارية في القاهرة | PLACES",
+  description:
+    "تصفح مشروعات المكاتب الإدارية في القاهرة من بيزنس بارك ومبانٍ إدارية ومشروعات متعددة الاستخدامات، مع المطور والموقع لكل مشروع، من اختيار PLACES.",
+  home: "الرئيسية",
+  crumb: "المشروعات",
+  h1: "مشروعات المكاتب الإدارية والتجارية في مصر",
+  lead: "تصفح المشروعات التجارية والإدارية لأبرز المطورين في مصر، من مشروعات البيزنس بارك والمباني الإدارية المستقلة إلى الستريب مول والمولات الكبرى والمشروعات متعددة الاستخدامات.",
+  search: "ابحث عن مشروع بالاسم...",
+  allDevelopers: "كل المطورين",
+  allLocations: "كل المناطق",
+  allTypes: "كل الأنواع",
+  clear: "مسح الكل",
+  count: (n: number) => (n === 1 ? "مشروع واحد" : n === 2 ? "مشروعان" : n <= 10 ? `${n} مشروعات` : `${n} مشروعًا`),
+  noneTitle: "لا توجد مشروعات تطابق اختياراتك",
+  noneText: "جرّب إزالة بعض الفلاتر أو تصفح كل المشروعات.",
+  noneButton: "مسح كل الفلاتر",
+  ctaTitle: "تبحث عن مشروع بعينه؟",
+  ctaText: "تحدث مع مستشار من PLACES عن الوحدات المتاحة والأسعار ومدى ملاءمة المشروع لشركتك.",
+  ctaButton: "تحدث مع مستشار",
+  medicalHub: "مجمع طبي",
+};
 
 // Read filter state from URL params on mount so deep-links and back-button
 // work. Filter state is mirrored back to the URL on every change.
@@ -44,12 +72,21 @@ function getInitialState() {
 }
 
 export default function ProjectsPage() {
+  const { isAr } = useLang();
+  const A = isAr ? PROJECTS_AR : null;
+  const base = isAr ? "/ar/projects" : "/projects";
   useDocumentMeta({
-    title: "Office Projects in Cairo — Business Parks & Towers | PLACES",
-    description:
-      "Explore administrative office projects across Cairo — business parks, standalone buildings, and mixed-use developments. Curated by PLACES, updated as new projects break ground.",
-    url: "https://places-egy.com/projects",
+    title: A ? A.title : "Office Projects in Cairo — Business Parks & Towers | PLACES",
+    description: A
+      ? A.description
+      : "Explore administrative office projects across Cairo: business parks, standalone office buildings and mixed-use developments, each with its developer and location. Curated by PLACES.",
+    url: `https://places-egy.com${base}`,
   });
+  const devName = (slug: string) => {
+    const en = DEVELOPER_DISPLAY_NAMES[slug] ?? slug;
+    return A ? developerNameAr(slug, en) : en;
+  };
+  const typeLabel = (t: ProjectType) => (A ? subtypeAr(t) || PROJECT_TYPE_LABELS[t] : PROJECT_TYPE_LABELS[t]);
 
   const [, setLocation] = useLocation();
   const initial = getInitialState();
@@ -71,7 +108,7 @@ export default function ProjectsPage() {
     if (finalDev) params.set("developer", finalDev);
     if (finalLoc) params.set("location", finalLoc);
     const qs = params.toString();
-    setLocation(qs ? `/projects?${qs}` : "/projects", { replace: true });
+    setLocation(qs ? `${base}?${qs}` : base, { replace: true });
   };
 
   // Unique developer slugs across all projects, sorted by display name.
@@ -79,11 +116,12 @@ export default function ProjectsPage() {
     const slugs = new Set<string>();
     for (const p of PROJECTS) slugs.add(p.developer);
     return Array.from(slugs).sort((a, b) => {
-      const aLabel = DEVELOPER_DISPLAY_NAMES[a] ?? a;
-      const bLabel = DEVELOPER_DISPLAY_NAMES[b] ?? b;
-      return aLabel.localeCompare(bLabel);
+      const aLabel = devName(a);
+      const bLabel = devName(b);
+      return aLabel.localeCompare(bLabel, isAr ? "ar" : "en");
     });
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAr]);
 
   // All 6 subtypes — listed in display order (admin first, then commercial).
   const subtypeOptions: ProjectType[] = [
@@ -115,24 +153,24 @@ export default function ProjectsPage() {
     setSubtype(null);
     setDeveloper(null);
     setLocationFilter(null);
-    setLocation("/projects", { replace: true });
+    setLocation(base, { replace: true });
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-background">
+    <div className="min-h-screen flex flex-col font-sans bg-background" lang={isAr ? "ar" : undefined}>
       <SchemaMarkup
         schema={breadcrumbSchema([
-          { name: "Home", url: "/" },
-          { name: "Projects", url: "/projects" },
+          { name: A ? A.home : "Home", url: localHref("/", isAr ? "ar" : "en") },
+          { name: A ? A.crumb : "Projects", url: base },
         ])}
       />
       <SchemaMarkup
         schema={itemListSchema({
-          name: "All Projects",
-          url: "/projects",
+          name: A ? A.h1 : "All Projects",
+          url: base,
           items: PROJECTS.slice(0, 100).map((p) => ({
             name: p.name,
-            url: `/projects?q=${encodeURIComponent(p.name)}`,
+            url: `${base}?q=${encodeURIComponent(p.name)}`,
           })),
         })}
       />
@@ -142,10 +180,12 @@ export default function ProjectsPage() {
       <section className="relative pt-32 pb-12 overflow-hidden">
         <div className="container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-4 leading-tight">
-            All Projects
+            {A ? A.h1 : "All Projects"}
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            Browse {PROJECTS.length}+ projects across Egypt's leading developers — from business parks and standalone office buildings to strip malls, mega malls, and mixed-use destinations.
+            {A
+              ? A.lead
+              : "Browse projects from Egypt's leading developers, from business parks and standalone office buildings to strip malls, mega malls and mixed-use destinations."}
           </p>
         </div>
       </section>
@@ -156,10 +196,10 @@ export default function ProjectsPage() {
           {/* Search + clear */}
           <div className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <Search className="absolute start-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               <Input
-                placeholder="Search projects by name..."
-                className="pl-11 h-11 bg-white border-border/40"
+                placeholder={A ? A.search : "Search projects by name..."}
+                className="ps-11 h-11 bg-white border-border/40"
                 value={q}
                 onChange={(e) => {
                   setQ(e.target.value);
@@ -177,13 +217,13 @@ export default function ProjectsPage() {
                 }}
               >
                 <SelectTrigger className="bg-white h-11 border-border/40 md:w-52">
-                  <SelectValue placeholder="All developers" />
+                  <SelectValue placeholder={A ? A.allDevelopers : "All developers"} />
                 </SelectTrigger>
                 <SelectContent className="max-h-56">
-                  <SelectItem value="all">All developers</SelectItem>
+                  <SelectItem value="all">{A ? A.allDevelopers : "All developers"}</SelectItem>
                   {developerOptions.map((slug) => (
                     <SelectItem key={slug} value={slug}>
-                      {DEVELOPER_DISPLAY_NAMES[slug] ?? slug}
+                      {devName(slug)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -197,13 +237,13 @@ export default function ProjectsPage() {
                 }}
               >
                 <SelectTrigger className="bg-white h-11 border-border/40 md:w-44">
-                  <SelectValue placeholder="All locations" />
+                  <SelectValue placeholder={A ? A.allLocations : "All locations"} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All locations</SelectItem>
+                  <SelectItem value="all">{A ? A.allLocations : "All locations"}</SelectItem>
                   {LOCATION_OPTIONS.map((opt) => (
                     <SelectItem key={opt.value} value={opt.value}>
-                      {opt.label}
+                      {A ? areaAr(opt.value) : opt.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -225,7 +265,7 @@ export default function ProjectsPage() {
                   : "bg-white text-foreground/70 border-border/60 hover:border-accent hover:text-accent"
               }`}
             >
-              All types
+              {A ? A.allTypes : "All types"}
             </button>
             {subtypeOptions.map((s) => {
               const active = subtype === s;
@@ -244,7 +284,7 @@ export default function ProjectsPage() {
                       : "bg-white text-foreground/70 border-border/60 hover:border-accent hover:text-accent"
                   }`}
                 >
-                  {PROJECT_TYPE_LABELS[s]}
+                  {typeLabel(s)}
                 </button>
               );
             })}
@@ -254,7 +294,7 @@ export default function ProjectsPage() {
                 onClick={clearAll}
                 className="text-xs font-medium px-3 py-2 inline-flex items-center gap-1 text-muted-foreground hover:text-accent transition-colors"
               >
-                <X className="w-3.5 h-3.5" /> Clear all
+                <X className="w-3.5 h-3.5" /> {A ? A.clear : "Clear all"}
               </button>
             )}
           </div>
@@ -266,8 +306,14 @@ export default function ProjectsPage() {
         <div className="container mx-auto px-6 md:px-10">
           <div className="flex items-center justify-between mb-6">
             <p className="text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">{filteredProjects.length}</span>{" "}
-              {filteredProjects.length === 1 ? "project" : "projects"}
+              {A ? (
+                <span className="font-medium text-foreground">{A.count(filteredProjects.length)}</span>
+              ) : (
+                <>
+                  <span className="font-medium text-foreground">{filteredProjects.length}</span>{" "}
+                  {filteredProjects.length === 1 ? "project" : "projects"}
+                </>
+              )}
             </p>
           </div>
 
@@ -276,11 +322,11 @@ export default function ProjectsPage() {
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
                 <Search className="h-8 w-8 text-muted-foreground" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-primary mb-2">No projects match your filters</h3>
+              <h3 className="text-xl font-serif font-bold text-primary mb-2">{A ? A.noneTitle : "No projects match your filters"}</h3>
               <p className="text-muted-foreground max-w-md mx-auto mb-6">
-                Try removing some filters or browse all projects.
+                {A ? A.noneText : "Try removing some filters or browse all projects."}
               </p>
-              <Button onClick={clearAll} variant="outline">Clear all filters</Button>
+              <Button onClick={clearAll} variant="outline">{A ? A.noneButton : "Clear all filters"}</Button>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -300,20 +346,20 @@ export default function ProjectsPage() {
                   <div className="relative z-10 h-full flex flex-col justify-between p-5">
                     <div className="flex items-start justify-between gap-2">
                       <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-white bg-accent px-2.5 py-1 rounded-full shadow-sm">
-                        {project.tag ?? PROJECT_TYPE_LABELS[project.type]}
+                        {A ? (project.tag === "Medical Hub" ? A.medicalHub : typeLabel(project.type)) : project.tag ?? PROJECT_TYPE_LABELS[project.type]}
                       </span>
                       <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-white/80">
                         <Building2 className="w-3 h-3" />
-                        {(DEVELOPER_DISPLAY_NAMES[project.developer] ?? project.developer).replace(/\s+Developments?$/i, "")}
+                        {A ? devName(project.developer) : (DEVELOPER_DISPLAY_NAMES[project.developer] ?? project.developer).replace(/\s+Developments?$/i, "")}
                       </div>
                     </div>
                     <div>
-                      <h3 className="text-xl font-serif font-bold text-white mb-1.5">
+                      <h3 className="text-xl font-serif font-bold text-white mb-1.5" dir="ltr" style={isAr ? { textAlign: "right" } : undefined}>
                         {project.name}
                       </h3>
                       <div className="flex items-center gap-1.5 text-sm text-white/80">
                         <MapPin className="w-3.5 h-3.5 text-accent" />
-                        {project.location}
+                        {A ? projectLocationAr(project.location) : project.location}
                       </div>
                     </div>
                   </div>
@@ -330,18 +376,18 @@ export default function ProjectsPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 py-10 border-t border-border/40">
             <div>
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-1">
-                Looking for something specific?
+                {A ? A.ctaTitle : "Looking for something specific?"}
               </h2>
               <p className="text-muted-foreground">
-                Talk to a PLACES advisor about availability, pricing, and project fit.
+                {A ? A.ctaText : "Talk to a PLACES advisor about availability, pricing, and project fit."}
               </p>
             </div>
-            <Link href="/contact">
+            <Link href={localHref("/contact", isAr ? "ar" : "en")}>
               <Button
                 size="lg"
                 className="bg-accent hover:bg-accent/90 text-white px-8 h-12 text-base font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105 shrink-0"
               >
-                Talk to an advisor <ArrowRight className="ml-2 w-4 h-4" />
+                {A ? A.ctaButton : "Talk to an advisor"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
               </Button>
             </Link>
           </div>

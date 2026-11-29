@@ -41,23 +41,41 @@ const CHECKLIST_POINTS = [
   "The four lease terms worth negotiating",
   "A table to compare three offices side by side",
 ];
+// Arabic text for the checklist and survey cards (29 Nov). The PDFs are English.
+const CARDS_AR = {
+  checklistBadge: "قائمة مجانية · PDF",
+  checklistTitle: "قائمة البحث عن مكتب إداري في القاهرة",
+  checklistText: "كل خطوة يراجعها مستشارو PLACES، من حساب المساحة التي تحتاجها إلى يوم الانتقال. ثلاث صفحات جاهزة للطباعة (باللغة الإنجليزية).",
+  checklistPoints: [
+    "ما الذي تحدده قبل أول معاينة",
+    "ما الذي تفحصه في كل مبنى",
+    "أربعة شروط في عقد الإيجار تستحق التفاوض",
+    "جدول للمقارنة بين ثلاثة مكاتب",
+  ],
+  checklistCta: "احصل على القائمة مجانًا",
+  surveyTitle: "كم يطلب المطورون فعلًا في القاهرة؟",
+  surveyText: "استطلاع الأسعار المجاني لعام 2026، بأرقام حقيقية من التجمع الخامس والشيخ زايد و6 أكتوبر (باللغة الإنجليزية).",
+  surveyCta: "احصل على الاستطلاع مجانًا",
+};
 
 export function ChecklistCard({ guideSlug, className = "" }: { guideSlug?: string; className?: string }) {
+  const { isAr } = useLang();
+  const A = isAr ? CARDS_AR : null;
   return (
     <div className={`rounded-3xl bg-white p-6 md:p-8 ${className}`}>
       <div className="flex flex-col gap-6">
         <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
-            <ListChecks className="h-3.5 w-3.5" aria-hidden /> Free checklist · PDF
+            <ListChecks className="h-3.5 w-3.5" aria-hidden /> {A ? A.checklistBadge : "Free checklist · PDF"}
           </span>
           <p className="mt-3 font-serif text-2xl md:text-[1.7rem] font-bold leading-tight text-primary">
-            The Cairo office search checklist
+            {A ? A.checklistTitle : "The Cairo office search checklist"}
           </p>
           <p className="mt-2 text-muted-foreground leading-relaxed">
-            Every step PLACES advisors check, from working out how much space you need to move-in day. Three printable pages.
+            {A ? A.checklistText : "Every step PLACES advisors check, from working out how much space you need to move-in day. Three printable pages."}
           </p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {CHECKLIST_POINTS.map((p) => (
+            {(A ? A.checklistPoints : CHECKLIST_POINTS).map((p) => (
               <li key={p} className="flex gap-2 text-sm text-primary">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /> {p}
               </li>
@@ -72,7 +90,7 @@ export function ChecklistCard({ guideSlug, className = "" }: { guideSlug?: strin
           }}
           className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-accent px-6 py-3 font-semibold text-white hover:bg-accent/90 transition-colors"
         >
-          Get the free checklist <ArrowRight className="h-4 w-4" aria-hidden />
+          {A ? A.checklistCta : "Get the free checklist"} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
         </button>
       </div>
     </div>
@@ -82,13 +100,15 @@ export function ChecklistCard({ guideSlug, className = "" }: { guideSlug?: strin
 // The developer-survey lead magnet as a calm card in the page (28 Nov): the
 // timed popup covered what people were reading. Clicking opens the popup form.
 export function SurveyCard({ guideSlug, className = "" }: { guideSlug?: string; className?: string }) {
+  const { isAr } = useLang();
+  const A = isAr ? CARDS_AR : null;
   return (
     <div className={`rounded-2xl bg-white p-5 ${className}`}>
       <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-accent">
         <FileText className="h-5 w-5" aria-hidden />
       </span>
-      <p className="mt-3 font-serif text-lg font-bold leading-snug text-primary">What are Cairo developers actually charging?</p>
-      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">Our free 2026 price survey: real numbers from New Cairo, Sheikh Zayed and 6th October.</p>
+      <p className="mt-3 font-serif text-lg font-bold leading-snug text-primary">{A ? A.surveyTitle : "What are Cairo developers actually charging?"}</p>
+      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{A ? A.surveyText : "Our free 2026 price survey: real numbers from New Cairo, Sheikh Zayed and 6th October."}</p>
       <button
         type="button"
         onClick={() => {
@@ -97,7 +117,7 @@ export function SurveyCard({ guideSlug, className = "" }: { guideSlug?: string; 
         }}
         className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
       >
-        Get the free survey <ArrowRight className="h-4 w-4" aria-hidden />
+        {A ? A.surveyCta : "Get the free survey"} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
       </button>
     </div>
   );
@@ -275,7 +295,7 @@ export function GuideLayout({ guide: guideEn, wordCount, children }: Props) {
                     <p className="px-3 pb-2 font-serif text-base font-bold text-primary">{A ? A.contents : "In this guide"}</p>
                     {tocList()}
                   </div>
-                  {!isAr && <SurveyCard guideSlug={guide.slug} />}
+                  <SurveyCard guideSlug={guide.slug} />
                 </div>
               </aside>
             )}
@@ -303,8 +323,8 @@ export function GuideLayout({ guide: guideEn, wordCount, children }: Props) {
               >
                 {children}
               </article>
-              {!isAr && <ChecklistCard guideSlug={guide.slug} className="mt-12 max-w-[720px]" />}
-              {!isAr && <SurveyCard guideSlug={guide.slug} className="lg:hidden mt-6 max-w-[720px]" />}
+              <ChecklistCard guideSlug={guide.slug} className="mt-12 max-w-[720px]" />
+              <SurveyCard guideSlug={guide.slug} className="lg:hidden mt-6 max-w-[720px]" />
             </div>
           </div>
         </section>
@@ -375,7 +395,7 @@ export function GuideLayout({ guide: guideEn, wordCount, children }: Props) {
       <Footer />
 
       {/* Developer survey form: opens only from the survey card (no timed popup). */}
-      {!isAr && <DeveloperSurveyMagnet variant="popup" guideSlug={guide.slug} autoShow={false} />}
+      <DeveloperSurveyMagnet variant="popup" guideSlug={guide.slug} autoShow={false} />
     </div>
   );
 }

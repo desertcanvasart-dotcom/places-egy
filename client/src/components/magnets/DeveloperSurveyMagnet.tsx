@@ -37,9 +37,9 @@ const CHECKLIST_COPY = {
     badge: "Free checklist · PDF",
   },
   ar: {
-    hookHeadline: "قائمة البحث عن مكتب في القاهرة",
+    hookHeadline: "قائمة البحث عن مكتب إداري في القاهرة",
     submit: "أرسل لي القائمة",
-    successTitle: "القائمة في طريقها إليك. تحقق من بريدك.",
+    successTitle: "القائمة في طريقها إليك. تحقق من بريدك الإلكتروني.",
     validationEmail: "نحتاج بريدًا إلكترونيًا صحيحًا لإرسال القائمة.",
     badge: "قائمة مجانية · PDF",
   },
@@ -86,43 +86,43 @@ const COPY = {
     error: "Something went wrong — please try again.",
   },
   ar: {
-    hookHeadline: "ماذا يفرض المطورون في القاهرة فعلاً؟",
+    hookHeadline: "كم يطلب المطورون فعلًا في القاهرة؟",
     hookSubtitle:
-      "تتابع PLACES ما يفرضه المطورون فعلاً في التجمع الخامس والشيخ زايد و6 أكتوبر — بيانات ميدانية. احصل على استطلاع 2026 في بريدك.",
+      "تتابع PLACES الأسعار التي يطلبها المطورون فعلًا في التجمع الخامس والشيخ زايد و6 أكتوبر من خلال بيانات ميدانية. احصل على استطلاع 2026 في بريدك.",
     ctaBubble: "احصل على الاستطلاع",
     intentLabel: "عن ماذا تبحث؟",
     intents: {
       buy: "مكتب للشراء",
       rent: "مكتب للإيجار",
       browsing: "أتصفح فقط",
-      other: "شيء آخر",
+      other: "أمر آخر",
     } as Record<Intent, string>,
-    nameLabel: "اسمك",
+    nameLabel: "الاسم",
     emailLabel: "البريد الإلكتروني",
-    phoneLabel: "الهاتف",
+    phoneLabel: "رقم الهاتف",
     moreDetails: "أضف المزيد من التفاصيل (اختياري)",
     companyLabel: "الشركة",
     jobLabel: "المسمى الوظيفي",
     areaLabel: "المساحة المطلوبة",
     areas: {
       "under-100": "أقل من 100 م²",
-      "100-300": "100–300 م²",
-      "300-500": "300–500 م²",
+      "100-300": "من 100 إلى 300 م²",
+      "300-500": "من 300 إلى 500 م²",
       "500-plus": "أكثر من 500 م²",
     } as Record<AreaRange, string>,
-    budgetLabel: "نطاق الميزانية (جنيه)",
+    budgetLabel: "نطاق الميزانية (ج.م)",
     budgetFrom: "من",
     budgetTo: "إلى",
     submit: "أرسل لي الاستطلاع",
-    submitting: "جاري الإرسال…",
-    successTitle: "الاستطلاع في الطريق. تحقق من بريدك.",
+    submitting: "جارٍ الإرسال…",
+    successTitle: "الاستطلاع في طريقه إليك. تحقق من بريدك الإلكتروني.",
     successBody:
-      "ستحصل على PDF خلال دقيقتين. إن لم تجده، تحقق من مجلد الرسائل غير المرغوب فيها.",
+      "سيصلك ملف PDF خلال دقيقتين. إن لم تجده، تحقق من مجلد الرسائل غير المرغوب فيها.",
     close: "إغلاق",
-    validationName: "ما اسمك؟",
+    validationName: "من فضلك اكتب اسمك.",
     validationEmail: "نحتاج بريدًا إلكترونيًا صحيحًا لإرسال الاستطلاع.",
-    validationPhone: "من فضلك شارك رقم هاتفك.",
-    error: "حدث خطأ ما — من فضلك حاول مرة أخرى.",
+    validationPhone: "من فضلك اكتب رقم هاتفك.",
+    error: "حدث خطأ، من فضلك حاول مرة أخرى.",
   },
 } as const;
 
@@ -583,7 +583,7 @@ export function DeveloperSurveyMagnet({ variant, guideSlug, autoShow = true }: P
               </h3>
               <p className="text-sm text-white/70 leading-relaxed max-w-xl">
                 {isRtl
-                  ? "أرقام فعلية من صفقات ميدانية عبر التجمع الخامس، الشيخ زايد، و6 أكتوبر."
+                  ? "أرقام فعلية من صفقات ميدانية في التجمع الخامس والشيخ زايد و6 أكتوبر."
                   : "Real transaction numbers from ground-level deals across New Cairo, Sheikh Zayed, and 6th October."}
               </p>
             </div>
@@ -603,7 +603,7 @@ export function DeveloperSurveyMagnet({ variant, guideSlug, autoShow = true }: P
               }}
               className="group inline-flex items-center justify-center gap-2 whitespace-nowrap w-full md:w-auto bg-accent hover:bg-accent/90 text-white text-sm font-semibold px-5 py-2.5 md:py-3 rounded-full transition-all shadow-md shadow-accent/30 hover:shadow-lg hover:shadow-accent/40 hover:-translate-y-0.5"
             >
-              {isRtl ? "احصل على PDF مجاناً" : "Get the free PDF"}
+              {isRtl ? "احصل على ملف PDF مجانًا" : "Get the free PDF"}
               <ArrowRight
                 className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 ${isRtl ? "rotate-180" : ""}`}
               />

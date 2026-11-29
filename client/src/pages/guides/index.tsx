@@ -13,8 +13,8 @@ import { ChecklistCard, SurveyCard } from "@/components/guides/GuideLayout";
 import { useLang } from "@/lib/ui-text";
 import { GUIDES_AR, GUIDES_HUB_AR, GUIDE_CATEGORY_AR } from "@/lib/guides-ar";
 
-// Arabic hub /ar/guides (29 Nov): same page, Arabic text; the English-only
-// checklist + survey PDFs are left out.
+// Arabic hub /ar/guides (29 Nov): same page, Arabic text, including the
+// checklist and survey cards (the PDFs themselves are in English).
 const FILTER_AR: Record<string, string> = { all: "كل الأدلة", renting: "الإيجار", buying: "الشراء", planning: "التخطيط والتكاليف" };
 
 // /guides — hub index page. Auto-populates from GUIDES in lib/guides.ts and
@@ -203,8 +203,8 @@ export default function GuidesIndexPage() {
                 </li>
               ))}
             </ul>
-            {!isAr && <ChecklistCard className="mt-10" />}
-            {!isAr && <SurveyCard className="mt-5 md:flex md:items-center md:gap-6 [&>p]:md:mt-0 [&>button]:md:mt-0 [&>button]:md:ml-auto" />}
+            <ChecklistCard className="mt-10" />
+            <SurveyCard className="mt-5 md:flex md:items-center md:gap-6 [&>p]:md:mt-0 [&>button]:md:mt-0 [&>button]:md:ms-auto" />
           </div>
         </section>
 
@@ -217,7 +217,7 @@ export default function GuidesIndexPage() {
 
       <Footer />
 
-      {!isAr && <DeveloperSurveyMagnet variant="popup" autoShow={false} />}
+      <DeveloperSurveyMagnet variant="popup" autoShow={false} />
     </div>
   );
 }

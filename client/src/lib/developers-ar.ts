@@ -40,6 +40,10 @@ export const DEVELOPER_NAMES_AR: Record<string, string> = {
   wealth: "ويلث للتطوير",
   "misr-italia": "مصر إيطاليا",
   modad: "مداد",
+  // Developers on /projects without their own page (29 Nov).
+  "mountain-view": "ماونتن فيو",
+  "qatari-diar": "الديار القطرية",
+  "al-borouj-misr": "البروج مصر",
 };
 
 /** Arabic name, else the given English name. */

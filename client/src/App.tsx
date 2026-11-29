@@ -405,6 +405,7 @@ function Router() {
       <Route path="/ar/admin/business-park" component={BusinessParkAr} />
       <Route path="/ar/admin/business-building" component={BusinessBuildingAr} />
       <Route path="/ar/admin/mixed-use" component={MixedUseAr} />
+      <Route path="/ar/projects" component={ProjectsPage} />
       <Route path="/ar/developers" component={DevelopersIndexAr} />
       <Route path="/ar/developers/afaaq" component={DevAfaaqAr} />
       <Route path="/ar/developers/akoya" component={DevAkoyaAr} />
