@@ -197,7 +197,7 @@ export default function OfficeSizeGuidePage() {
         can hit 12%; heavily-partitioned layouts run 20–25%.
       </p>
 
-      <h2 id="worked-example">Worked example: a 30-person office</h2>
+      <h2 id="worked-example">Worked example for a 30-person office</h2>
 
       <p>
         Let's size an office for a typical 30-person professional

@@ -94,7 +94,7 @@ export default function DealHubPage() {
         byArea: `${heading} حسب المنطقة`,
         pricesOnListing: "السعر في صفحة كل وحدة",
         more: (_n: number) => "عرض المزيد",
-        faqs: `أسئلة شائعة: ${heading}`,
+        faqs: `أسئلة شائعة عن ${heading}`,
         moreOffices: "مكاتب أخرى في القاهرة",
         allListings: "كل المكاتب المتاحة",
       }
@@ -300,7 +300,7 @@ export default function DealHubPage() {
           <div className="container mx-auto px-6 md:px-10 max-w-6xl [&>*]:max-w-4xl">
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary flex items-center gap-3 mb-6">
               <HelpCircle className="w-6 h-6 md:w-7 md:h-7 text-accent shrink-0" />
-              <span>{T ? T.faqs : `${heading}: FAQs`}</span>
+              <span>{T ? T.faqs : `FAQs About ${heading}`}</span>
             </h2>
             <FaqAccordionList faqs={(isAr ? copyAr : copy)!.faqs} />
           </div>

@@ -35,7 +35,7 @@ export default function OfficeFitOutCostsCairoGuide() {
         caption="Basic functional at the low end, premium bespoke at the top. A mid-market corporate fit-out lands around EGP 7,000/m²."
       />
 
-      <h2 id="quick-benchmark">Quick benchmark: three finish tiers</h2>
+      <h2 id="quick-benchmark">Quick benchmark across three finish tiers</h2>
 
       <div style={{ overflowX: "auto" }}>
         <table>
@@ -73,7 +73,7 @@ export default function OfficeFitOutCostsCairoGuide() {
         due to constraints — see the "hidden costs" section below.
       </p>
 
-      <h2 id="cost-breakdown">The itemized budget: what each category costs</h2>
+      <h2 id="cost-breakdown">The itemized budget, category by category</h2>
 
       <p>
         For a mid-market 300 m² office fit-out at ~EGP 7,000/m² (total
@@ -314,7 +314,7 @@ export default function OfficeFitOutCostsCairoGuide() {
         caption="Fit-out timelines are the difference between paying rent on empty space and moving in on schedule. Every landlord meeting starts with 'we can hand over in 2 weeks' — plan for 8."
       />
 
-      <h2 id="timeline">Timeline: how long fit-out actually takes</h2>
+      <h2 id="timeline">How long fit-out actually takes</h2>
 
       <p>
         For a 300 m² office:

@@ -3,7 +3,7 @@
 import { readFileSync, existsSync } from "fs";
 import path from "path";
 import { FURNISHING_OPTIONS, getEnumLabel } from "../../client/src/lib/enums";
-import { areaLabel, cleanListingTitle, listingSnippet, rentedLabel } from "../../client/src/lib/listing-text";
+import { areaLabel, cleanListingTitle, listingPageTitle, listingSnippet, rentedLabel } from "../../client/src/lib/listing-text";
 import { extraAreaWord, outdoorAmount, totalPrice } from "../../client/src/lib/listing-pricing";
 import { rankSimilar } from "../../client/src/lib/similar-listings";
 import { LOCATION_CONTENT } from "../../client/src/lib/location-content";
@@ -186,7 +186,7 @@ export async function renderLanding(dealSlug: string, locSlug: string): Promise<
       projectsHtml(deal, loc.name, rows) +
       `<h2>${esc(copy.listHeading)}</h2>` +
       listingLinks(rows) +
-      `<h2>${esc(`${copy.h1}: FAQs`)}</h2>` +
+      `<h2>${esc(`FAQs About ${copy.h1}`)}</h2>` +
       copy.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("") +
       (siblings.length
         ? `<h2>More offices in ${esc(loc.name)}</h2><ul>${siblings.map((p) => `<li><a href="${p.path}">${esc(DEALS[p.deal].heading(loc.name))}</a></li>`).join("")}</ul>`
@@ -225,7 +225,7 @@ export async function renderDealHub(dealSlug: string): Promise<string | null> {
       `<h2>${esc(`Latest ${copy.h1.toLowerCase().replace(/ in cairo$/, "")}`)}</h2>` +
       listingLinks(rows.slice(0, 48)) +
       `<p><a href="/listings">Browse all listings</a></p>` +
-      `<h2>${esc(`${copy.h1}: FAQs`)}</h2>` +
+      `<h2>${esc(`FAQs About ${copy.h1}`)}</h2>` +
       copy.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("") +
       landingNav(inventory, "Other popular searches") +
       locationNav(),
@@ -269,7 +269,7 @@ export async function renderDealHubAr(dealSlug: string): Promise<string | null> 
       rows.slice(0, 48).map((l) => `<li><a href="${l.path}">${esc(arabicListingTitle(l))}</a></li>`).join("") +
       `</ul>` +
       `<p><a href="${ar("/listings")}">تصفح كل المكاتب المتاحة</a></p>` +
-      `<h2>${esc(`أسئلة شائعة: ${copy.h1}`)}</h2>` +
+      `<h2>${esc(`أسئلة شائعة عن ${copy.h1}`)}</h2>` +
       copy.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("") +
       `<h2>مكاتب أخرى في القاهرة</h2><ul>` +
       (Object.keys(DEALS) as DealSlug[])
@@ -331,7 +331,7 @@ export async function renderLandingAr(dealSlug: string, locSlug: string): Promis
       `<h2>${esc(copy.listHeading)}</h2><ul>` +
       rows.slice(0, 48).map((l) => `<li><a href="${l.path}">${esc(arabicListingTitle(l))}</a></li>`).join("") +
       `</ul>` +
-      `<h2>${esc(`أسئلة شائعة: ${copy.h1}`)}</h2>` +
+      `<h2>${esc(`أسئلة شائعة عن ${copy.h1}`)}</h2>` +
       copy.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("") +
       (siblings.length
         ? `<h2>${esc(`مكاتب أخرى في ${place}`)}</h2><ul>${siblings.map((p) => `<li><a href="${ar(p.path)}">${esc(dealHeadingAr(p.deal, place))}</a></li>`).join("")}</ul>`
@@ -468,7 +468,7 @@ function emphasis(text: string): string {
 // the heading and the listing count: 184 words on /locations/sheraton.
 function locationGuide(loc: (typeof LOCATIONS)[number]): string {
   const card = (title: string, c: (typeof loc)["why"]["operators"]) =>
-    `<h3>${esc(title)}: ${esc(c.headline)}</h3><p><strong>${esc(c.stat)}</strong> ${esc(c.statLabel)}</p>` +
+    `<p><strong>${esc(title)}</strong></p><h3>${esc(c.headline)}</h3><p><strong>${esc(c.stat)}</strong> ${esc(c.statLabel)}</p>` +
     `<ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`;
   return (
     `<h2>About ${esc(loc.displayName)}</h2><p>${emphasis(loc.about)}</p>` +
@@ -513,7 +513,7 @@ export async function renderLocationAr(slug: string): Promise<string | null> {
   const live = hasArabicTwin(`/locations/${slug}`);
   let html = injectMeta(
     shell(),
-    { title: `مكاتب إدارية في ${place}: المشروعات والأسعار | PLACES`, description: a.subtitle, url: `${SITE}${path}`, image: `${SITE}${loc.heroImage}`, ...(live ? {} : { robots: "noindex, follow" }) },
+    { title: `مكاتب إدارية في ${place} | المشروعات والأسعار | PLACES`, description: a.subtitle, url: `${SITE}${path}`, image: `${SITE}${loc.heroImage}`, ...(live ? {} : { robots: "noindex, follow" }) },
     { lang: "ar" },
   );
   html = arabicSkipNav(html);
@@ -526,7 +526,7 @@ export async function renderLocationAr(slug: string): Promise<string | null> {
     ]),
   );
   const card = (title: string, c: (typeof a)["why"]["operators"]) =>
-    `<h3>${esc(title)}: ${esc(c.headline)}</h3><p><strong>${esc(c.stat)}</strong> ${esc(c.statLabel)}</p>` +
+    `<p><strong>${esc(title)}</strong></p><h3>${esc(c.headline)}</h3><p><strong>${esc(c.stat)}</strong> ${esc(c.statLabel)}</p>` +
     `<ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`;
   const deals = DEALS_FOR_LOCATION(inventory, loc.displayName);
   return injectBody(
@@ -603,7 +603,7 @@ export async function renderDeveloper(slug: string): Promise<string | null> {
   const ownFaq = DEVELOPERS_WITH_OWN_FAQ.has(slug);
   const faqs = ownFaq
     ? ""
-    : `<h2>${esc(inv.name)}: FAQs</h2>` + inv.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("");
+    : `<h2>${esc(inv.name)} FAQs</h2>` + inv.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("");
   const html = injectBody(base, intro + units + faqs + locationNav());
   return ownFaq ? html : injectJsonLd(html, faqSchema(inv.faqs));
 }
@@ -637,7 +637,7 @@ export async function renderListing(l: SeoListing): Promise<string> {
   const url = `${SITE}${l.path}`;
 
   const meta: PageMeta = {
-    title: `${title} | PLACES`,
+    title: listingPageTitle(title, l),
     description:
       listingSnippet(l.description ?? "") ||
       `${title}: ${[l.location, l.area_sqm ? `${l.area_sqm} m²` : null, formatPrice(l)].filter(Boolean).join(", ")}.`,

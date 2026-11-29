@@ -99,7 +99,7 @@ export default function EmaarPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "إعمار مصر (Emaar Misr): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات إعمار مصر (Emaar Misr) ومكاتبها الإدارية | PLACES",
     description: "مشروعات إعمار مصر الإدارية والتجارية والطبية في Mivida بالتجمع الخامس على شارع التسعين الجنوبي، بوحدات إدارية وتجارية تتراوح مساحاتها بين 44 و390 م².",
     url: "https://places-egy.com/ar/developers/emaar",
     image: "https://places-egy.com/images/Emaar_logo.png",
@@ -142,7 +142,7 @@ export default function EmaarPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            إعمار مصر (Emaar Misr): المشروعات الإدارية والتجارية
+            مشروعات إعمار مصر (Emaar Misr) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             إعمار مصر من أعرق المطورين العقاريين في مصر، وتقدم منذ عام 1997 مساحات تجارية وإدارية واسعة النطاق في التجمع الخامس.

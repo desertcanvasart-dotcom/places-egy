@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useParams } from "wouter";
+import { faqSectionTitle } from "@/lib/faq-short-titles";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CornerSlideMagnet } from "@/components/magnets/CornerSlideMagnet";
@@ -102,7 +103,7 @@ function SectionView({ section }: { section: FAQSection }) {
     0,
   );
   useDocumentMeta({
-    title: `${section.title} — Egypt Office FAQs | PLACES`,
+    title: faqSectionTitle(section.id, section.title),
     description: `${questionCount} answered questions about ${section.title.toLowerCase()} for buying, renting, or investing in admin offices in Egypt. Written by PLACES advisors.`,
     url: `https://places-egy.com/faqs/${section.id}`,
   });

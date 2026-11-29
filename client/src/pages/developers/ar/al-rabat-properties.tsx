@@ -67,7 +67,7 @@ export default function AlRabatPropertiesPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "الرباط للعقارات: المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات الرباط للعقارات ومكاتبها الإدارية | PLACES",
     description: "الرباط للعقارات مطور تجاري متخصص منذ 1980: محلات تجارية ومكاتب إدارية وعيادات في سلسلة B Complexes وMedical Park وThe Yard وSway وSleek بالتجمع الخامس.",
     url: "https://places-egy.com/ar/developers/al-rabat-properties",
     image: "https://places-egy.com/images/alrabat-properties.png",
@@ -110,7 +110,7 @@ export default function AlRabatPropertiesPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            الرباط للعقارات: المشروعات الإدارية والتجارية
+            مشروعات الرباط للعقارات الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             الرباط للعقارات من أقدم المطورين المتخصصين في المشروعات التجارية في مصر، إذ تعمل منذ عام 1980، وتقف وراء سلسلة B Complexes الشهيرة في التجمع الخامس، وسلسلة Medical Park، ووجهات رئيسية منها The Yard وSway وSleek وBy 9.

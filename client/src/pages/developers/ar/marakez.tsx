@@ -65,7 +65,7 @@ export default function MarakezPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "مراكز (MARAKEZ): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات مراكز (MARAKEZ) ومكاتبها الإدارية | PLACES",
     description: "مكاتب إدارية من مراكز في District 5 بالتجمع الخامس: Mindhaus Campus بوحدات مرنة تبدأ من 69 م²، وMindhaus Strip بمبانٍ إدارية مستقلة من 600 إلى 2,400 م².",
     url: "https://places-egy.com/ar/developers/marakez",
     image: "https://places-egy.com/images/Marakez%20_logo.png",
@@ -108,7 +108,7 @@ export default function MarakezPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            مراكز (MARAKEZ): المشروعات الإدارية والتجارية
+            مشروعات مراكز (MARAKEZ) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             مراكز هي الذراع المصرية لمجموعة Fawaz Al Hokair السعودية، أكبر مطور للمولات في الشرق الأوسط، وتطور District 5 New Cairo، الوجهة المتكاملة متعددة الاستخدامات على مساحة نحو 258 فدانًا على محور القاهرة السخنة.

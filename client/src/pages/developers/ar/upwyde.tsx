@@ -61,7 +61,7 @@ export default function UpwydePageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "Upwyde: المشروعات والمكاتب الإدارية في مصر | PLACES",
+    title: "مشروعات Upwyde ومكاتبها الإدارية | PLACES",
     description: "مشروعات Upwyde التجارية في التجمع الخامس: IT Business Hub و Cinco و Park Vie و Granoy، بمكاتب إدارية ومحلات وعيادات تبدأ من 31 م². استشر PLACES في المتاح.",
     url: "https://places-egy.com/ar/developers/upwyde",
     image: "https://places-egy.com/images/upwyde-logo.png",
@@ -104,7 +104,7 @@ export default function UpwydePageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            Upwyde: المشروعات الإدارية والتجارية في التجمع الخامس
+            مشروعات Upwyde الإدارية والتجارية في التجمع الخامس
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             من أنشط مطوري العقارات التجارية في مصر، أسسها ستة من خبراء القطاع بخبرة مجمعة تبلغ نصف قرن، وتقدم أربعة مشروعات تجارية متعددة الاستخدامات على أنشط المحاور التجارية في التجمع الخامس: IT و Cinco و Park Vie و Granoy.

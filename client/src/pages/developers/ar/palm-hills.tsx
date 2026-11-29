@@ -66,7 +66,7 @@ export default function PalmHillsPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "بالم هيلز (Palm Hills): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات بالم هيلز (Palm Hills) ومكاتبها الإدارية | PLACES",
     description: "مكاتب إدارية من بالم هيلز في مشروعات بيزنس بارك بالتجمع الخامس والشيخ زايد: Palmet وPalm Hills Business Park وOctober Plaza، متاحة عبر PLACES.",
     url: "https://places-egy.com/ar/developers/palm-hills",
     image: "https://places-egy.com/images/PalmHills_logo.png",
@@ -109,7 +109,7 @@ export default function PalmHillsPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            بالم هيلز (Palm Hills): مكاتب إدارية في مشروعات بيزنس بارك
+            مكاتب إدارية في مشروعات بيزنس بارك من بالم هيلز (Palm Hills)
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             المطور العقاري الرائد للمشروعات المتكاملة في مصر منذ عام 1997، بواحد من أكبر مخزونات الأراضي في البلاد ومحفظة تتجاوز 29 مليون م² في شرق القاهرة وغربها والإسكندرية والساحل الشمالي، إلى جانب ثلاثة مشروعات بيزنس بارك في التجمع الخامس والشيخ زايد متاحة عبر PLACES.

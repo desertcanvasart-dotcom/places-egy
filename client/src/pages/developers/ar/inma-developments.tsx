@@ -65,7 +65,7 @@ export default function InmaPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "إنماء (Inma Developments): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات إنماء (Inma Developments) ومكاتبها الإدارية | PLACES",
     description: "إنماء، الذراع العقارية لمجموعة Genena Group، تطور مجمعات Trivium الإدارية والتجارية على شارع التسعين الشمالي في التجمع الخامس، بمكاتب وعيادات تبدأ من 37 م².",
     url: "https://places-egy.com/ar/developers/inma-developments",
     image: inmaOrganizationSchema.logo,
@@ -108,7 +108,7 @@ export default function InmaPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            إنماء (Inma Developments): المشروعات الإدارية والتجارية
+            مشروعات إنماء (Inma Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             إنماء هي الذراع العقارية لمجموعة Genena Group، المجموعة المصرية التي طورت Genena Mall، أحد أوائل المراكز التجارية في مصر، وتطور سلسلة Trivium من المجمعات الإدارية والتجارية على محور شارع التسعين الشمالي في التجمع الخامس.

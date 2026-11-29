@@ -61,7 +61,7 @@ export default function MajidAlFuttaimPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "ماجد الفطيم: المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات ماجد الفطيم ومكاتبها الإدارية | PLACES",
     description: "مشروعات ماجد الفطيم التجارية في مصر: City Centre Almaza وCity Centre Maadi وMall of Egypt، وجهات تجارية ومتعددة الاستخدامات بإقبال جماهيري كبير.",
     url: "https://places-egy.com/ar/developers/majid-al-futtaim",
     image: "https://places-egy.com/images/majid-al-futtaim.png",
@@ -104,7 +104,7 @@ export default function MajidAlFuttaimPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            ماجد الفطيم: المشروعات التجارية والإدارية
+            مشروعات ماجد الفطيم التجارية والإدارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             تكتل تأسس في دبي ويقف وراء أشهر وجهات التجزئة والوجهات متعددة الاستخدامات في الشرق الأوسط، ويدير شبكة City Centre وMall of Egypt.

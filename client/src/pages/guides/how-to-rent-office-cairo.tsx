@@ -37,7 +37,7 @@ export default function HowToRentOfficeCairoGuide() {
         caption="Rushing any step compounds cost over the 3–5 year lease. Doing them in order takes 4–8 weeks and typically saves 15–30% on total lease cost through better negotiation."
       />
 
-      <h2 id="step-1-requirements">Step 1: Nail down your requirements</h2>
+      <h2 id="step-1-requirements">Step 1. Nail down your requirements</h2>
 
       <p>
         Every wasted week in the search comes from starting the search
@@ -87,7 +87,7 @@ export default function HowToRentOfficeCairoGuide() {
         that actually match.
       </p>
 
-      <h2 id="step-2-shortlist-districts">Step 2: Shortlist districts (before buildings)</h2>
+      <h2 id="step-2-shortlist-districts">Step 2. Shortlist districts (before buildings)</h2>
 
       <p>
         Cairo has six real office districts —{" "}
@@ -112,7 +112,7 @@ export default function HowToRentOfficeCairoGuide() {
       </p>
 
 
-      <h2 id="step-3-shortlist-buildings">Step 3: Build a proper shortlist</h2>
+      <h2 id="step-3-shortlist-buildings">Step 3. Build a proper shortlist</h2>
 
       <p>
         Aim for <strong>6–10 shortlisted buildings</strong> across your
@@ -146,7 +146,7 @@ export default function HowToRentOfficeCairoGuide() {
         maintenance and repairs.
       </p>
 
-      <h2 id="step-4-site-visits">Step 4: Site visits — what to actually check</h2>
+      <h2 id="step-4-site-visits">Step 4. Site visits and what to actually check</h2>
 
       <p>
         Visit every shortlisted building in person. Don't rent an office
@@ -189,7 +189,7 @@ export default function HowToRentOfficeCairoGuide() {
         </li>
       </ul>
 
-      <h2 id="step-5-negotiate">Step 5: Negotiate the four levers</h2>
+      <h2 id="step-5-negotiate">Step 5. Negotiate the four levers</h2>
 
       <p>
         This is where most tenants leave money on the table. The
@@ -203,7 +203,7 @@ export default function HowToRentOfficeCairoGuide() {
         caption="Site visits are where 80% of the elimination happens. Elevator wait times at 9 AM, HVAC noise in an empty unit, and restroom count tell you more than any brochure."
       />
 
-      <h3>Lever 1: The rent-free period</h3>
+      <h3>Lever 1. The rent-free period</h3>
 
       <p>
         Cairo landlords routinely give{" "}
@@ -215,7 +215,7 @@ export default function HowToRentOfficeCairoGuide() {
         lease and 4 on a 5-year.
       </p>
 
-      <h3>Lever 2: The annual escalation</h3>
+      <h3>Lever 2. The annual escalation</h3>
 
       <p>
         Most landlords quote{" "}
@@ -235,7 +235,7 @@ export default function HowToRentOfficeCairoGuide() {
         twice.
       </KeyInsight>
 
-      <h3>Lever 3: Service charges</h3>
+      <h3>Lever 3. Service charges</h3>
 
       <p>
         Cap service charges. Most Cairo office leases quote a rate today
@@ -244,7 +244,7 @@ export default function HowToRentOfficeCairoGuide() {
         or negotiate a fixed multi-year rate.
       </p>
 
-      <h3>Lever 4: The fit-out contribution</h3>
+      <h3>Lever 4. The fit-out contribution</h3>
 
       <p>
         On shell-and-core units, most institutional landlords will
@@ -260,7 +260,7 @@ export default function HowToRentOfficeCairoGuide() {
         ).
       </p>
 
-      <h2 id="step-6-due-diligence">Step 6: Due diligence before signing</h2>
+      <h2 id="step-6-due-diligence">Step 6. Due diligence before signing</h2>
 
       <p>
         Once you've picked a building and agreed rough commercial terms,
@@ -295,7 +295,7 @@ export default function HowToRentOfficeCairoGuide() {
         </li>
       </ul>
 
-      <h2 id="step-7-sign-and-register">Step 7: Sign and register</h2>
+      <h2 id="step-7-sign-and-register">Step 7. Sign and register</h2>
 
       <p>
         Egyptian commercial leases are enforceable on signature, but

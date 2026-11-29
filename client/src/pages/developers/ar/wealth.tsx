@@ -65,7 +65,7 @@ export default function WealthPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "ويلث للتطوير (Wealth): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات ويلث للتطوير (Wealth) ومكاتبها الإدارية | PLACES",
     description: "مشروعات ويلث للتطوير في التجمع الخامس: Elev 8 و At 9 و South Gate على شارع التسعين، بمكاتب إدارية من 51 م² ومحلات من 36 م². استشر PLACES في الوحدات المتاحة.",
     url: "https://places-egy.com/ar/developers/wealth",
     image: "https://places-egy.com/images/wealth-developments-logo.png",
@@ -108,7 +108,7 @@ export default function WealthPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            ويلث للتطوير (Wealth Developments): المشروعات الإدارية والتجارية
+            مشروعات ويلث للتطوير (Wealth Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             مطور عقاري مصري ذو سمعة راسخة، أسسه المهندس أحمد شاكر عام 2002، مؤسس Arkan Engineering Consulting، بخبرة تتجاوز 22 عامًا في تطوير المشروعات التجارية متعددة الاستخدامات في التجمع الخامس، وله ثلاثة مشروعات على شارع التسعين الجنوبي وشارع التسعين الشمالي متاحة من خلال PLACES: Elev 8 و At 9 و South Gate.
@@ -132,7 +132,7 @@ export default function WealthPageAr() {
               عن المطور
             </span>
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mt-2 leading-snug max-w-4xl">
-              ثلاثة عناوين تجارية على أنشط محاور الأعمال في التجمع الخامس: التسعين الجنوبي والتسعين الشمالي
+              ثلاثة عناوين تجارية على شارعي التسعين الجنوبي والشمالي في التجمع الخامس
             </h2>
           </div>
 

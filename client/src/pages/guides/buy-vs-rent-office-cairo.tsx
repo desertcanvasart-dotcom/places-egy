@@ -130,7 +130,7 @@ export default function BuyVsRentOfficeCairoGuide() {
         business. That's the real trade-off.
       </KeyInsight>
 
-      <h2 id="the-catch">The catch: opportunity cost</h2>
+      <h2 id="the-catch">The catch is opportunity cost</h2>
 
       <p>
         The calculation above ignores what the EGP 9.6M down payment
@@ -235,7 +235,7 @@ export default function BuyVsRentOfficeCairoGuide() {
         Everyone else lives in the middle.
       </PullQuote>
 
-      <h2 id="hybrid">The hybrid model: rent core, buy the trophy</h2>
+      <h2 id="hybrid">The hybrid model (rent the core, buy the trophy)</h2>
 
       <p>
         A pattern we're seeing more of in 2026: businesses rent their

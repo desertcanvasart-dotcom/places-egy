@@ -60,7 +60,7 @@ export default function ArabellaPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "أرابيلا (Arabella): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات أرابيلا (Arabella) ومكاتبها الإدارية | PLACES",
     description: "أرابيلا في التجمع الخامس: Enawalks وArabella Plaza Mall، وجهتان متعددتا الاستخدامات تضمان محلات تجارية ومكاتب إدارية ومطاعم. تعرّف عليهما مع PLACES.",
     url: "https://places-egy.com/ar/developers/arabella",
     image: arabellaOrganizationSchema.logo,
@@ -103,7 +103,7 @@ export default function ArabellaPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            أرابيلا (Arabella): المشروعات الإدارية والتجارية
+            مشروعات أرابيلا (Arabella) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             أرابيلا من أعرق المجموعات العقارية في مصر، وتطور وجهات تجارية متعددة الاستخدامات في التجمع الخامس منذ تأسيسها.

@@ -69,7 +69,7 @@ export default function ImkanMisrPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "إمكان مصر (Imkan Misr): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات إمكان مصر (Imkan Misr) ومكاتبها الإدارية | PLACES",
     description: "إمكان مصر، الذراع المصرية لـ IMKAN Properties، تقدم مكاتب إدارية كاملة التشطيب تبدأ من 115 م² في Alburouj Business Park بمشروع Alburouj في شرق القاهرة.",
     url: "https://places-egy.com/ar/developers/imkan-misr",
     image: imkanMisrOrganizationSchema.logo,
@@ -112,7 +112,7 @@ export default function ImkanMisrPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            إمكان مصر (Imkan Misr): المشروعات الإدارية والتجارية
+            مشروعات إمكان مصر (Imkan Misr) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             إمكان مصر هي الذراع المصرية لشركة IMKAN Properties من أبوظبي، وتطور Alburouj، أحد أكبر المجتمعات المتكاملة متعددة الاستخدامات في شرق القاهرة، إلى جانب البيزنس بارك الرئيسي التابع له في Smart Village East.

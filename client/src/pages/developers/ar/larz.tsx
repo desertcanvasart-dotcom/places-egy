@@ -65,7 +65,7 @@ export default function LarzPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "لارز (Larz Developments): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات لارز (Larz Developments) ومكاتبها الإدارية | PLACES",
     description: "لارز تقدم مساحات تجارية وإدارية في ستريب مول KOV بالمربع الذهبي في التجمع الخامس وCove Mall، ومبنى Larz Business Hub الإداري في العاصمة الإدارية الجديدة.",
     url: "https://places-egy.com/ar/developers/larz",
     image: larzOrganizationSchema.logo,
@@ -108,7 +108,7 @@ export default function LarzPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            لارز (Larz Developments): المشروعات الإدارية والتجارية
+            مشروعات لارز (Larz Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             لارز هي الذراع العقارية لمجموعة Al-Gawish Group، وهي مجموعة مصرية عمرها 40 عامًا، وتضم محفظتها ستريب مول KOV في المربع الذهبي بالتجمع الخامس وCove Mall وLarz Business Hub في العاصمة الإدارية الجديدة.

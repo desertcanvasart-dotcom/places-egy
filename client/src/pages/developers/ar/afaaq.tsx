@@ -60,7 +60,7 @@ export default function AfaaqPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "آفاق للتطوير (Afaaq): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات آفاق للتطوير (Afaaq) ومكاتبها الإدارية | PLACES",
     description: "آفاق للتطوير هي مطور مجتمع Amorada في التجمع الخامس، ومن مشروعاته Amorada Hub، ستريب مول بمساحة 2,000 م² على الطريق الدائري الأوسطي من تصميم Norm Architects.",
     url: "https://places-egy.com/ar/developers/afaaq",
     image: afaaqOrganizationSchema.logo,
@@ -103,7 +103,7 @@ export default function AfaaqPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            آفاق للتطوير (Afaaq Developments): المشروعات التجارية والإدارية
+            مشروعات آفاق للتطوير (Afaaq Developments) التجارية والإدارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             آفاق للتطوير هي صاحبة علامة Amorada المجتمعية في التجمع الخامس، وهي منظومة من ثلاثة مشروعات تجمع بين مساكن فائقة الفخامة وكمبوندات عائلية وستريب مول Amorada Hub على الطريق الدائري الأوسطي، بالتعاون مع مكتب Norm Architects ومقره كوبنهاجن.

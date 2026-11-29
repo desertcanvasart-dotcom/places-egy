@@ -33,7 +33,7 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "office-rental-prices-cairo-2026",
-    title: "Cairo Office Rental Prices: 2026 Guide by District",
+    title: "Cairo Office Rental Prices 2026 by District",
     description:
       "How much does it cost to rent an office in Cairo in 2026? Full price-per-meter breakdown by district — New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, Maadi — with real market data.",
     excerpt:
@@ -48,7 +48,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-rent-office-cairo",
-    title: "How to Rent an Office in Cairo: Complete 2026 Guide",
+    title: "How to Rent an Office in Cairo (2026 Guide)",
     description:
       "Step-by-step guide to renting an office in Cairo — from defining your requirements and shortlisting districts to negotiating lease terms and signing. Written by PLACES, Egypt's admin-office specialists.",
     excerpt:
@@ -63,7 +63,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "buy-vs-rent-office-cairo",
-    title: "Buying vs Renting an Office in Cairo: Which Makes Sense for You?",
+    title: "Should You Buy or Rent an Office in Cairo?",
     description:
       "Should your business buy or rent its Cairo office? A financial + strategic comparison with real 2026 numbers, break-even analysis, and the situations where each option wins.",
     excerpt:
@@ -78,7 +78,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "office-size-guide",
-    title: "How Much Office Space Does Your Business Need? (m² per Employee)",
+    title: "How Much Office Space Do You Need per Employee?",
     description:
       "The 2026 office-size calculator: how many square meters your business actually needs based on headcount, hybrid working, and role mix — with a downloadable sizing table.",
     excerpt:
@@ -93,7 +93,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "office-fit-out-costs-cairo",
-    title: "Office Fit-Out Costs in Cairo (2026 Budget Breakdown)",
+    title: "Office Fit-Out Costs in Cairo (2026 Budget)",
     description:
       "What it actually costs to fit out an office in Cairo in 2026: shell-and-core to fully-furnished, itemized budget by category (partitions, HVAC, IT, furniture) with contractor rate ranges.",
     excerpt:

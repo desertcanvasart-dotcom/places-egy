@@ -61,7 +61,7 @@ export default function MadinetMasrPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "مدينة مصر (Madinet Masr): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات مدينة مصر (Madinet Masr) ومكاتبها الإدارية | PLACES",
     description: "مدينة مصر في التجمع الخامس: مساحات تجارية في Tajed ومشروع Kinda بيزنس بارك على الطريق الدائري. تعرّف على المشروعات الإدارية والتجارية للشركة مع PLACES.",
     url: "https://places-egy.com/ar/developers/madinet-masr",
     image: madinetMasrOrganizationSchema.logo,
@@ -104,7 +104,7 @@ export default function MadinetMasrPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            مدينة مصر: المشروعات الإدارية والتجارية
+            مشروعات مدينة مصر الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             من أعرق المطورين العقاريين في مصر، بخبرة تتجاوز 65 عامًا في تطوير مجتمعات متكاملة واسعة النطاق، وهي المطور وراء Tajed، أول منطقة تجارية متكاملة بالكامل في التجمع الخامس على الطريق الدائري.

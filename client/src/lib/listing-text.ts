@@ -11,6 +11,38 @@ export function cleanListingTitle(title: string): string {
     .trim();
 }
 
+/**
+ * <title> for a listing page (29 Nov): no colons and at most 60 characters.
+ * Hand-typed listing names that run long drop their trailing " | finishing"
+ * part first; if still long, the title is built from the listing's data
+ * ("Office for Rent in Mivida Business Park – 1,570 m² | PLACES"). The
+ * page's H1 keeps the name the team typed.
+ */
+export interface ListingTitleData {
+  transaction_type?: string | null;
+  project?: string | null;
+  location?: string | null;
+  area_sqm?: number | string | null;
+  property_type?: string | null;
+  subtype?: string | null;
+}
+export function listingPageTitle(title: string, l?: ListingTitleData): string {
+  const fits = (x: string) => `${x} | PLACES`.length <= 60;
+  let t = cleanListingTitle(title).replace(/\s*:\s*/g, " – ");
+  while (!fits(t) && t.includes(" | ")) t = t.slice(0, t.lastIndexOf(" | ")).trim();
+  if (!fits(t)) t = t.replace(/^Administrative /, "Admin ").replace(/ SQM\b/, " m²");
+  if (!fits(t) && l) {
+    const building = /building/i.test(`${l.subtype ?? ""} ${title}`);
+    const kind = building ? "Admin Building" : "Office";
+    const tx = l.transaction_type === "rent" ? "for Rent" : "for Sale";
+    const size = Number(l.area_sqm) > 0 ? ` – ${Number(l.area_sqm).toLocaleString("en-US")} m²` : "";
+    const places = [l.project, l.location].map((p) => (p ?? "").trim()).filter(Boolean);
+    const options = places.flatMap((p) => [`${kind} ${tx} in ${p}${size}`, `${kind} ${tx} in ${p}`]);
+    t = options.find(fits) ?? t;
+  }
+  return `${t} | PLACES`;
+}
+
 // "Rented · available from 1 Feb 2027" / "Rented · date to be confirmed".
 export function rentedLabel(l: { rental_end?: string | null }): string {
   if (!l.rental_end) return "Rented · date to be confirmed";

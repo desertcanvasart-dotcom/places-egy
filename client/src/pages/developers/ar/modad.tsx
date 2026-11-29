@@ -62,7 +62,7 @@ export default function ModadPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "مداد (Modad Developments): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات مداد (Modad Developments) ومكاتبها الإدارية | PLACES",
     description: "مداد في التجمع الخامس: Brackets Mall، مشروع متعدد الاستخدامات على شارع التسعين الشمالي من مجموعة نفذت أكثر من 490 مشروعًا في مصر. تعرّف عليه مع PLACES.",
     url: "https://places-egy.com/ar/developers/modad",
     image: modadOrganizationSchema.logo,
@@ -105,7 +105,7 @@ export default function ModadPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            مداد: المشروعات الإدارية والتجارية
+            مشروعات مداد الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             تنفذ مداد منذ أكثر من عقد مشروعات بنية تحتية من الأكثر ثقة في مصر، في 27 محافظة.

@@ -66,7 +66,7 @@ export default function OraPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "أورا (ORA Developers): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات أورا (ORA Developers) ومكاتبها الإدارية | PLACES",
     description: "مكاتب إدارية من أورا في ثلاثة مشروعات بيزنس بارك: Solana East وZed East في التجمع الخامس وZed West في الشيخ زايد. تعرّف على المساحات المتاحة مع PLACES.",
     url: "https://places-egy.com/ar/developers/ora",
     image: oraOrganizationSchema.logo,
@@ -109,7 +109,7 @@ export default function OraPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            أورا (ORA): المشروعات الإدارية والتجارية
+            مشروعات أورا (ORA) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             مجموعة عقارية دولية دخلت السوق المصرية عام 2018 برؤية تقوم على الحياة بجوار الحدائق والمجتمعات المتكاملة، بقيادة رجل الأعمال البارز نجيب ساويرس، ولها ثلاثة مشروعات بيزنس بارك في التجمع الخامس والشيخ زايد متاحة عبر PLACES.

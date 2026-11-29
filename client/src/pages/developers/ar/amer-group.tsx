@@ -94,7 +94,7 @@ export default function AmerGroupPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "عامر جروب (Amer Group): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات عامر جروب (Amer Group) ومكاتبها الإدارية | PLACES",
     description: "عامر جروب في التجمع الخامس: مكاتب إدارية ووحدات تجارية للبيع والإيجار في Top 90 على شارع التسعين الجنوبي. تعرّف على المشروع والمساحات المتاحة مع PLACES.",
     url: "https://places-egy.com/ar/developers/amer-group",
     image: amerGroupOrganizationSchema.logo,
@@ -137,7 +137,7 @@ export default function AmerGroupPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            عامر جروب: عقارات إدارية وتجارية في التجمع الخامس
+            العقارات الإدارية والتجارية لعامر جروب في التجمع الخامس
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             من أكبر المطورين في مصر وأعرقهم، بخبرة تتجاوز 40 عامًا في تطوير الوجهات متعددة الاستخدامات في أنحاء مصر، ويُعد Top 90 على شارع التسعين الجنوبي عنوانها الإداري والتجاري الأبرز في التجمع الخامس.

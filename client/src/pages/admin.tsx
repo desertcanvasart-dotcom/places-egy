@@ -35,7 +35,7 @@ import {
 
 export default function AdminOffices() {
   useDocumentMeta({
-    title: "Admin Offices in Egypt — Business Parks, Buildings & Mixed-Use | PLACES",
+    title: "Admin Offices for Rent & Sale in Egypt | PLACES",
     description:
       "Administrative offices, business parks, and mixed-use developments across Cairo's main business districts. Built for HQs, growing teams, multinationals, and investors.",
     url: "https://places-egy.com/admin",

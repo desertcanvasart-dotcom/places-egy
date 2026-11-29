@@ -59,7 +59,7 @@ export default function MisrItaliaPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "مصر إيطاليا (Misr Italia): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات مصر إيطاليا (Misr Italia) ومكاتبها الإدارية | PLACES",
     description: "مكاتب إدارية من الفئة A من مصر إيطاليا في Cairo Business Park على شارع التسعين الشمالي بالتجمع الخامس. تعرّف على المشروع والمساحات المتاحة مع PLACES.",
     url: "https://places-egy.com/ar/developers/misr-italia",
     image: misrItaliaOrganizationSchema.logo,
@@ -102,7 +102,7 @@ export default function MisrItaliaPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            مصر إيطاليا: المشروعات الإدارية والتجارية
+            مشروعات مصر إيطاليا الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             مصر إيطاليا مطور مصري رائد، صاحب مشروع Cairo Business Park الذي يضم مساحات مكاتب إدارية من الفئة A على شارع التسعين الشمالي، في قلب المنطقة التجارية بالتجمع الخامس.

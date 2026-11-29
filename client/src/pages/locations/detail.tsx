@@ -63,7 +63,7 @@ const LOC_AR = {
   lookingTitle: (n: string) => `تبحث عن مكتب في ${n}؟`,
   lookingText: "نعرف هذا السوق جيدًا. تحدث مع أحد مستشاري PLACES قبل أن تلتزم بأي شيء.",
   speak: "تحدث مع مستشار من PLACES",
-  title: (n: string) => `مكاتب إدارية في ${n}: المشروعات والأسعار | PLACES`,
+  title: (n: string) => `مكاتب إدارية في ${n} | المشروعات والأسعار | PLACES`,
 };
 /** Arabic page for an office type, once it exists. */
 const OFFICE_TYPE_PAGES = new Set(["business-park", "business-building", "mixed-use"]);
@@ -139,7 +139,7 @@ export default function LocationDetail() {
     title: content
       ? A
         ? A.title(placeName)
-        : `${content.displayName} Business District: Projects & Prices | PLACES`
+        : `Offices in ${content.displayName} — Projects & Prices | PLACES`
       : "Location — PLACES",
     description: content
       ? content.subtitle

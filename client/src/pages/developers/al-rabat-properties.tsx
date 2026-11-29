@@ -60,7 +60,7 @@ export default function AlRabatPropertiesPage() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "Al Rabat Properties Development Projects & Offices in Egypt | PLACES",
+    title: "Al Rabat Properties Projects & Offices in Egypt | PLACES",
     description: alRabatOrganizationSchema.description,
     url: alRabatOrganizationSchema.url,
     image: alRabatOrganizationSchema.logo,

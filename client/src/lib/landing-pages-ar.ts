@@ -154,7 +154,7 @@ export function landingCopyAr(deal: DealSlug, place: string, s: LandingStats): L
   });
 
   return {
-    title: `${h1} | PLACES`,
+    title: `${h1.replace(/^عقارات مدرة للدخل/, "مكاتب إدارية مدرة للدخل")} | PLACES`,
     description: "",
     h1,
     intro,

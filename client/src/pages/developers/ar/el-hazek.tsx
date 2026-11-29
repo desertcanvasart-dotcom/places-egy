@@ -61,7 +61,7 @@ export default function ElHazekPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "مجموعة الحازق (El Hazek): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات مجموعة الحازق (El Hazek) ومكاتبها الإدارية | PLACES",
     description: "مشروعات مجموعة الحازق التجارية في التجمع الخامس: Lake Town و Lakeview Boutique و Downtown، بمكاتب إدارية ومحلات وعيادات طبية. استشر PLACES في المساحات المتاحة.",
     url: "https://places-egy.com/ar/developers/el-hazek",
     image: "https://places-egy.com/images/El-Hazek-Group.png",
@@ -104,7 +104,7 @@ export default function ElHazekPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            مجموعة الحازق (El Hazek Group): المشروعات الإدارية والتجارية
+            مشروعات مجموعة الحازق (El Hazek Group) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             من أعرق مجموعات التطوير العقاري والمقاولات في مصر، تأسست عام 1979 وتعمل في العقارات السكنية والتجارية والسياحية والصناعية منذ أكثر من 46 عامًا، ولها ثلاثة مشروعات تجارية في التجمع الخامس: Lake Town على محور بن زايد، و Lakeview Boutique على شارع النصر، و Downtown على شارع التسعين الجنوبي.

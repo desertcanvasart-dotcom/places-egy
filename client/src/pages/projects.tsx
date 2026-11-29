@@ -45,7 +45,7 @@ function getInitialState() {
 
 export default function ProjectsPage() {
   useDocumentMeta({
-    title: "Office Projects in Cairo — Business Parks, Buildings & Mixed-Use | PLACES",
+    title: "Office Projects in Cairo — Business Parks & Towers | PLACES",
     description:
       "Explore administrative office projects across Cairo — business parks, standalone buildings, and mixed-use developments. Curated by PLACES, updated as new projects break ground.",
     url: "https://places-egy.com/projects",

@@ -71,7 +71,7 @@ export default function PreDevelopmentsPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "PRE Developments: المشروعات والمكاتب الإدارية في مصر | PLACES",
+    title: "مشروعات PRE Developments ومكاتبها الإدارية | PLACES",
     description: "PRE Developments مطور Point 90 وZAG وThe Big Business District في التجمع الخامس: مكاتب إدارية ومحلات تجارية وعيادات في بيزنس بارك ومولات على أهم المحاور.",
     url: "https://places-egy.com/ar/developers/pre-developments",
     image: "https://places-egy.com/images/Pre-developments-logo.png",
@@ -114,7 +114,7 @@ export default function PreDevelopmentsPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            PRE Developments: المشروعات الإدارية والتجارية
+            مشروعات PRE Developments الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             PRE Developments، أي Pioneers Real Estate، من أنشط مطوري المشروعات متعددة الاستخدامات في مصر، بمحفظة أراضٍ تبلغ 12 مليون م² وثلاث وجهات تجارية رئيسية في التجمع الخامس: Point 90 وZAG وThe Big Business District.

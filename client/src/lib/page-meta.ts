@@ -20,31 +20,31 @@ export const STATIC_PAGE_META = {
     url: `${SITE}/services/tenant-representation`,
   },
   "/services/primary-property": {
-    title: "Primary Property in Egypt: Buy From Developers | PLACES",
+    title: "Primary Property in Egypt — Offices From Developers | PLACES",
     description:
       "Primary property in Egypt: buy offices directly from developers, off-plan or at launch, with the unit, developer and payment plan assessed first.",
     url: `${SITE}/services/primary-property`,
   },
   "/services/property-resale": {
-    title: "Property Resale in Egypt: Buy & Sell Offices | PLACES",
+    title: "Property Resale in Egypt — Buy & Sell Offices | PLACES",
     description:
       "Property resale in Egypt: buy or sell an office that has already been transacted, priced on comparable transactions, with the transfer managed.",
     url: `${SITE}/services/property-resale`,
   },
   "/services/investment-consultation": {
-    title: "Real Estate Investment Consultation in Egypt | PLACES",
+    title: "Office Investment Consultation in Egypt | PLACES",
     description:
       "Real estate investment consultation in Egypt: objective, data-driven advice on yield, vacancy and capital growth for commercial and administrative assets.",
     url: `${SITE}/services/investment-consultation`,
   },
   "/services/income-generating-property": {
-    title: "Income Generating Property in Egypt | PLACES",
+    title: "Income Property in Egypt — Leased Offices for Sale | PLACES",
     description:
       "Income generating property in Egypt: find and buy units with real tenant demand, realistic net yield and lease terms that protect your rental income.",
     url: `${SITE}/services/income-generating-property`,
   },
   "/glossary": {
-    title: "Real Estate Glossary — Office Leasing & Investment Terms | PLACES",
+    title: "Office Real Estate Glossary — Leasing & Investing | PLACES",
     description:
       "A working glossary of administrative real estate terms — leasing, financing, contracts, unit specs — used by PLACES and Egypt's office market professionals.",
     url: `${SITE}/glossary`,
@@ -81,19 +81,19 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
     url: `${SITE}/ar/services/tenant-representation`,
   },
   "/ar/services": {
-    title: "خدمات المكاتب الإدارية في مصر | إيجار وشراء واستثمار | PLACES",
+    title: "خدمات المكاتب الإدارية | إيجار وشراء واستثمار | PLACES",
     description:
       "خدمات المكاتب الإدارية في مصر: وسيط عقاري للشركات (مجاني للمستأجرين)، والشراء من المطور، وإعادة البيع، والاستشارات الاستثمارية، والعقارات المدرة للدخل.",
     url: `${SITE}/ar/services`,
   },
   "/ar/services/primary-property": {
-    title: "الشراء من المطور في مصر: مكاتب إدارية مباشرة من المطورين | PLACES",
+    title: "شراء مكاتب إدارية من المطور مباشرة في مصر | PLACES",
     description:
       "اشترِ مكتبك الإداري مباشرة من المطور في مصر، تحت الإنشاء أو عند الطرح، بعد تقييم الوحدة والمطور وخطة السداد. وصول مبكر قبل الطرح ومتابعة حتى الاستلام.",
     url: `${SITE}/ar/services/primary-property`,
   },
   "/ar/services/property-resale": {
-    title: "إعادة بيع المكاتب الإدارية في مصر: شراء وبيع | PLACES",
+    title: "إعادة بيع المكاتب الإدارية في مصر | شراء وبيع | PLACES",
     description:
       "اشترِ أو بِع مكتبًا إداريًا إعادة بيع في مصر بتسعير صادق مبني على صفقات مشابهة، مع مشترين جادين ومتابعة نقل الملكية حتى الاستلام.",
     url: `${SITE}/ar/services/property-resale`,
@@ -105,7 +105,7 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
     url: `${SITE}/ar/services/investment-consultation`,
   },
   "/ar/services/income-generating-property": {
-    title: "عقارات مدرة للدخل في مصر: مكاتب بعائد إيجاري | PLACES",
+    title: "عقارات مدرة للدخل في مصر | مكاتب بعائد إيجاري | PLACES",
     description:
       "اعثر على مكاتب ووحدات تجارية تحقق دخلًا إيجاريًا ثابتًا في مصر: نتحقق من طلب المستأجرين ونحسب العائد الصافي ونراجع عقد الإيجار قبل أن تشتري.",
     url: `${SITE}/ar/services/income-generating-property`,
@@ -122,13 +122,13 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
     url: `${SITE}/ar/admin`,
   },
   "/ar/admin/business-park": {
-    title: "مكاتب إدارية في بيزنس بارك بالقاهرة: إيجار وبيع | PLACES",
+    title: "مكاتب إدارية في بيزنس بارك بالقاهرة | إيجار وبيع | PLACES",
     description:
       "مكاتب للإيجار والبيع في مشروعات البيزنس بارك بالقاهرة: مواقف سيارات وأمن ومساحات خضراء وبنية تحتية حديثة في التجمع الخامس والشيخ زايد و6 أكتوبر.",
     url: `${SITE}/ar/admin/business-park`,
   },
   "/ar/admin/business-building": {
-    title: "مكاتب في مبانٍ إدارية بالقاهرة: مبنى إداري للإيجار والبيع | PLACES",
+    title: "مكاتب في مبانٍ إدارية بالقاهرة | إيجار وبيع | PLACES",
     description:
       "مكاتب للإيجار والبيع في مبانٍ إدارية بالقاهرة، من الأدوار المكتبية حتى المقرات الكاملة، في التجمع الخامس والمعادي ووسط البلد.",
     url: `${SITE}/ar/admin/business-building`,
@@ -140,7 +140,7 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
     url: `${SITE}/ar/admin/mixed-use`,
   },
   "/ar/developers": {
-    title: "المطورون العقاريون في مصر: مشروعات المكاتب الإدارية | PLACES",
+    title: "المطورون العقاريون في مصر | مشروعات مكاتب إدارية | PLACES",
     description:
       "مشروعات المكاتب الإدارية والتجارية لأهم المطورين في مصر: سوديك وإعمار مصر وماجد الفطيم وبالم هيلز ومراكز وأورا وغيرهم، مع الوحدات المتاحة الآن.",
     url: `${SITE}/ar/developers`,
@@ -158,7 +158,7 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
     url: `${SITE}/ar/why-places`,
   },
   "/ar/resources/market-report": {
-    title: "تقرير سوق المكاتب في القاهرة 2026: تحميل مجاني | PLACES",
+    title: "تقرير سوق المكاتب في القاهرة 2026 | تحميل مجاني | PLACES",
     description:
       "أسعار المكاتب الإدارية والمعروض القادم وأهم المطورين وتحليل العوائد في أنشط ست مناطق أعمال بالقاهرة. تقرير PDF مجاني من فريق PLACES الاستشاري.",
     url: `${SITE}/ar/resources/market-report`,

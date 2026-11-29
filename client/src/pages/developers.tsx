@@ -243,7 +243,7 @@ export default function Developers() {
     isAr
       ? AR_PAGE_META["/ar/developers"]
       : {
-          title: "Office Developers in Egypt — Trusted Real Estate Partners | PLACES",
+          title: "Real Estate Developers in Egypt — Office Projects | PLACES",
           description:
             "PLACES works with 50+ verified office developers across Egypt — Emaar, Marakez, SODIC, Palm Hills, ORA, and more. Browse developer portfolios, projects, and available units.",
           url: "https://places-egy.com/developers",

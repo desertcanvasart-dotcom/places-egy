@@ -62,7 +62,7 @@ export default function TheArkDevelopmentsPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "ذا آرك (The Ark Developments): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات ذا آرك (The Ark) ومكاتبها الإدارية | PLACES",
     description: "ذا آرك مطور The Ark Business District على شارع التسعين الجنوبي بالتجمع الخامس: مكاتب إدارية بأشكال متنوعة ومساحات تجارية وعيادات في 11 مبنى على مساحة نحو 89 فدانًا.",
     url: "https://places-egy.com/ar/developers/the-ark-developments",
     image: "https://places-egy.com/images/the-ark-developments-logo.png",
@@ -105,7 +105,7 @@ export default function TheArkDevelopmentsPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            ذا آرك (The Ark Developments): المشروعات الإدارية والتجارية
+            مشروعات ذا آرك (The Ark Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             ذا آرك مطور عقاري يركز على التجمع الخامس، ويقف وراء The Ark Business District، الوجهة التجارية المتكاملة على مساحة نحو 89 فدانًا على شارع التسعين الجنوبي، بدعم من تحالف يضم أربع مجموعات أعمال مصرية راسخة.

@@ -62,7 +62,7 @@ export default function KvrdPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "KVRD: المشروعات والمكاتب الإدارية في مصر | PLACES",
+    title: "مشروعات KVRD ومكاتبها الإدارية | PLACES",
     description: "KVRD مطور Polaris على شارع التسعين الشمالي وSidewalk في المربع الذهبي بالتجمع الخامس: مكاتب ومحلات تجارية ومطاعم في مول متعدد الاستخدامات وستريب مول.",
     url: "https://places-egy.com/ar/developers/kvrd",
     image: "https://places-egy.com/images/kvrd-logo.png",
@@ -105,7 +105,7 @@ export default function KvrdPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            KVRD: المشروعات الإدارية والتجارية
+            مشروعات KVRD الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             KVRD، اختصارًا لـ Knowledge, Vision, Research, Development، مطور عقاري يعتمد على البحث، ويقف وراء اثنتين من أبرز الوجهات التجارية في التجمع الخامس: Polaris على شارع التسعين الشمالي وSidewalk في المربع الذهبي.

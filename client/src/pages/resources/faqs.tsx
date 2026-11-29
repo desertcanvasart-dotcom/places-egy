@@ -94,7 +94,7 @@ function fireGtag(name: string, params: Record<string, unknown>) {
 
 export default function FAQIndexPage() {
   useDocumentMeta({
-    title: "Office Real Estate FAQs — Buying, Leasing & Investing in Egypt | PLACES",
+    title: "Cairo Office FAQs — Answered by PLACES Advisors",
     description:
       "Answers to the questions Egyptian office buyers, tenants, and investors ask most — from early-stage thinking to contracts, developer selection, and location strategy.",
     url: "https://places-egy.com/faqs",

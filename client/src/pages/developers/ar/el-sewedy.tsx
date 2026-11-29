@@ -65,7 +65,7 @@ export default function ElSewedyPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "السويدي للتطوير (El Sewedy): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات السويدي للتطوير ومكاتبها الإدارية | PLACES",
     description: "مشروع U-Venues من السويدي للتطوير عند مدخل التجمع الخامس: 15,000 م² مكاتب إدارية و20,000 م² مساحات تجارية. تعرّف على المساحات المتاحة مع مستشاري PLACES.",
     url: "https://places-egy.com/ar/developers/el-sewedy",
     image: "https://places-egy.com/images/elsewedy-developments-logo.png",
@@ -108,7 +108,7 @@ export default function ElSewedyPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            السويدي للتطوير (El Sewedy Developments): المشروعات الإدارية والتجارية
+            مشروعات السويدي للتطوير (El Sewedy Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             السويدي للتطوير هي الذراع العقارية لمجموعة El Sewedy Industries، الشركة الشقيقة لـ Elsewedy Electric والعاملة منذ عام 1938، وتدخل سوق العقارات التجارية بمشروع U-Venues، وجهة متعددة الاستخدامات بمساحة 35,000 م² عند مدخل التجمع الخامس.

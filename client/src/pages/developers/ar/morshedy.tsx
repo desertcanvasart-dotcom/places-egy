@@ -65,7 +65,7 @@ export default function MorshedyPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "مجموعة المرشدي (Morshedy): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات مجموعة المرشدي (Morshedy) ومكاتبها الإدارية | PLACES",
     description: "مجموعة المرشدي تقدم مكاتب ووحدات إدارية وتجارية على الطريق الدائري بالمعادي في One Kattameya وBavaria Town وRehana Plaza، بخبرة في التطوير العقاري منذ 1983.",
     url: "https://places-egy.com/ar/developers/morshedy",
     image: morshedyOrganizationSchema.logo,
@@ -108,7 +108,7 @@ export default function MorshedyPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            مجموعة المرشدي (Morshedy Group): المشروعات الإدارية والتجارية
+            مشروعات مجموعة المرشدي (Morshedy Group) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             مجموعة المرشدي، معمار المرشدي سابقًا، من أقدم المطورين العقاريين في مصر، وتعمل منذ 1983 وسلّمت 21 مشروعًا ضخمًا و40,000 وحدة سكنية و4,000 وحدة إدارية في المعادي والقطامية والقاهرة الكبرى.

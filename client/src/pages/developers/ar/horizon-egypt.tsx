@@ -64,7 +64,7 @@ export default function HorizonEgyptPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "هورايزون مصر (Horizon Egypt): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات هورايزون مصر (Horizon) ومكاتبها الإدارية | PLACES",
     description: "هورايزون مصر، ذراع مجموعة Adnan Saffarini الإماراتية، تطور مشروع Saada على طريق السويس في التجمع الخامس، ويضم Saada New Cairo Business Park بمكاتب تبدأ من 51 م².",
     url: "https://places-egy.com/ar/developers/horizon-egypt",
     image: horizonOrganizationSchema.logo,
@@ -107,7 +107,7 @@ export default function HorizonEgyptPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            هورايزون مصر (Horizon Egypt): المشروعات الإدارية والتجارية
+            مشروعات هورايزون مصر (Horizon Egypt) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             هورايزون مصر للتطوير العقاري هي الذراع المصرية لمجموعة Adnan Saffarini Group ومقرها الإمارات، وتنقل 60 عامًا من الخبرة الإماراتية في العمارة والتطوير العقاري إلى السوق المصرية من خلال مشروعها الرئيسي Saada على طريق السويس في التجمع الخامس.

@@ -21,7 +21,7 @@ import { useScrollDepth } from "@/lib/use-scroll-depth";
 import { ViewingRequestModal } from "@/components/ViewingRequestModal";
 import { rankSimilar } from "@/lib/similar-listings";
 import { DEALS, eligibleLandingPages } from "@/lib/landing-pages";
-import { cleanListingTitle, listingSnippet, rentedLabel } from "@/lib/listing-text";
+import { cleanListingTitle, listingPageTitle, listingSnippet, rentedLabel } from "@/lib/listing-text";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
@@ -177,7 +177,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
   useEffect(() => {
     if (!listing) return;
 
-    const title = `${cleanListingTitle(listing.title ?? "")} | PLACES`;
+    const title = listingPageTitle(listing.title ?? "", listing);
     const description =
       listingSnippet(listing.description ?? "") ||
       `${listing.area_sqm ? listing.area_sqm + " sqm " : ""}${formatLabel(listing.property_type)} for ${formatLabel(listing.transaction_type)} in ${formatLabel(listing.location)}.`;

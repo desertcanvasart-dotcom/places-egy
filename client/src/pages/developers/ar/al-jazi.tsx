@@ -65,7 +65,7 @@ export default function AlJaziPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "الجازي للتطوير (Al Jazi): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات الجازي للتطوير (Al Jazi) ومكاتبها الإدارية | PLACES",
     description: "الجازي للتطوير تقدم مكاتب إدارية ومحلات في Chess Field على محور محمد نجيب بالتجمع الخامس، ضمن مجتمع يضم JW Marriott Residences وMoxy Hotel ومولًا تجاريًا.",
     url: "https://places-egy.com/ar/developers/al-jazi",
     image: alJaziOrganizationSchema.logo,
@@ -108,7 +108,7 @@ export default function AlJaziPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            الجازي للتطوير (Al Jazi Developments): المشروعات الإدارية والتجارية
+            مشروعات الجازي للتطوير (Al Jazi Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             الجازي للتطوير هي الذراع المصرية لمجموعة Al Faisal Holding القطرية، التي تدير 38 فندقًا حول العالم وتُعد من أكبر مجموعات الشركات العائلية في الشرق الأوسط، وتطور أول مجتمع متعدد الاستخدامات يحمل علامة Marriott في التجمع الخامس على محور محمد نجيب.

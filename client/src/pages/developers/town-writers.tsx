@@ -65,7 +65,7 @@ export default function TownWritersPage() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "Town Writers Developments Projects & Offices in Egypt | PLACES",
+    title: "Town Writers Projects & Offices in Egypt | PLACES",
     description: townWritersOrganizationSchema.description,
     url: townWritersOrganizationSchema.url,
     image: townWritersOrganizationSchema.logo,

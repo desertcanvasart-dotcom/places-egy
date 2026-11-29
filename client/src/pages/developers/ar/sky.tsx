@@ -61,7 +61,7 @@ export default function SkyPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "سكاي (SKY): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات سكاي (SKY) ومكاتبها الإدارية | PLACES",
     description: "مشروعات سكاي (Sky Investments): Park St. Edition و East و West بمكاتب إدارية ومساحات تجارية على الطريق الدائري في التجمع الخامس والشيخ زايد، مع استشارة PLACES.",
     url: "https://places-egy.com/ar/developers/sky",
     image: "https://places-egy.com/images/SKY-Park-st-logo.png",
@@ -104,7 +104,7 @@ export default function SkyPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            سكاي (<bdi>SKY — Park St.</bdi>): المشروعات الإدارية والتجارية
+            مشروعات سكاي (<bdi>SKY — Park St.</bdi>) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             تأسست Sky Investments عام 1977، وهي تكتل مصري عائلي رائد بخبرة محلية تتجاوز 40 عامًا، يعمل من خلال 17 شركة ويوظف أكثر من 14,000 موظف، وهي المطور وراء <bdi>Park St.</bdi>، إحدى أبرز العلامات المصرية في المشروعات متعددة الاستخدامات من فئة البوتيك، بثلاثة مشروعات في التجمع الخامس والشيخ زايد.

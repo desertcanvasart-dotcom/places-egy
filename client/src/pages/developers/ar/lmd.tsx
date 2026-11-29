@@ -65,7 +65,7 @@ export default function LmdPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "LMD: المشروعات والمكاتب الإدارية في مصر | PLACES",
+    title: "مشروعات LMD ومكاتبها الإدارية | PLACES",
     description: "مشروعات LMD الإدارية والتجارية في التجمع الخامس: One Ninety وThree Sixty وStei8ht، بمكاتب ووحدات إدارية تبدأ من 48 م² داخل بيزنس باركات متكاملة.",
     url: "https://places-egy.com/ar/developers/lmd",
     image: lmdOrganizationSchema.logo,
@@ -108,7 +108,7 @@ export default function LmdPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            LMD: المشروعات الإدارية والتجارية <span className="text-white/70 font-normal">(Landmark Sabbour Development)</span>
+            مشروعات LMD الإدارية والتجارية <span className="text-white/70 font-normal">(Landmark Sabbour Development)</span>
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             LMD من أنشط المطورين العقاريين في مصر، وتقدم منذ 2007 بيزنس باركات ووجهات تجارية متميزة على أكثر محاور التجمع الخامس طلبًا.

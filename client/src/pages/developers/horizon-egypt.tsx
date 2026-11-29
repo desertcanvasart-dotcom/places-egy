@@ -59,7 +59,7 @@ export default function HorizonEgyptPage() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "Horizon Egypt Developments Projects & Offices in Egypt | PLACES",
+    title: "Horizon Egypt Projects & Offices | PLACES",
     description: horizonOrganizationSchema.description,
     url: horizonOrganizationSchema.url,
     image: horizonOrganizationSchema.logo,

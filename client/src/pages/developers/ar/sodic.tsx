@@ -61,7 +61,7 @@ export default function SodicPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "سوديك (SODIC): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات سوديك (SODIC) ومكاتبها الإدارية | PLACES",
     description: "مشروعات سوديك الإدارية والتجارية في الشيخ زايد والتجمع الخامس: بيزنس بارك ومجمعات مكاتب إدارية من الفئة A ووجهات متعددة الاستخدامات منذ عام 1996.",
     url: "https://places-egy.com/ar/developers/sodic",
     image: "https://places-egy.com/images/SODIC_Logo.png",
@@ -104,7 +104,7 @@ export default function SodicPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            سوديك (SODIC): المشروعات الإدارية والتجارية
+            مشروعات سوديك (SODIC) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             سوديك من أعرق المطورين العقاريين في مصر، وتقدم منذ أكثر من ثلاثة عقود وجهات تجارية من الفئة A ومشروعات بيزنس بارك في الشيخ زايد والتجمع الخامس.

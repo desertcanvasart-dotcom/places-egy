@@ -61,7 +61,7 @@ export default function AkoyaPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "أكويا (Akoya Developments): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات أكويا (Akoya) ومكاتبها الإدارية | PLACES",
     description: "مشروعات أكويا في التجمع الخامس: The Ledge قرب الجامعة الأمريكية بمحلات وعيادات ومكاتب إدارية، وLeven Square على محور محمد نجيب، بوحدات من 2,500,000 ج.م.",
     url: "https://places-egy.com/ar/developers/akoya",
     image: akoyaOrganizationSchema.logo,
@@ -104,7 +104,7 @@ export default function AkoyaPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            أكويا (Akoya Developments): المشروعات الإدارية والتجارية
+            مشروعات أكويا (Akoya Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             مطور عقاري مصري بارز تأسس عام 2008 من اندماج Green Valley وElghad، ولديه مشروعان من الستريب مولات في أنشط المحاور التجارية بالتجمع الخامس: The Ledge على محور الجامعة الأمريكية وLeven Square على محور محمد نجيب.

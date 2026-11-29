@@ -69,7 +69,7 @@ export default function TownWritersPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "تاون رايترز (Town Writers): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات تاون رايترز ومكاتبها الإدارية | PLACES",
     description: "تاون رايترز، Eight Developments سابقًا، تطور مبنى Quadro الإداري وRevolve Mall على شارع التسعين الشمالي في التجمع الخامس، ضمن محفظة تتجاوز 50 مشروعًا في مصر.",
     url: "https://places-egy.com/ar/developers/town-writers",
     image: townWritersOrganizationSchema.logo,
@@ -112,7 +112,7 @@ export default function TownWritersPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            تاون رايترز (Town Writers): المشروعات الإدارية والتجارية
+            مشروعات تاون رايترز (Town Writers) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             تاون رايترز للتطوير العقاري، Eight Developments سابقًا، مطور عقاري يقوم على فكرة الحكاية في كل مشروع، ويقف وراء Revolve Mall وQuadro على شارع التسعين الشمالي في التجمع الخامس، بمحفظة تضم أكثر من 50 مشروعًا تجاريًا وسكنيًا في التجمع الخامس والعاصمة الإدارية الجديدة.

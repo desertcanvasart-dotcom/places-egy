@@ -69,7 +69,7 @@ export default function CatalystPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => displayLabel(p) === filter);
 
   useDocumentMeta({
-    title: "كاتاليست (Catalyst): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات كاتاليست (Catalyst) ومكاتبها الإدارية | PLACES",
     description: "كاتاليست أول مطور في مصر متخصص في العقارات غير السكنية، بمبانٍ إدارية ومراكز طبية على شارع التسعين الشمالي والجنوبي في التجمع الخامس، منها Business Plus وO Zone.",
     url: "https://places-egy.com/ar/developers/catalyst",
     image: catalystOrganizationSchema.logo,
@@ -112,7 +112,7 @@ export default function CatalystPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            كاتاليست (Catalyst Developments): المشروعات الإدارية والتجارية
+            مشروعات كاتاليست (Catalyst Developments) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             كاتاليست للتطوير العقاري هي أول مطور عقاري متخصص في العقارات التجارية في مصر، وتركز حصريًا على المشروعات التجارية والإدارية والطبية في التجمع الخامس، بمحفظة من مراكز الأعمال والوجهات الطبية على كل محاوره الرئيسية.

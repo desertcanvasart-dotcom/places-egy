@@ -9,6 +9,7 @@ import { renderDeveloperBodies } from "./ssr-developers";
 import { renderStaticPageBodies } from "./ssr-pages";
 import { TENANT_REP_FAQ_SECTIONS, tenantRepHtml } from "../client/src/lib/tenant-rep-cta";
 import { buildBlogData, collectBlogPosts, renderBlogHub, renderBlogPost } from "../server/seo/blog";
+import { faqSectionTitle } from "../client/src/lib/faq-short-titles";
 import { FAQ_SECTIONS, countQuestionsInSection, faqSampleQuestions } from "../client/src/lib/faq";
 
 // Build-time "meta-only" prerender.
@@ -149,14 +150,14 @@ function simpleBody(meta: RouteMeta): string {
 const INDEX_ROUTES: RouteMeta[] = [
   {
     route: "/listings",
-    title: "Office Listings in Egypt — Rent or Buy Admin Office Space | PLACES",
+    title: "Office Listings in Egypt — All Available Offices | PLACES",
     description:
       "Browse verified administrative office listings across Cairo — New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, and Maadi. Filter by transaction type, size, developer, and location.",
     url: `${SITE}/listings`,
   },
   {
     route: "/developers",
-    title: "Office Developers in Egypt — Trusted Real Estate Partners | PLACES",
+    title: "Real Estate Developers in Egypt — Office Projects | PLACES",
     description:
       "PLACES works with 50+ verified office developers across Egypt — Emaar, Marakez, SODIC, Palm Hills, ORA, and more. Browse developer portfolios, projects, and available units.",
     url: `${SITE}/developers`,
@@ -177,7 +178,7 @@ const INDEX_ROUTES: RouteMeta[] = [
   },
   {
     route: "/locations",
-    title: "Office Locations Across Egypt — Cairo Business Districts | PLACES",
+    title: "Office Locations in Cairo — Business Districts | PLACES",
     description:
       "Browse admin office space in every major Cairo business district — New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, and Maadi. Full district guides with rental data + available listings.",
     url: `${SITE}/locations`,
@@ -187,14 +188,14 @@ const INDEX_ROUTES: RouteMeta[] = [
   // homepage meta, causing the same 404 flash + no rankings.
   {
     route: "/admin",
-    title: "Admin Offices in Egypt — Rent or Buy Admin Office Space | PLACES",
+    title: "Admin Offices for Rent & Sale in Egypt | PLACES",
     description:
       "Browse every admin office in Egypt across business parks, business buildings, and mixed-use developments. Verified inventory from PLACES, Cairo's admin-office specialists — rent, buy, or invest.",
     url: `${SITE}/admin`,
   },
   {
     route: "/admin/business-building",
-    title: "Business Buildings in Egypt — Corporate Office Towers | PLACES",
+    title: "Business Buildings in Egypt — Office Towers | PLACES",
     description:
       "Standalone corporate towers with premium addresses and turnkey office floors across Cairo — New Cairo, Sheikh Zayed, 6th October, Downtown. Available for rent or purchase, verified by PLACES.",
     url: `${SITE}/admin/business-building`,
@@ -208,7 +209,7 @@ const INDEX_ROUTES: RouteMeta[] = [
   },
   {
     route: "/admin/mixed-use",
-    title: "Mixed-Use Office Developments in Egypt — Cairo Retail-Adjacent Offices | PLACES",
+    title: "Mixed-Use Office Developments in Egypt | PLACES",
     description:
       "Office floors stacked above active retail and F&B — built-in foot traffic and premium branding. Browse mixed-use admin office listings across Cairo with PLACES.",
     url: `${SITE}/admin/mixed-use`,
@@ -239,7 +240,7 @@ const INDEX_ROUTES: RouteMeta[] = [
   },
   {
     route: "/projects",
-    title: "Office Projects in Cairo — Business Parks, Buildings & Mixed-Use | PLACES",
+    title: "Office Projects in Cairo — Business Parks & Towers | PLACES",
     description:
       "Browse every office project PLACES brokers across Cairo — business parks, corporate towers, and mixed-use developments. Find the right project for your company.",
     url: `${SITE}/projects`,
@@ -288,7 +289,7 @@ async function collectLocationMeta(): Promise<RouteMeta[]> {
     out.push({
       route: `/locations/${slug}`,
       // Area guides (27 Nov): /rent|buy/{area} own "offices for rent/sale in X".
-      title: `${displayName} Business District: Projects & Prices | PLACES`,
+      title: `Offices in ${displayName} — Projects & Prices | PLACES`,
       description: subtitle,
       url: `${SITE}/locations/${slug}`,
     });
@@ -335,7 +336,7 @@ async function collectFaqSectionMeta(): Promise<RouteMeta[]> {
 
     out.push({
       route: `/faqs/${slug}`,
-      title: `${title} — Egypt Office FAQs | PLACES`,
+      title: faqSectionTitle(slug, title),
       description: `${questionCount} answered questions about ${title.toLowerCase()} for buying, renting, or investing in admin offices in Egypt. Written by PLACES advisors.`,
       url: `${SITE}/faqs/${slug}`,
     });

@@ -65,7 +65,7 @@ export default function TheWaterwayPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "ذا ووتر واي (The Waterway): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات ذا ووتر واي ومكاتبها الإدارية | PLACES",
     description: "مشروعات ذا ووتر واي الإدارية والتجارية في التجمع الخامس: بيزنس باركات وستريب مولات ووجهات متعددة الاستخدامات على الطريق الدائري ومحور محمد نجيب وشارع التسعين.",
     url: "https://places-egy.com/ar/developers/the-waterway",
     image: waterwayOrganizationSchema.logo,
@@ -108,7 +108,7 @@ export default function TheWaterwayPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            ذا ووتر واي (The Waterway): المشروعات الإدارية والتجارية
+            مشروعات ذا ووتر واي (The Waterway) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             ذا ووتر واي من أنشط المطورين التجاريين في التجمع الخامس، وتقدم منذ 2010 بيزنس باركات وستريب مولات ووجهات متعددة الاستخدامات على أبرز محاور المنطقة.

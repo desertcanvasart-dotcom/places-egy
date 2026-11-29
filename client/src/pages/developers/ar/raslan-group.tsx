@@ -60,7 +60,7 @@ export default function RaslanGroupPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "رسلان جروب (Raslan Group): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات رسلان جروب (Raslan Group) ومكاتبها الإدارية | PLACES",
     description: "رسلان جروب ومشروعاها التجاريان في التجمع الخامس: The Corner على محور السادات و Square One في النرجس بوحدات إدارية وعيادات ومحلات. استشر PLACES في المتاح.",
     url: "https://places-egy.com/ar/developers/raslan-group",
     image: "https://places-egy.com/images/raslan-group-logo.png",
@@ -103,7 +103,7 @@ export default function RaslanGroupPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-4xl">
-            رسلان جروب (Raslan Group): المشروعات الإدارية والتجارية
+            مشروعات رسلان جروب (Raslan Group) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             مجموعة رائدة في التطوير العقاري والمقاولات والاستثمار تعمل في مصر والشرق الأوسط، ولها مشروعان تجاريان من نوع ستريب مول في التجمع الخامس: The Corner على محور السادات و Square One على الطريق الدائري.

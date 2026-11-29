@@ -60,7 +60,7 @@ export default function TheWaterwayPage() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "The Waterway Developments Projects & Offices in Egypt | PLACES",
+    title: "The Waterway Projects & Offices in Egypt | PLACES",
     description: waterwayOrganizationSchema.description,
     url: waterwayOrganizationSchema.url,
     image: waterwayOrganizationSchema.logo,

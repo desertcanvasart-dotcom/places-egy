@@ -69,7 +69,7 @@ export default function AlFuttaimPageAr() {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
 
   useDocumentMeta({
-    title: "الفطيم (Al-Futtaim): المشروعات والمكاتب الإدارية | PLACES",
+    title: "مشروعات الفطيم (Al-Futtaim) ومكاتبها الإدارية | PLACES",
     description: "مشروعات الفطيم الإدارية في مصر: منطقة الأعمال في Cairo Festival City بمساحة 259,000 م² من المكاتب عند مدخل التجمع الخامس، وتضم أكثر من 40 شركة متعددة الجنسيات.",
     url: "https://places-egy.com/ar/developers/al-futtaim",
     image: "https://places-egy.com/images/Al futtaim _ logo.png",
@@ -112,7 +112,7 @@ export default function AlFuttaimPageAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            الفطيم (Al-Futtaim): المشروعات الإدارية والتجارية
+            مشروعات الفطيم (Al-Futtaim) الإدارية والتجارية
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-4xl">
             الفطيم العقارية من أعرق المطورين الرئيسيين في الشرق الأوسط، وتقدم منذ أكثر من 15 عامًا أبرز وجهة أعمال متكاملة في القاهرة عند مدخل التجمع الخامس.

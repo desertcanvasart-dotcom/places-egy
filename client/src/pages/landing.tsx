@@ -116,7 +116,7 @@ export default function LandingPage() {
         points: ["قارن المشروعات والأسعار", "احجز معاينة لأي مكتب", dealSlug === "rent" ? "وسيط عقاري مجاني للشركات" : "استشارة قبل الشراء"],
         more: (_n: number) => "عرض المزيد",
         projects: `أكثر المشروعات بها ${txWordAr} في ${areaName}`,
-        faqs: `أسئلة شائعة: ${h1}`,
+        faqs: `أسئلة شائعة عن ${h1}`,
         explore: `اكتشف المزيد في ${areaName}`,
         guide: `دليل منطقة ${areaName}`,
         guideSub: "المشروعات والمطورون وتكلفة المكاتب هنا",
@@ -259,7 +259,7 @@ export default function LandingPage() {
           <div className="container mx-auto px-6 md:px-10 max-w-6xl [&>*]:max-w-4xl">
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary flex items-center gap-3 mb-6">
               <HelpCircle className="w-6 h-6 md:w-7 md:h-7 text-accent shrink-0" />
-              <span>{T ? T.faqs : `${copy!.h1}: FAQs`}</span>
+              <span>{T ? T.faqs : `FAQs About ${copy!.h1}`}</span>
             </h2>
             <FaqAccordionList faqs={(isAr ? copyAr : copy)!.faqs} />
           </div>
