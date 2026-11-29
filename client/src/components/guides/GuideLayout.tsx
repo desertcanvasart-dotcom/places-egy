@@ -41,11 +41,11 @@ const CHECKLIST_POINTS = [
   "The four lease terms worth negotiating",
   "A table to compare three offices side by side",
 ];
-// Arabic text for the checklist and survey cards (29 Nov). The PDFs are English.
+// Arabic text for the checklist and survey cards (29 Nov). Arabic sign-ups get the Arabic PDFs.
 const CARDS_AR = {
   checklistBadge: "قائمة مجانية · PDF",
   checklistTitle: "قائمة البحث عن مكتب إداري في القاهرة",
-  checklistText: "كل خطوة يراجعها مستشارو PLACES، من حساب المساحة التي تحتاجها إلى يوم الانتقال. ثلاث صفحات جاهزة للطباعة (باللغة الإنجليزية).",
+  checklistText: "كل خطوة يراجعها مستشارو PLACES، من حساب المساحة التي تحتاجها إلى يوم الانتقال. ثلاث صفحات جاهزة للطباعة.",
   checklistPoints: [
     "ما الذي تحدده قبل أول معاينة",
     "ما الذي تفحصه في كل مبنى",
@@ -54,7 +54,7 @@ const CARDS_AR = {
   ],
   checklistCta: "احصل على القائمة مجانًا",
   surveyTitle: "كم يطلب المطورون فعلًا في القاهرة؟",
-  surveyText: "استطلاع الأسعار المجاني لعام 2026، بأرقام حقيقية من التجمع الخامس والشيخ زايد و6 أكتوبر (باللغة الإنجليزية).",
+  surveyText: "استطلاع الأسعار المجاني لعام 2026، بأرقام حقيقية من التجمع الخامس والشيخ زايد و6 أكتوبر.",
   surveyCta: "احصل على الاستطلاع مجانًا",
 };
 

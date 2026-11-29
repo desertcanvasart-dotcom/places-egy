@@ -1,0 +1,20 @@
+@font-face{font-family:Plex;src:url(IBMPlexSansArabic_400Regular.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(IBMPlexSansArabic_600SemiBold.ttf);font-weight:600}
+@font-face{font-family:Plex;src:url(IBMPlexSansArabic_700Bold.ttf);font-weight:700}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Plex,sans-serif;color:#111}
+section{width:297mm;min-height:210mm;page-break-after:always;position:relative}
+.cover{background:#141414;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:210mm}
+.biglogo{height:46px;filter:invert(1)}
+.ct{font-size:30pt;font-weight:700;margin-top:18px}
+.cs{font-size:12pt;color:#bdbdbd;margin-top:6px}
+.tp{background:#E9E4DC;padding:10mm 12mm 10mm}
+.logo{display:block;margin:0 auto 6mm;height:22px}
+table{width:100%;border-collapse:collapse;font-size:9.4pt;background:#E9E4DC}
+thead{display:table-header-group}
+th{background:#111;color:#fff;font-weight:700;padding:7px 6px;text-align:center;border:1px solid #444;font-size:9.6pt}
+td{border:1px solid #9b958c;padding:6px 7px;text-align:center;vertical-align:middle;line-height:1.35}
+td.dev{font-weight:700;background:#E3DDD3}
+td.name span,td.dev span{unicode-bidi:isolate}
+tr{page-break-inside:avoid}

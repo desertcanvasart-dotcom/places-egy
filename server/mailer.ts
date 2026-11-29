@@ -108,6 +108,9 @@ const MARKET_REPORT_URL_AR =
 const DEVELOPER_SURVEY_URL =
   process.env.DEVELOPER_SURVEY_URL ??
   "https://dgfzlouwonrxuieilqxb.supabase.co/storage/v1/object/public/developer-survey/cairo-developer-survey-2026.pdf";
+// Arabic edition (29 Nov), served from client/public/downloads.
+const DEVELOPER_SURVEY_URL_AR =
+  process.env.DEVELOPER_SURVEY_URL_AR ?? "https://places-egy.com/downloads/cairo-developer-survey-2026-ar.pdf";
 
 let client: Resend | null = null;
 
@@ -760,13 +763,14 @@ export async function sendDeveloperSurveyReply(opts: {
   const isAr = lang === "ar";
   const first = firstNameOf(opts.toName);
   const monthYear = new Date().toLocaleDateString(
-    isAr ? "ar-EG" : "en-GB",
+    isAr ? "ar-EG-u-nu-latn" : "en-GB",
     { month: "long", year: "numeric" },
   );
 
   // Append UTM tags so any click from this email shows up in /dashboard →
   // Leads → source pill as its own attribution bucket.
-  const downloadPdfUrl = `${DEVELOPER_SURVEY_URL}${DEVELOPER_SURVEY_URL.includes("?") ? "&" : "?"}utm_source=places-egy.com&utm_medium=email&utm_campaign=email_developer_survey&utm_content=download_pdf`;
+  const surveyUrl = isAr ? DEVELOPER_SURVEY_URL_AR : DEVELOPER_SURVEY_URL;
+  const downloadPdfUrl = `${surveyUrl}${surveyUrl.includes("?") ? "&" : "?"}utm_source=places-egy.com&utm_medium=email&utm_campaign=email_developer_survey&utm_content=download_pdf`;
 
   const heroTitle = isAr
     ? "استطلاع أسعار المطورين في القاهرة 2026"
@@ -886,6 +890,8 @@ export async function sendDeveloperSurveyReply(opts: {
 // Static PDF served by the site itself (client/public/downloads, kept out of
 // search via robots.txt). Same layout as the developer-survey reply.
 const OFFICE_CHECKLIST_URL = "https://places-egy.com/downloads/places-office-search-checklist.pdf";
+// Arabic editions (29 Nov), served from client/public/downloads.
+const OFFICE_CHECKLIST_URL_AR = "https://places-egy.com/downloads/places-office-search-checklist-ar.pdf";
 
 export async function sendOfficeChecklistReply(opts: {
   toEmail: string;
@@ -895,7 +901,7 @@ export async function sendOfficeChecklistReply(opts: {
   const lang: Lang = opts.lang ?? "en";
   const isAr = lang === "ar";
   const first = firstNameOf(opts.toName);
-  const downloadPdfUrl = `${OFFICE_CHECKLIST_URL}?utm_source=places-egy.com&utm_medium=email&utm_campaign=email_office_checklist&utm_content=download_pdf`;
+  const downloadPdfUrl = `${isAr ? OFFICE_CHECKLIST_URL_AR : OFFICE_CHECKLIST_URL}?utm_source=places-egy.com&utm_medium=email&utm_campaign=email_office_checklist&utm_content=download_pdf`;
 
   const heroTitle = isAr ? "قائمة البحث عن مكتب في القاهرة" : "The Cairo Office Search Checklist";
   const heroSubtitle = isAr ? "مجاني · PDF · 3 صفحات للطباعة" : "Free · PDF · 3 printable pages";

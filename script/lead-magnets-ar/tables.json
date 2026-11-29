@@ -1,0 +1,2181 @@
+[
+{
+"page": 1,
+"tables": [
+[
+[
+"",
+"",
+""
+],
+[
+"",
+"Market Survey",
+""
+],
+[
+"",
+"",
+""
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 2,
+"tables": [
+[
+[
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+"Developers",
+"Project\nname",
+"Average\nSpace",
+"Average Rent Price\nCore&Shell",
+"Average Rent Price\nFinished",
+"Average Price\nResale",
+"Primary\nprice",
+"Average\nMaintenance Fees",
+"loading ratio"
+],
+[
+"Sodic",
+"EDNC",
+"73 Up To 730",
+"1100 EGP to 1200 EGP",
+"1400 EGP to 1700\nEGP",
+"200 k to 250 k",
+"520K",
+"Maintenance\ndeposit Paid",
+"30% to 35%"
+],
+[
+"Marakez",
+"D5",
+"40 to 500",
+"800 EGP to 1000 EGP",
+"1000 EGP to 1200\nEGP",
+"120 k to 150 k",
+"220K TO\n250K",
+"Maintenance\ndeposit Paid",
+"18% to 25%"
+],
+[
+null,
+null,
+"500 to 5000",
+"( 1100 to 1300 EGP ) -\n( El Swedy ) 30$",
+"N\\A 1200 EGP to\n1500",
+"120 k to 150 k",
+"230K",
+null,
+null
+],
+[
+"Al Futtium",
+"CFC",
+"96 to 220",
+"25 USD",
+"35 USD to 40 USD",
+"230 k to 260 k",
+"",
+"Maintenance\ndeposit Paid",
+"18% to 25%"
+],
+[
+null,
+null,
+"up to 3317",
+"N\\A ( 35 ) USD",
+"50 USD",
+null,
+null,
+null,
+null
+],
+[
+"Misr Etalia",
+"CBP",
+"60 Up To\n1160",
+"800 EGP To 1100 EGP",
+"1200 EGP to 1500\nEGP",
+"130 k to 160 k",
+"220K TO\n260K",
+"Maintenance\ndeposit Paid",
+"25 % to 35%"
+],
+[
+"Emaar",
+"Mivida\nBusiness\nPark",
+"84 to 200",
+"1100 to 1200",
+"1300 EGP",
+"160 k to 190 k",
+"",
+"Maintenance\ndeposit Paid",
+"18% to 20%"
+],
+[
+null,
+null,
+"370 Up To\n1570",
+"25 USD",
+"35 USD",
+null,
+null,
+null,
+null
+],
+[
+"Emaar",
+"",
+"50 to 265",
+"1200 EGP",
+"1500 EGP",
+"160 k to 180 k",
+"",
+"Maintenance\ndeposit Paid",
+"25% to 35%"
+],
+[
+null,
+"Mivida The\nPlace",
+"500 Up To\n5800",
+"25 USD",
+"35 USD",
+null,
+null,
+null,
+null
+],
+[
+"Linea\nDevelopment",
+"Mivida Linea",
+"770",
+"N\\a",
+"35 USD",
+"180 k to 200 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 35%"
+],
+[
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 3,
+"tables": [
+[
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+"",
+"Developers",
+"Project\nname",
+"Average\nSpace",
+"Average Rent Price\nCore&Shell",
+"Average Rent Price\nFinished",
+"Average Price\nResale",
+"Primary\nprice",
+"Average\nMaintenance Fees",
+"loading ratio"
+],
+[
+null,
+"Hyde Park",
+"Hyde Park",
+"65 :165",
+"800 EGP TO 900 EGP",
+"1000 to 1100 EGP",
+"120 k to 130 k",
+"220K TO\n250K",
+"Maintenance\ndeposit Paid",
+"25% to 30%"
+],
+[
+null,
+null,
+null,
+"1400 Up To\n6750",
+"1000 EGP TO 1200 EGP",
+"N\\A 1300 EGP",
+null,
+"220K TO\n250K",
+null,
+null
+],
+[
+null,
+"LMD",
+"One 90",
+"55 to 700",
+"35 USD",
+"N\\A 45 USD",
+"180 k to 200k",
+"245k",
+"Maintenance\ndeposit Paid",
+"30% to 35%"
+],
+[
+null,
+null,
+null,
+"755 to 6000",
+"36 USD",
+"N\\A 50 USD",
+null,
+"245k",
+"4 usd",
+null
+],
+[
+null,
+"LMD",
+"Three sixty",
+"83 Up to 241",
+"1000 EGP",
+"1200 to 1300 EGP",
+"100 k to 145 k",
+"200k",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+null,
+null,
+"800 Up to\n1064",
+null,
+null,
+null,
+"200k",
+null,
+null
+],
+[
+null,
+"Upwyde",
+"Granoy",
+"30 to 500",
+"1000 EGP",
+"1200 to 1400 EGP",
+"130 k to 150 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+null,
+null,
+"500 Up To\n2000",
+null,
+null,
+null,
+"",
+null,
+null
+],
+[
+null,
+"Better\nHome",
+"Cairo\nBusiness\nPlaza",
+"45 Up To 190",
+"N\\A",
+"1000 EGP",
+"120 k to 150 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+"Waterway",
+"Water way\nThe Hub",
+"47 Up To 94",
+"N\\A",
+"900 to 1100",
+"130 k to 150k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+"Inma",
+"Trivium\nSquare",
+"50 Up T0 182",
+"N\\A",
+"1100 : 1200",
+"140 k to 155 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+null,
+"Trivium\nComplex",
+"60 Up To\n540",
+"N\\A",
+"1100 : 1200",
+"120 k to 140 k",
+"",
+"Maintenance\ndeposit Paid",
+null
+],
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 4,
+"tables": [
+[
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+"",
+"Developers",
+"Project\nname",
+"Average\nSpace",
+"Average Rent Price\nCore&Shell",
+"Average Rent Price\nFinished",
+"Average Price\nResale",
+"Primary\nprice",
+"Average\nMaintenance Fees",
+"loading ratio"
+],
+[
+null,
+"Urbanlans",
+"East lane",
+"55 to 95",
+"N\\A",
+"1200 EGP to 1400\nEGP",
+"150 k to 180 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+null,
+null,
+"200 Up To\n3000",
+"N\\A",
+"1700 EGP",
+null,
+"",
+null,
+null
+],
+[
+null,
+"Mobco\nEastmain",
+"East main",
+"106 Up To\n12,000",
+"18 USD",
+"25 USD",
+"130 k to 150 k",
+"",
+"Maintenance\ndeposit Paid",
+"20 % to 25%"
+],
+[
+null,
+"El Swedy\nProperties",
+"U Venues",
+"50 Up To\n800",
+"40 USD",
+"45 USD",
+"190 k to 240 k",
+"",
+"5 usd",
+"30 % to 35%"
+],
+[
+null,
+"Water way",
+"5A",
+"80 Up To\n1900",
+"N\\A",
+"50 USD",
+"250 k to 300 k",
+"",
+"3 usd",
+"20 % to 25%"
+],
+[
+null,
+"AMG",
+"Business one",
+"100 Up to\n3500",
+"600 EGP",
+"900 EGP",
+"110 k to 120 k",
+"",
+"Maintenance\ndeposit Paid",
+"20 % to 25%"
+],
+[
+null,
+"El Hazek\nGroup",
+"Lake view\nplaza",
+"57 to 200",
+"1100 : 1200",
+"1400 EGP to 1500\nEGP",
+"150 k to 185 k",
+"",
+"Maintenance\ndeposit Paid",
+"30 % to 35%"
+],
+[
+null,
+null,
+null,
+"57 Up To\n2800",
+"1100 to 1400 to 27\nUSD",
+"N\\A 1500 to 1700\nEGP",
+null,
+"",
+null,
+null
+],
+[
+null,
+null,
+"Lake view\nboutiqe",
+"56 Up To\n1395",
+"1000 to 1100 EGP",
+"N\\A 1400 EGP",
+"140 k to 180 k",
+"",
+"Maintenance\ndeposit Paid",
+"30 % to 35%"
+],
+[
+null,
+"Mountain\nview",
+"Heart work",
+"65 Up To 720",
+"600 EGP",
+"800 EGP",
+"90 k to 120 k",
+"173K",
+"Maintenance\ndeposit Paid",
+"20 % to 25%"
+],
+[
+null,
+"HDB",
+"The Gray",
+"60 Up to\n7000",
+"1000 EGP",
+"N\\A 1300 EGP",
+"160 k to 180 k",
+"230K",
+"Maintenance\ndeposit Paid",
+"30 % to 35%"
+],
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 5,
+"tables": [
+[
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+"",
+"Developers",
+"Project\nname",
+"Average\nSpace",
+"Average Rent Price\nCore&Shell",
+"Average Rent Price\nFinished",
+"Average Price\nResale",
+"Primary\nprice",
+"Average\nMaintenance Fees",
+"loading ratio"
+],
+[
+null,
+"Head\nquarter",
+"HQ",
+"68 Up To\n5000",
+"N\\A",
+"white box without Ac\n1500",
+"160 k to 185 k",
+"",
+"Maintenance\ndeposit Paid",
+"30 % to 35%"
+],
+[
+null,
+"Catalyst",
+"Business\nPlus",
+"52 Up To\n1012",
+"N\\a",
+"1300 EGP",
+"170 k to 200 k",
+"",
+"100 EGP",
+"20 % to 25%"
+],
+[
+null,
+null,
+"North Plus",
+"77 Up To 470",
+"N\\A",
+"1300 EGP",
+"140 k to 180 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+"Wealth",
+"South Gate",
+"77 Up To\n1150",
+"N\\A",
+"1200 to 1400 EGP",
+"160 k to 180 k",
+"230K",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+"Star Light",
+"Katamya\nDunes",
+"1160 Up To\n3790",
+"900 EGP",
+"1300 EGP",
+"130 k to 150 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+null,
+"Katameya\nHieghts",
+"80 Up To 225",
+"N\\A",
+"1300 EGP",
+"170 to 190 k",
+"",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+"Bonyan",
+"Building 55",
+"90 Up to 650",
+"N\\A",
+"30 USD",
+"N\\A",
+"",
+"3 usd",
+"25 % to 30%"
+],
+[
+null,
+"Rocc",
+"Golden gate",
+"91 to 500",
+"1200 EGP to 25 USD",
+"1800 to 35 USD to 40\nUSD",
+"190 k to 220 k",
+"240K",
+"3 usd",
+"25 % to 30%"
+],
+[
+null,
+null,
+null,
+"1000 Up To\n7000",
+"35 USD",
+"45 USD",
+null,
+"24OK",
+null,
+null
+],
+[
+null,
+"Al batal",
+"Rock Gold",
+"97 Up To\n2000",
+"1000 EGP",
+"1200 EGP",
+"150 k to 180 k",
+"200K TO\n205K",
+"Maintenance\ndeposit Paid",
+"25 % to 30%\n(Elite 40%)"
+],
+[
+null,
+"Sky\ndevelopment",
+"Park st",
+"148 Up To\n2200",
+"1600 EGP",
+"2300 EGP TO 2500\nEGP",
+"200 k to 240k",
+"230 TO 250K",
+"Maintenance\ndeposit Paid",
+"25% to 30%"
+],
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 6,
+"tables": [
+[
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+"",
+"Developers",
+"Project\nname",
+"Average\nSpace",
+"Average Rent Price\nCore&Shell",
+"Average Rent Price\nFinished",
+"Average Price\nResale",
+"Primary\nprice",
+"Average\nMaintenance Fees",
+"loading ratio"
+],
+[
+null,
+"El Hazek\nGroup",
+"downtown",
+"250 Up To\n700",
+"25 USD",
+"30 USD TO 35 USD",
+"180k",
+"",
+"Maintenance\ndeposit Paid",
+"0.35"
+],
+[
+null,
+"Arabella",
+"Enawalks",
+"120 Up 1196",
+"900 EGP",
+"1,200 EGP",
+"150k to 180k",
+"",
+"Maintenance\ndeposit Paid",
+"0.25"
+],
+[
+null,
+"Edens",
+"Tolip Family\nPark",
+"210 Up To\n2000",
+"N/A",
+"1,050 EGP",
+"N/A",
+"N/A",
+"Maintenance\ndeposit Paid",
+"0.25"
+],
+[
+null,
+"Government",
+"Three\ntowers",
+"140 Up To\n5000",
+"N/A",
+"1,250 EGP",
+"Government",
+"Government",
+"Maintenance\ndeposit Paid",
+"0.3"
+],
+[
+null,
+"Government",
+"El mosher",
+"300 Up To\n6000",
+"",
+"1,000 EGP",
+"Government",
+"Government",
+"Maintenance\ndeposit Paid",
+"0.35"
+],
+[
+null,
+"Signature",
+"16-17",
+"800 Up To\n4100",
+"1800 EGP\n(Commercial )",
+"1,700 EGP",
+"Government",
+"Government",
+"Maintenance\ndeposit Paid",
+"0.35"
+],
+[
+null,
+"city green",
+"Building 47",
+"374 Up To\n780",
+"N/A",
+"35 USD",
+"N/A",
+"N/A",
+"Maintenance\ndeposit Paid",
+"0.25"
+],
+[
+null,
+"Privete\ninvestor",
+"Quadro mall",
+"500 Up tTo\n13,000",
+"25 USD",
+"35 USD",
+"180K",
+"N/A",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+"Town\nWriters",
+"Revolve",
+"800 Up To\n17,000",
+"N/A",
+"1,200 EGP to 1,400\nEGP",
+"N/A",
+"N/A",
+"Maintenance\ndeposit Paid",
+"25 % to 30%"
+],
+[
+null,
+"",
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 7,
+"tables": [
+[
+[
+"",
+"",
+""
+],
+[
+"",
+"Developer Portfolio Mapping",
+""
+],
+[
+"",
+"",
+""
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 8,
+"tables": [
+[
+[
+"",
+null,
+null,
+null,
+null
+],
+[
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"EMAAR",
+"Mivida Business Park",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+null,
+"Eterna",
+"New Cairo",
+"South 90 Street",
+"medical hub"
+],
+[
+null,
+"Mivida The place",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+null,
+"Cairo Gate",
+"Sheikh Zayed",
+"Shekh Zayed",
+"Business Park"
+],
+[
+null,
+"mivida my park",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+null,
+"mivida linea",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+"Imkan Misr",
+"Alburouj Business Park",
+"Sheikh Zayed",
+"shorok",
+"Business Park"
+],
+[
+"Al Futtaim",
+"Cairo Festival City",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+"Majid Al Futtaim",
+"city center almaza",
+"Nasr City",
+"Sheraton",
+"Mega Mall"
+],
+[
+null,
+"junction",
+"Sheikh Zayed",
+"Shekh Zayed",
+"Mixed Use mall"
+],
+[
+null,
+"City Center Maadi",
+"Maadi",
+"Maadi – on the Ring Road",
+"Mixed Use mall"
+],
+[
+"LMD",
+"One Ninety",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+null,
+"Three Sixty",
+"New Cairo",
+"Golden Square",
+"Business Park"
+],
+[
+null,
+"Stei8ht",
+"New Cairo",
+"Suez Road",
+"Business Park"
+],
+[
+null,
+"Mindset",
+"6th October",
+"Shekh Zayed",
+"Business Building"
+],
+[
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 9,
+"tables": [
+[
+[
+"",
+null,
+null,
+null,
+null
+],
+[
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"SODIC",
+"Allegria Business Park",
+"Sheikh Zayed",
+"Shekh Zayed",
+"Business Park"
+],
+[
+null,
+"EDNC",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+null,
+"poligon - portal",
+"Sheikh Zayed",
+"Weast town Shekh Zayed",
+"Business Park"
+],
+[
+"Arabella Development",
+"Enawalks",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+"Arabella Plaza",
+"New Cairo",
+"Gamal Abdelnaser Axis",
+"Mixed Use mall"
+],
+[
+"Waterway Development",
+"5A",
+"New Cairo",
+"Ring Road",
+"Mixed Use mall"
+],
+[
+null,
+"Waterway the hub",
+"New Cairo",
+"Mohamed Naguib Axis",
+"Strip Mall"
+],
+[
+null,
+"Waterway the view",
+"New Cairo",
+"South 90 Street",
+"Strip Mall"
+],
+[
+null,
+"Water way villas Gentle turquoise",
+"New Cairo",
+"Golden Square",
+"Mixed Use mall"
+],
+[
+null,
+"Waterway W Signature",
+"New Cairo",
+"Mohamed Naguib Axis",
+"Mixed Use mall"
+],
+[
+null,
+"Waterway 1",
+"New Cairo",
+"Mohamed Naguib Axis",
+"Mixed Use mall"
+],
+[
+null,
+"Waterway W55",
+"New Cairo",
+"North 90 Street",
+"Business Park"
+],
+[
+null,
+"Waterway Villas",
+"New Cairo",
+"Golden Square",
+"Strip Mall"
+],
+[
+null,
+"Waterway 2",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+"The Ark",
+"The Ark",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 10,
+"tables": [
+[
+[
+"",
+null,
+null,
+null,
+null
+],
+[
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"Makateb Offices",
+"Makateb",
+"New Cairo",
+"South 90 Street",
+"Business Building"
+],
+[
+"Concord Group",
+"Concord El Abd",
+"New Cairo",
+"South 90 Street",
+"Business Building"
+],
+[
+"Kvrd",
+"Polaris",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+"Sidewalk",
+"New Cairo",
+"Golden Square",
+"Strip Mall"
+],
+[
+"PRE",
+"The Big",
+"New Cairo",
+"Ring Road",
+"Business Park"
+],
+[
+null,
+"ZAG",
+"New Cairo",
+"South 90 Street",
+"Strip Mall"
+],
+[
+null,
+"Point 90",
+"New Cairo",
+"South 90 Street",
+"Mega Mall"
+],
+[
+"Jazy",
+"Chess Field",
+"New Cairo",
+"Mohamed Naguib Axis",
+"Business Park"
+],
+[
+"MARAKEZ",
+"District 5",
+"New Cairo",
+"Sokhna Road",
+"Business Park"
+],
+[
+"Golden Square\nDevelopments",
+"One golden square",
+"New Cairo",
+"Golden Square",
+"Strip Mall"
+],
+[
+"El Batal Developments",
+"Rock Gold",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+"Al Abasy",
+"Three Towers",
+"New Cairo",
+"El Rehab",
+"Business Building"
+],
+[
+"Afaaq Developments",
+"Amorada hub",
+"New Cairo",
+"Middle Ring Road",
+"Strip Mall"
+],
+[
+"Town Writer\nDevelopments",
+"Quadro",
+"New Cairo",
+"North 90 Street",
+"Business Building"
+],
+[
+null,
+"Revolve",
+"New Cairo",
+"North 90 Street",
+"Strip Mall"
+],
+[
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 11,
+"tables": [
+[
+[
+null,
+"",
+null,
+null,
+null,
+null
+],
+[
+null,
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"",
+"Al Rabat Properties\nDevelopment",
+"Building 255",
+"New Cairo",
+"North 90 Street",
+"Strip Mall"
+],
+[
+null,
+null,
+"b289",
+"New Cairo",
+"70 street",
+"Strip Mall"
+],
+[
+null,
+null,
+"b290",
+"New Cairo",
+"70 street",
+"Strip Mall"
+],
+[
+null,
+null,
+"b303",
+"New Cairo",
+"South 90 Street",
+"Strip Mall"
+],
+[
+null,
+null,
+"b424",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"by 9",
+"New Cairo",
+"el rehab",
+"Strip Mall"
+],
+[
+null,
+null,
+"Sleek",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"the yard",
+"New Cairo",
+"Al Sadat Axis",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"Sway",
+"New Cairo",
+"Mohamed Naguib Axis",
+"Strip Mall"
+],
+[
+null,
+"Larz Developments",
+"Kov",
+"New Cairo",
+"South 90 Street",
+"Strip Mall"
+],
+[
+null,
+"Eloia",
+"Eloia",
+"New Cairo",
+"North 90 Street",
+"Strip Mall"
+],
+[
+null,
+"Living In",
+"ARC",
+"New Cairo",
+"North 90 Street",
+"Business Building"
+],
+[
+null,
+null,
+"Living in 237",
+"New Cairo",
+"70 street",
+"Business Building"
+],
+[
+null,
+null,
+"Living in",
+"New Cairo",
+"North 90 Street",
+"Business Building"
+],
+[
+null,
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 12,
+"tables": [
+[
+[
+null,
+"",
+null,
+null,
+null,
+null
+],
+[
+null,
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"",
+"Regents",
+"Address 2",
+"New Cairo",
+"North 90 Street",
+"Business Building"
+],
+[
+null,
+null,
+"Address 1",
+"New Cairo",
+"South 90 Street",
+"Business Building"
+],
+[
+null,
+null,
+"Regents park",
+"New Cairo",
+"Gamal Abdelnaser Axis",
+"Strip Mall"
+],
+[
+"",
+"Milcon",
+"G7",
+"New Cairo",
+"North 90 Street",
+"Strip Mall"
+],
+[
+"",
+"Morshedy Group",
+"One Kattamya",
+"Maadi",
+"Maadi – on the Ring Road",
+"Business Park"
+],
+[
+null,
+null,
+"Rehana plaza",
+"Maadi",
+"Maadi – on the Ring Road",
+"Strip Mall"
+],
+[
+null,
+null,
+"Bavaria",
+"Maadi",
+"Maadi – on the Ring Road",
+"Business Building"
+],
+[
+"",
+"Inma Developments",
+"Trivium Square",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"Trivium Complex",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+"",
+"EL SEWEDY\nDEVELOPMENTS",
+"U-Venues",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+"",
+"madint masr",
+"Tajed",
+"New Cairo",
+"Ring Road",
+"Mixed Use mall"
+],
+[
+"",
+"Amer Group",
+"Top 90",
+"New Cairo",
+"South 90 Street",
+"Business Building"
+],
+[
+"",
+"Raslan",
+"the corner",
+"New Cairo",
+"Elsadat Axes",
+"Strip Mall"
+],
+[
+null,
+null,
+"Square One",
+"New Cairo",
+"Ring Road",
+"Strip Mall"
+],
+[
+null,
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 13,
+"tables": [
+[
+[
+"",
+null,
+null,
+null,
+null
+],
+[
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"Akoya",
+"The Ledge",
+"New Cairo",
+"AUC Axis",
+"Strip Mall"
+],
+[
+null,
+"Leven Square",
+"New Cairo",
+"Mohamed Naguib Axis",
+"Strip Mall"
+],
+[
+"Horizon",
+"Saada",
+"New Cairo",
+"Suez Road",
+"Business Park"
+],
+[
+"Catalyst",
+"Business plus",
+"New Cairo",
+"North 90 Street",
+"Business Building"
+],
+[
+null,
+"north plus",
+"New Cairo",
+"North 90 Street",
+"Business Building"
+],
+[
+null,
+"O zone",
+"New Cairo",
+"EL Narges",
+"medical hub"
+],
+[
+null,
+"Treble C",
+"New Cairo",
+"South 90 Street",
+"Business Building"
+],
+[
+null,
+"Elgentry",
+"New Cairo",
+"El Mhkama",
+"medical hub"
+],
+[
+"El Hazek",
+"Lake town",
+"New Cairo",
+"Ben Zayed Axis",
+"Mixed Use mall"
+],
+[
+null,
+"lakeview poutic",
+"New Cairo",
+"el nasr street",
+"Mixed Use mall"
+],
+[
+null,
+"downtown",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+"Upwyde",
+"IT",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+"Cinco",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+"Park Vie",
+"New Cairo",
+"El nasr street",
+"Mixed Use mall"
+],
+[
+null,
+"Granoy",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 14,
+"tables": [
+[
+[
+null,
+"",
+null,
+null,
+null,
+null
+],
+[
+null,
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"",
+"SKY",
+"Park St. Edition",
+"New Cairo",
+"shofiat - ring road",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"Park St. West",
+"Sheikh Zayed",
+"Ring Road",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"Park St. East",
+"New Cairo",
+"Ring Road",
+"Mixed Use mall"
+],
+[
+"",
+"ORA",
+"Solana East",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+null,
+null,
+"Zed West",
+"Sheikh Zayed",
+"Sheikh Zayed",
+"Business Park"
+],
+[
+null,
+null,
+"Zed East",
+"New Cairo",
+"Ring Road",
+"Business Park"
+],
+[
+"",
+"palmhills",
+"Palm hills palmet",
+"New Cairo",
+"Middle Ring Road",
+"Business Park"
+],
+[
+null,
+null,
+"Palm Hills Business Park",
+"Sheikh Zayed",
+"Sheikh Zayed",
+"Business Park"
+],
+[
+null,
+null,
+"Palm Hills October Plaza",
+"Sheikh Zayed",
+"Sheikh Zayed",
+"Business Park"
+],
+[
+"",
+"Emaar Misr",
+"Elbroj Business Park",
+"Sheikh Zayed",
+"shorok",
+"Business Park"
+],
+[
+"",
+"Madent Masr",
+"Kinda",
+"New Cairo",
+"Ring Road",
+"Business Park"
+],
+[
+"",
+"Wealth",
+"Elev 8",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"At 9t",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+null,
+"South gate",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+null,
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 15,
+"tables": [
+[
+[
+"",
+null,
+null,
+null,
+null,
+null
+],
+[
+"Developer",
+null,
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"",
+"centrel",
+"centrel hub",
+"New Cairo",
+"Ring Road",
+"Mixed Use mall"
+],
+[
+"",
+"Modad",
+"Breckets",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+"",
+"Burouj Misr",
+"FCC",
+"New Cairo",
+"El nasr street",
+"Mixed Use mall"
+],
+[
+"",
+"Sarac",
+"City hall 90",
+"New Cairo",
+"North 90 Street",
+"Strip Mall"
+],
+[
+"",
+"Urbnlanes",
+"Midlane",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+"",
+"One Development",
+"DO",
+"New Cairo",
+"Ring Road",
+"Business Park"
+],
+[
+"",
+"Paio Development",
+"Business one",
+"New Cairo",
+"Ring Road",
+"Business Park"
+],
+[
+"",
+"star light",
+"Katamya Hights",
+"New Cairo",
+"Ring Road",
+"Business Park"
+],
+[
+null,
+null,
+"Katameya Dunes",
+"New Cairo",
+"South 90 Street",
+"Business Building"
+],
+[
+"",
+"Shoura\nDevelopments",
+"Katameya Office Park",
+"New Cairo",
+"Ring Road",
+"Business Park"
+],
+[
+"",
+"Urban Smart\nDevelopment",
+"Agora",
+"New Cairo",
+"South 90 Street",
+"Strip Mall"
+],
+[
+"",
+"TAAMER",
+"UPL",
+"New Cairo",
+"AUC",
+"Business Park"
+],
+[
+"",
+"Mountain View",
+"Heartwork",
+"New Cairo",
+"Middle Ring Road",
+"Business Park"
+],
+[
+"Qatari Diar",
+null,
+"Level city gate",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+"",
+null,
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 16,
+"tables": [
+[
+[
+"",
+null,
+null,
+null,
+null
+],
+[
+"Developer",
+"Projects",
+"Location",
+"Location details",
+"Type"
+],
+[
+"Mainmarks",
+"h:rs",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+null,
+"Moray",
+"New Cairo",
+"North 90 Street",
+"Business Park"
+],
+[
+"metawe3 group",
+"HQ",
+"New Cairo",
+"North 90 Street",
+"Mixed Use mall"
+],
+[
+"Rocc",
+"Golden Gate",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+"East Main",
+"Mobco",
+"New Cairo",
+"Ben Zayed Axis",
+"Business Park"
+],
+[
+"Business District",
+"Hyde Business park",
+"New Cairo",
+"South 90 Street",
+"Business Park"
+],
+[
+"HDP",
+"The Gray",
+"New Cairo",
+"El Sadat street -",
+"Mixed Use mall"
+],
+[
+"Eden",
+"Eden business hub",
+"New Cairo",
+"El Rehab",
+"Business Building"
+],
+[
+"badr eldin",
+"205",
+"Sheikh Zayed",
+"Sheikh Zayed",
+"Business Park"
+],
+[
+null,
+"Arkan Plaza",
+"Sheikh Zayed",
+"Sheikh Zayed",
+"Business Park"
+],
+[
+"Inertia Egypt",
+"Joulz Business Park",
+"Sheikh Zayed",
+"Sheikh Zayed",
+"Business Park"
+],
+[
+"Orascom Development",
+"O West Business District",
+"Sheikh Zayed",
+"Sheikh Zayed",
+"Business Park"
+],
+[
+"Saudi Egyptian\nDevelopers",
+"Centrel Business hub",
+"New Cairo",
+"South 90 Street",
+"Mixed Use mall"
+],
+[
+"Inertia Egypt",
+"Joulz",
+"6th October",
+"October",
+"Mixed Use mall"
+],
+[
+"",
+null,
+null,
+null,
+null
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+},
+{
+"page": 17,
+"tables": [
+[
+[
+"",
+"",
+""
+],
+[
+"",
+"THANKS",
+""
+],
+[
+"",
+"",
+""
+]
+]
+],
+"w": 842.25,
+"h": 595.499986
+}
+]
