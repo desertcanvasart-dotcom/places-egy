@@ -207,10 +207,11 @@ function DealTag({
 
   return (
     <div className={`flex flex-col gap-0.5 rounded-lg px-3 py-1.5 ${skin} ${className}`}>
-      <span className={`text-[9px] font-bold uppercase tracking-[0.18em] ${labelTone}`}>
+      {/* whitespace-nowrap: labels and values stay on one line (Arabic wrapped and stretched the boxes). */}
+      <span className={`whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.18em] ${labelTone}`}>
         {category}
       </span>
-      <span className="flex items-center gap-1.5 text-sm font-semibold leading-tight">
+      <span className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold leading-tight">
         {icon}
         {value}
       </span>
