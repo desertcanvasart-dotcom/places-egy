@@ -70,6 +70,8 @@ export const AR_LIVE: readonly string[] = [
   "/developers",
   // 29 Nov (switched on): projects directory.
   "/projects",
+  // 29 Nov (switched on): listings browse pages + every listing with Arabic text.
+  "/listings",
   "/developers/afaaq",
   "/developers/akoya",
   "/developers/al-futtaim",
