@@ -4,7 +4,7 @@ import { arabicListingPageTitle } from "../../client/src/lib/listing-detail-ar";
 import { readFileSync, existsSync } from "fs";
 import path from "path";
 import { FURNISHING_OPTIONS, getEnumLabel } from "../../client/src/lib/enums";
-import { areaLabel, cleanListingTitle, listingPageTitle, listingSnippet, rentedLabel } from "../../client/src/lib/listing-text";
+import { areaLabel, cleanListingTitle, listingPageTitle, listingSnippet, districtName, rentedLabel } from "../../client/src/lib/listing-text";
 import { extraAreaWord, outdoorAmount, totalPrice } from "../../client/src/lib/listing-pricing";
 import { rankSimilar } from "../../client/src/lib/similar-listings";
 import { LOCATION_CONTENT } from "../../client/src/lib/location-content";
@@ -650,7 +650,7 @@ export async function renderListing(l: SeoListing): Promise<string> {
     ["Price", esc(formatPrice(l))],
     ["Area", l.area_sqm ? esc(areaLabel(l)) : "On request"],
     ["Location", locSlug ? `<a href="/locations/${locSlug}">${esc(l.location ?? "")}</a>` : esc(l.location ?? "")],
-    ...(l.location_area ? ([["Area / district", esc(l.location_area)]] as Array<[string, string]>) : []),
+    ...(districtName(l) ? ([["Area / district", esc(districtName(l))]] as Array<[string, string]>) : []),
     ...(l.building_name?.trim() ? ([["Building", esc(l.building_name.trim())]] as Array<[string, string]>) : []),
     ...(l.street_name?.trim() ? ([["Street", esc(l.street_name.trim())]] as Array<[string, string]>) : []),
     ...(condition ? ([["Condition", esc(condition)]] as Array<[string, string]>) : []),

@@ -12,6 +12,34 @@ export function cleanListingTitle(title: string): string {
 }
 
 /**
+ * A hand-typed place (district or project) for English pages: every word starts
+ * with a capital ("new cairo" → "New Cairo", "south 90th street-new cairo" →
+ * "South 90th Street-New Cairo"). Words already capitalised or in capitals
+ * ("CFC", "iPark") stay as typed; small joining words stay lowercase
+ * ("Mall of Arabia"). Stray "|" separators at the ends are dropped.
+ */
+const SMALL_WORDS = new Set(["of", "the", "and", "in", "on", "by", "at", "for", "a", "an", "to"]);
+export function placeName(name: string | null | undefined): string {
+  return (name ?? "")
+    .replace(/^[\s|·,-]+|[\s|·,-]+$/g, "")
+    .replace(/\s+/g, " ")
+    .split(" ")
+    .map((word, i) =>
+      /[A-Z]/.test(word) ? word : word.replace(/(^|[-/(])([a-z])([^-/(]*)/g, (m, sep: string, first: string, rest: string, offset: number) =>
+        i > 0 && offset === 0 && SMALL_WORDS.has(first + rest) ? m : sep + first.toUpperCase() + rest,
+      ),
+    )
+    .join(" ");
+}
+
+/** The listing's district for English pages, or "" when it only repeats the area ("new cairo" under New Cairo). */
+export function districtName(l: { location?: string | null; location_area?: string | null }): string {
+  const d = placeName(l.location_area);
+  const norm = (v: string) => v.toLowerCase().replace(/[-_\s]+/g, " ").trim();
+  return d && norm(d) !== norm(l.location ?? "") ? d : "";
+}
+
+/**
  * <title> for a listing page (29 Nov): no colons and at most 60 characters.
  * Hand-typed listing names that run long drop their trailing " | finishing"
  * part first; if still long, the title is built from the listing's data

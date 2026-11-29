@@ -19,7 +19,7 @@ import { extraAreaWord, outdoorAmount } from "@/lib/listing-pricing";
 import { supabaseImage, supabaseImageOnError } from "@/lib/image-url";
 import { trackEvent, listingEventParams as listingEventParamsFor } from "@/lib/analytics";
 import { Lock } from "lucide-react";
-import { areaLabel, cleanListingTitle, rentedLabel } from "@/lib/listing-text";
+import { areaLabel, cleanListingTitle, districtName, placeName, rentedLabel } from "@/lib/listing-text";
 
 const PHONE = "01063618217";
 
@@ -271,8 +271,8 @@ export function ListingCard({ listing, compact = false, hideSubtype = false, lis
                     <span className="flex items-center gap-1.5 text-muted-foreground text-sm">
                       <MapPin className="w-3.5 h-3.5" />
                       {formatLabel(listing.location)}
-                      {listing.location_area && (
-                        <span className="text-muted-foreground/70"> · {listing.location_area}</span>
+                      {districtName(listing) && (
+                        <span className="text-muted-foreground/70"> · {districtName(listing)}</span>
                       )}
                     </span>
                     {listing.developer && (<span className="text-[10px] font-bold uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-full">{getEnumLabel(DEVELOPER_OPTIONS, listing.developer)}</span>)}
@@ -292,7 +292,7 @@ export function ListingCard({ listing, compact = false, hideSubtype = false, lis
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3">
-                <DetailBlock icon={MapPin} label="Project" value={listing.project} />
+                <DetailBlock icon={MapPin} label="Project" value={listing.project ? placeName(listing.project) : null} />
                 <DetailBlock icon={Maximize} label="Area" value={listing.area_sqm ? `${areaLabel(listing)}` : null} />
                 {listing.price_per_meter != null && <DetailBlock icon={Building2} label="Price/m²" value={`${listing.price_per_meter.toLocaleString()} ${listingCurrency(listing)}`} />}
                 <DetailBlock icon={Building2} label="Handover condition" value={getEnumLabel(FURNISHING_OPTIONS, listing.furnishing)} />
@@ -387,7 +387,7 @@ export function ListingCard({ listing, compact = false, hideSubtype = false, lis
         <div className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="w-3.5 h-3.5 text-accent shrink-0" />
           <span className="truncate">
-            {[listing.project?.trim(), formatLabel(listing.location)]
+            {[placeName(listing.project), formatLabel(listing.location)]
               .filter((v, i, a): v is string => !!v && a.findIndex((x) => x?.toLowerCase() === v.toLowerCase()) === i)
               .join(", ")}
           </span>
@@ -644,8 +644,8 @@ export function ListingCard({ listing, compact = false, hideSubtype = false, lis
                   <span className="flex items-center gap-1.5 text-muted-foreground text-sm">
                     <MapPin className="w-3.5 h-3.5" />
                     {formatLabel(listing.location)}
-                    {listing.location_area && (
-                      <span className="text-muted-foreground/70"> · {listing.location_area}</span>
+                    {districtName(listing) && (
+                      <span className="text-muted-foreground/70"> · {districtName(listing)}</span>
                     )}
                   </span>
                   {listing.developer && (
@@ -668,7 +668,7 @@ export function ListingCard({ listing, compact = false, hideSubtype = false, lis
 
             {/* Details grid */}
             <div className="grid grid-cols-3 gap-3">
-              <DetailBlock icon={MapPin} label="Project" value={listing.project} />
+              <DetailBlock icon={MapPin} label="Project" value={listing.project ? placeName(listing.project) : null} />
               <DetailBlock icon={Maximize} label="Area" value={listing.area_sqm ? `${areaLabel(listing)}` : null} />
               {listing.price_per_meter != null && <DetailBlock icon={Building2} label="Price/m²" value={`${listing.price_per_meter.toLocaleString()} ${listingCurrency(listing)}`} />}
               <DetailBlock icon={Building2} label="Handover condition" value={getEnumLabel(FURNISHING_OPTIONS, listing.furnishing)} />

@@ -21,7 +21,7 @@ import { useScrollDepth } from "@/lib/use-scroll-depth";
 import { ViewingRequestModal } from "@/components/ViewingRequestModal";
 import { rankSimilar } from "@/lib/similar-listings";
 import { DEALS, eligibleLandingPages } from "@/lib/landing-pages";
-import { cleanListingTitle, listingPageTitle, listingSnippet, rentedLabel } from "@/lib/listing-text";
+import { cleanListingTitle, districtName, listingPageTitle, listingSnippet, placeName, rentedLabel } from "@/lib/listing-text";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
@@ -401,10 +401,11 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                   <MapPin className="w-4 h-4" />
                   <span>
                     {A ? areaAr(listing.location) : formatLabel(listing.location)}
-                    {listing.location_area && (
+                    {/* District, unless it only repeats the area ("new cairo" under New Cairo). */}
+                    {(A ? listing.location_area && projectLocationAr(listing.location_area) !== areaAr(listing.location) : districtName(listing)) && (
                       <span className="text-muted-foreground/70">
                         {" · "}
-                        {A ? <bdi>{projectLocationAr(listing.location_area)}</bdi> : listing.location_area}
+                        {A ? <bdi>{projectLocationAr(listing.location_area!)}</bdi> : districtName(listing)}
                       </span>
                     )}
                   </span>
@@ -589,7 +590,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                   <div className="grid sm:grid-cols-2 gap-3">
                     <DetailRow icon={MapPin} label={A.labels.project} value={listing.project ? <bdi>{projectNameAr(listing.project) !== listing.project ? projectNameAr(listing.project) : formatLabel(listing.project)}</bdi> : null} />
                     <DetailRow icon={MapPin} label={A.labels.location} value={areaAr(listing.location)} />
-                    {listing.location_area && (
+                    {listing.location_area && projectLocationAr(listing.location_area) !== areaAr(listing.location) && (
                       <DetailRow icon={MapPin} label={A.labels.area} value={<bdi>{projectLocationAr(listing.location_area)}</bdi>} />
                     )}
                     {listing.building_name?.trim() && (
@@ -662,10 +663,10 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                   </div>
                 ) : (
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <DetailRow icon={MapPin} label="Project" value={listing.project} />
+                  <DetailRow icon={MapPin} label="Project" value={listing.project ? placeName(listing.project) : null} />
                   <DetailRow icon={MapPin} label="Location" value={listing.location} />
-                  {listing.location_area && (
-                    <DetailRow icon={MapPin} label="Area" value={listing.location_area} />
+                  {districtName(listing) && (
+                    <DetailRow icon={MapPin} label="Area" value={districtName(listing)} />
                   )}
                   {listing.building_name?.trim() && (
                     <DetailRow icon={Building2} label="Building" value={listing.building_name.trim()} />

@@ -11,6 +11,7 @@ import { ArrowRight } from "lucide-react";
 import type { Listing } from "@/lib/supabase";
 import { useLang } from "@/lib/ui-text";
 import { currencyAr } from "@/lib/listing-text-ar";
+import { placeName } from "@/lib/listing-text";
 import { MAP_AR, projectsAr, unitsAr, unitsAvailableAr } from "@/lib/listings-browse-ar";
 
 const CAIRO_CENTER: [number, number] = [31.2357, 30.0444];
@@ -140,7 +141,7 @@ export function ListingsMap({ listings, embedded = false, hideWhenEmpty = false,
       const coord = coordsMap.get(key);
       if (!coord || !inGreaterCairo(coord.latitude, coord.longitude)) return;
       out.push({
-        projectName: units[0].project ?? coord.project_name,
+        projectName: placeName(units[0].project) || coord.project_name,
         latitude: coord.latitude,
         longitude: coord.longitude,
         addressLine: coord.address_line ?? null,
