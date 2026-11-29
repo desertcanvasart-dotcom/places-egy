@@ -31,8 +31,11 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
+  // Arabic (30 Nov): small caps + letter spacing are a Latin style; Arabic
+  // needs a larger size to stay readable.
+  const { isAr } = useLang();
   return (
-    <h5 className="text-[11px] font-bold uppercase tracking-widest text-white/50 mt-5 mb-2">
+    <h5 className={isAr ? "text-[13px] font-semibold text-white/55 mt-5 mb-2" : "text-[11px] font-bold uppercase tracking-widest text-white/50 mt-5 mb-2"}>
       {children}
     </h5>
   );
@@ -57,8 +60,11 @@ function trackFooterOutbound(channel: string) {
 export function Footer() {
   const { t: ui, href, isAr } = useLang();
   const t = ui.footer;
+  // Phones: extra bottom space so the last row clears the fixed WhatsApp /
+  // Browse bar and the round help button above it
+  // (MobileBottomBar sets --bottom-bar-offset).
   return (
-    <footer className="bg-primary text-white pt-16 pb-8">
+    <footer className="bg-primary text-white pt-16 pb-[calc(5rem+var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] lg:pb-8">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-12">
           {/* PLACES — brand + contact */}
@@ -196,7 +202,12 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400">
-          <p>&copy; {new Date().getFullYear()} PLACES. {t.rights}</p>
+          {isAr ? (
+            // Arabic order; the Latin part is isolated so it doesn't scramble.
+            <p>{t.rights} <bdi dir="ltr">&copy; {new Date().getFullYear()} PLACES</bdi></p>
+          ) : (
+            <p>&copy; {new Date().getFullYear()} PLACES. {t.rights}</p>
+          )}
           <div className="flex gap-6">
             <Link href={href("/privacy-policy")} className="hover:text-white">{t.privacy}</Link>
             <Link href={href("/terms-of-service")} className="hover:text-white">{t.terms}</Link>
