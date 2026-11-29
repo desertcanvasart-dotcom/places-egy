@@ -29,6 +29,8 @@ const LF = {
     locations: "Locations you're interested in",
     optional: "(optional)",
     sending: "Sending…",
+    message: "Anything specific you're looking for?",
+    messagePlaceholder: "e.g. a project you're eyeing, size, budget, timing…",
   },
   ar: {
     errNameEmail: "الاسم والبريد الإلكتروني مطلوبان.",
@@ -40,6 +42,8 @@ const LF = {
     locations: "المناطق التي تهمك",
     optional: "(اختياري)",
     sending: "جارٍ الإرسال…",
+    message: "هل تبحث عن شيء محدد؟",
+    messagePlaceholder: "مثلًا مشروع بعينه، المساحة، الميزانية، موعد الانتقال…",
   },
 };
 
@@ -86,8 +90,8 @@ export function LeadForm({
   successTitle = "You're on the list.",
   successBody = "The report will land in your inbox within a few minutes. Check spam if you don't see it.",
   className,
-  messageLabel = "Anything specific you're looking for?",
-  messagePlaceholder = "e.g. a project you're eyeing, size, budget, timing…",
+  messageLabel,
+  messagePlaceholder,
   onSubmitSuccess,
 }: Props) {
   const { lang, isAr } = useLang();
@@ -270,7 +274,7 @@ export function LeadForm({
 
       <div className="space-y-1.5">
         <Label htmlFor="lf-message" className="text-sm text-primary">
-          {messageLabel}{" "}
+          {messageLabel ?? f.message}{" "}
           <span className="text-muted-foreground">{f.optional}</span>
         </Label>
         <Textarea
@@ -280,7 +284,7 @@ export function LeadForm({
           rows={3}
           maxLength={2000}
           className="bg-white resize-none"
-          placeholder={messagePlaceholder}
+          placeholder={messagePlaceholder ?? f.messagePlaceholder}
         />
       </div>
 

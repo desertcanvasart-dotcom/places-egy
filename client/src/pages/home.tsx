@@ -432,7 +432,7 @@ export default function Home() {
       </FadeInSection>
 
       <Footer />
-      {!isAr && <CornerSlideMagnet />}
+      <CornerSlideMagnet />
     </div>
   );
 }

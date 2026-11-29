@@ -237,7 +237,7 @@ export default function Services() {
       </main>
 
       <Footer />
-      {!isAr && <CornerSlideMagnet />}
+      <CornerSlideMagnet />
     </div>
   );
 }

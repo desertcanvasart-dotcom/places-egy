@@ -24,7 +24,9 @@ const RULES: [RegExp, PagePopups][] = [
 ];
 
 export function popupsFor(path: string): PagePopups {
-  const p = path.replace(/\/+$/, "") || "/";
+  // Arabic pages follow the rules of their English twin (29 Nov): "/ar" → "/",
+  // "/ar/why-places" → "/why-places".
+  const p = (path.replace(/\/+$/, "") || "/").replace(/^\/ar(?=\/|$)/, "") || "/";
   for (const [re, kind] of RULES) if (re.test(p)) return kind;
   return "concierge";
 }

@@ -188,7 +188,7 @@ export default function Locations() {
       </section>
 
       <Footer />
-      {!isAr && <CornerSlideMagnet />}
+      <CornerSlideMagnet />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { X, FileText, ArrowRight } from "lucide-react";
 import { LeadForm } from "@/components/LeadForm";
 import { trackEvent } from "@/lib/analytics";
 import { useLocation } from "wouter";
+import { useLang } from "@/lib/ui-text";
 import { reportAllowed, scheduleReport, setReportOnScreen } from "@/lib/magnet-coord";
 
 // Bottom-right corner slide-in for homepage + listing pages.
@@ -45,7 +46,35 @@ function isSuppressed(): boolean {
   }
 }
 
+// Popup text in both languages (29 Nov). The report PDF itself is English.
+const RT = {
+  en: {
+    close: "Close",
+    dismiss: "Dismiss",
+    badgeOpen: "Free · PDF · 2026",
+    badge: "Free · 2026 Report",
+    title: "Cairo Office Market Report",
+    sub: "Pricing, supply, yields — sent to your inbox.",
+    cta: "Get it free",
+    submit: "Send me the report",
+    successTitle: "You're on the list.",
+  },
+  ar: {
+    close: "إغلاق",
+    dismiss: "إخفاء",
+    badgeOpen: "مجاني · PDF · 2026",
+    badge: "تقرير مجاني · 2026",
+    title: "تقرير سوق المكاتب في القاهرة",
+    sub: "الأسعار والمعروض والعائد الإيجاري، يصلك على بريدك الإلكتروني (التقرير باللغة الإنجليزية).",
+    cta: "احصل عليه مجانًا",
+    submit: "أرسل لي التقرير",
+    successTitle: "تم تسجيل طلبك.",
+  },
+};
+
 export function CornerSlideMagnet() {
+  const { lang, isAr } = useLang();
+  const T = RT[lang];
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -104,9 +133,11 @@ export function CornerSlideMagnet() {
 
   return (
     <div
+      dir={isAr ? "rtl" : "ltr"}
+      lang={isAr ? "ar" : undefined}
       // Below lg the Browse/WhatsApp bar sits at the bottom: stay just above it
       // (MobileBottomBar sets --bottom-bar-offset; 1rem when the bar is hidden).
-      className={`fixed right-4 bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] lg:bottom-6 lg:right-6 z-50 max-w-[calc(100vw-2rem)] transition-all duration-500 ease-out ${
+      className={`fixed end-4 bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] lg:bottom-6 lg:end-6 z-50 max-w-[calc(100vw-2rem)] transition-all duration-500 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0 pointer-events-none"
       }`}
     >
@@ -115,28 +146,28 @@ export function CornerSlideMagnet() {
           <div className="bg-primary px-6 py-5 relative">
             <button
               onClick={() => setExpanded(false)}
-              aria-label="Close"
-              className="absolute top-3 right-3 text-white/60 hover:text-white transition-colors"
+              aria-label={T.close}
+              className="absolute top-3 end-3 text-white/60 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
             <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-accent bg-accent/20 px-2.5 py-1 rounded-full mb-2">
-              Free · PDF · 2026
+              {T.badgeOpen}
             </span>
             <h3 className="text-lg font-serif font-bold text-white leading-tight">
-              Cairo Office Market Report
+              {T.title}
             </h3>
             <p className="text-xs text-white/70 mt-1">
-              Pricing, supply, yields — sent to your inbox.
+              {T.sub}
             </p>
           </div>
           <div className="p-6">
             <LeadForm
               leadSource="corner_popup"
               magnet="cairo_office_market_report_2026"
-              submitLabel="Send me the report"
-              successTitle="You're on the list."
-              successBody="Watch your inbox — the report will land within a few minutes."
+              submitLabel={T.submit}
+              successTitle={T.successTitle}
+              successBody={isAr ? "تابع بريدك الإلكتروني، سيصلك التقرير خلال دقائق." : "Watch your inbox — the report will land within a few minutes."}
               onSubmitSuccess={handleFormSuccess}
             />
           </div>
@@ -157,16 +188,16 @@ export function CornerSlideMagnet() {
             </span>
           </span>
 
-          <div className="text-left min-w-0 pr-6">
+          <div className="text-start min-w-0 pe-6">
             <p className="text-[10px] font-bold uppercase tracking-widest text-accent leading-none mb-1.5">
-              Free · 2026 Report
+              {T.badge}
             </p>
             <p className="text-base md:text-lg font-serif font-bold leading-tight">
-              Cairo Office Market Report
+              {T.title}
             </p>
             <p className="text-xs text-white/70 mt-1 inline-flex items-center gap-1 font-medium">
-              Get it free
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              {T.cta}
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
             </p>
           </div>
 
@@ -175,7 +206,7 @@ export function CornerSlideMagnet() {
           <span
             role="button"
             tabIndex={0}
-            aria-label="Dismiss for 14 days"
+            aria-label={T.dismiss}
             onClick={(e) => {
               e.stopPropagation();
               dismiss();
@@ -186,7 +217,7 @@ export function CornerSlideMagnet() {
                 dismiss();
               }
             }}
-            className="absolute top-2 right-2 flex items-center justify-center w-6 h-6 rounded-full text-white/40 hover:text-white hover:bg-white/10 cursor-pointer transition-colors"
+            className="absolute top-2 end-2 flex items-center justify-center w-6 h-6 rounded-full text-white/40 hover:text-white hover:bg-white/10 cursor-pointer transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </span>

@@ -396,7 +396,7 @@ export default function WhyPlaces() {
       </section>
 
       <Footer />
-      {!isAr && <CornerSlideMagnet />}
+      <CornerSlideMagnet />
     </div>
   );
 }
