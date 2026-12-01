@@ -294,7 +294,7 @@ function RequirementsFormBody({ config, onDone }: { config: RequirementsFormConf
           aria-hidden
           value={honeypot}
           onChange={(e) => setHoneypot(e.target.value)}
-          className="absolute -left-[9999px] h-0 w-0 opacity-0"
+          className="absolute w-px h-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)] opacity-0 pointer-events-none"
           name="website"
         />
       </div>

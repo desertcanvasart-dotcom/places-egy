@@ -185,7 +185,7 @@ export function LeadForm({
     <form onSubmit={onSubmit} className={`space-y-4 ${className ?? ""}`}>
       {/* Honeypot — hidden from real users, catches bots that fill every field. */}
       <div
-        className="absolute -left-[9999px] w-px h-px overflow-hidden"
+        className="absolute w-px h-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)] opacity-0 pointer-events-none"
         aria-hidden="true"
       >
         <label htmlFor="lf-website">Website</label>

@@ -2,8 +2,7 @@ import { Link } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CornerSlideMagnet } from "@/components/magnets/CornerSlideMagnet";
-import { Button } from "@/components/ui/button";
-import { Phone, MessageCircle, Mail } from "lucide-react";
+import { Phone, MessageCircle, Mail, Clock, BadgeCheck, Building2, ArrowUpRight, ArrowRight, Search, BookOpen, HelpCircle } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, contactPageSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
@@ -17,8 +16,22 @@ import { AR_PAGE_META } from "@/lib/page-meta";
 const CONTACT_AR = {
   home: "الرئيسية",
   crumb: "تواصل معنا",
-  h1: "كيف يمكننا مساعدتك؟",
-  lead: "سواء كنت تبحث عن وحدة محددة أو تستكشف السوق فقط، اختر الطريقة التي تناسبك.",
+  eyebrow: "تواصل مع PLACES",
+  h1: "لنجد المكتب المناسب لشركتك",
+  trust1: "نرد عليك غالبًا في اليوم نفسه",
+  trust2Before: "الخدمة مجانية للشركات التي تستأجر مكتبًا، فالمالك يدفع أتعابنا (",
+  trust2Link: "الوسيط العقاري للشركات",
+  trust2After: ")",
+  trust3: "مكاتب إدارية فقط، في ست مناطق أعمال بالقاهرة",
+  quickTitle: "تفضل الحديث الآن؟",
+  quickNote: "تواصل مع مستشار مباشرةً.",
+  whatsappValue: "أسرع رد",
+  browseText: "إيجار وبيع في المناطق الست",
+  guideTitle: "كيف تختار شركة بروكر عقارات",
+  guideText: "من يدفع، وماذا تسأل، وعلامات التحذير",
+  guidesTitle: "أدلة المكاتب الإدارية",
+  guidesText: "الأسعار والمساحة والتشطيب",
+  lead: "أخبرنا بما تحتاجه، وسيعود إليك أحد مستشاري PLACES بقائمة مختصرة من المكاتب المناسبة، غالبًا في اليوم نفسه.",
   repBefore: "تبحث عن مكتب للإيجار؟ خدمة ",
   repLink: "الوسيط العقاري للشركات",
   repAfter: " مجانية للمستأجرين.",
@@ -27,12 +40,12 @@ const CONTACT_AR = {
   call: "اتصل بنا",
   whatsapp: "واتساب",
   email: "راسلنا بالبريد",
-  selfTitle: "تصفح بنفسك",
-  selfText: "لست مستعدًا للحديث بعد؟ استكشف الوحدات المتاحة أو اقرأ أكثر الأسئلة شيوعًا.",
-  browse: "تصفح المكاتب",
+  selfTitle: "لست مستعدًا للحديث بعد؟",
+  selfText: "تصفح أولًا، وسنكون هنا عندما تكون مستعدًا.",
+  browse: "تصفح المكاتب المتاحة",
   faqs: "اقرأ الأسئلة الشائعة",
   formTitle: "أرسل لنا متطلباتك",
-  formText: "أخبرنا بالمنطقة والمساحة والميزانية وموعد الانتقال، وسيرد عليك أحد مستشارينا بقائمة مختصرة من الوحدات المتاحة، غالبًا في اليوم نفسه.",
+  formText: "المنطقة والمساحة والميزانية وموعد الانتقال تكفي للبداية، وسنرد عليك بقائمة مختصرة من الوحدات المتاحة.",
   submit: "أرسل متطلباتي",
   successTitle: "شكرًا، وصلتنا رسالتك.",
   successBody: "سيتواصل معك أحد مستشاري PLACES قريبًا بوحدات تناسبك. للأمور العاجلة، راسلنا على واتساب.",
@@ -43,6 +56,8 @@ const CONTACT_AR = {
 };
 
 const PHONE = "01063618217";
+const PHONE_DISPLAY = "+20 106 361 8217";
+const EMAIL = "admin@places-egy.com";
 
 export default function Contact() {
   const { isAr, href: L } = useLang();
@@ -90,134 +105,125 @@ export default function Contact() {
       />
       <Navbar />
 
-      <main className="flex-1 pt-24 md:pt-32 px-4">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-8 md:mb-16">
-            <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-3 md:mb-4 leading-tight">
-              {A ? A.h1 : "How can we help?"}
-            </h1>
-            <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-              {A ? A.lead : "Whether you're looking for a specific unit or just exploring — pick the option that fits."}
-            </p>
-            <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto">
-              {A ? A.repBefore : <>Renting an office? Our{" "}</>}
-              <Link href={L("/services/tenant-representation")} className="text-accent font-medium hover:underline">{A ? A.repLink : "tenant representation"}</Link>
-              {A ? A.repAfter : " is free for tenants."}
-            </p>
-          </div>
+      <main className="flex-1">
+        {/* Contact page redesign (1 Dec): one clear primary action (the brief
+            form) in a cream hero (site style) with trust points beside it; then one row of
+            matching quick-contact cards; then what happens next; then the
+            self-serve links. Logical start/end so Arabic mirrors itself. */}
+        <section className="bg-secondary/30 pt-28 md:pt-36 pb-14 md:pb-20">
+          <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              <div className="lg:col-span-6 lg:pt-4">
+                <span className="text-xs font-bold uppercase tracking-widest text-accent">
+                  {A ? A.eyebrow : "Contact PLACES"}
+                </span>
+                <h1 className="mt-4 text-3xl md:text-5xl font-serif font-bold leading-tight text-balance text-primary">
+                  {A ? A.h1 : "Let's find the right office for your company"}
+                </h1>
+                <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
+                  {A ? A.lead : "Tell us what you need and a PLACES advisor will come back with a shortlist of offices that fit, usually the same day."}
+                </p>
+                <ul className="mt-8 space-y-4">
+                  {[
+                    { icon: Clock, text: A ? A.trust1 : "A reply usually the same day" },
+                    {
+                      icon: BadgeCheck,
+                      text: (
+                        <>
+                          {A ? A.trust2Before : "Free for companies renting an office, the landlord pays our fee ("}
+                          <Link href={L("/services/tenant-representation")} className="text-accent font-medium hover:underline">
+                            {A ? A.trust2Link : "tenant representation"}
+                          </Link>
+                          {A ? A.trust2After : ")"}
+                        </>
+                      ),
+                    },
+                    { icon: Building2, text: A ? A.trust3 : "Offices only, across six Cairo business districts" },
+                  ].map((t, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                        <t.icon className="h-4 w-4" aria-hidden />
+                      </span>
+                      <span className="text-[15px] text-primary/80 leading-relaxed pt-1">{t.text}</span>
+                    </li>
+                  ))}
+                </ul>
 
-          {/* Two main paths */}
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6 mb-10 md:mb-16">
-            {/* Path 1 — Talk to us */}
-            <div className="bg-white rounded-2xl border border-border/40 p-6 md:p-8 flex flex-col text-center">
-              <h2 className="text-xl font-serif font-bold text-primary mb-2">
-                {A ? A.talkTitle : "Speak with an advisor"}
-              </h2>
-              <p className="text-sm text-muted-foreground mb-8 flex-1">
-                {A ? A.talkText : "Have a specific requirement or need guidance? Our team will get back to you within a few hours."}
-              </p>
-              <div className="space-y-3">
-                <a href={`tel:${PHONE}`} onClick={handleCallClick} className="block">
-                  <Button className="w-full h-12 bg-primary hover:bg-primary/90 text-white">
-                    <Phone className="w-4 h-4 me-2" /> {A ? A.call : "Call Us"}
-                  </Button>
-                </a>
-                <a
-                  href={`https://wa.me/2${PHONE}?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleWhatsappClick}
-                  className="block"
-                >
-                  <Button className="w-full h-12 bg-[#25D366] hover:bg-[#1fb855] text-white">
-                    <MessageCircle className="w-4 h-4 me-2" /> {A ? A.whatsapp : "WhatsApp"}
-                  </Button>
-                </a>
-                {/* Calendly booking button removed 2026-08-23 — calendar
-                    bookings paused. Direct visitors to WhatsApp instead
-                    (already the primary contact channel PLACES uses). */}
-                <a
-                  href={`mailto:admin@places-egy.com`}
-                  onClick={handleEmailClick}
-                  className="block"
-                >
-                  <Button className="w-full h-12 bg-accent hover:bg-accent/90 text-accent-foreground">
-                    <Mail className="w-4 h-4 me-2" /> {A ? A.email : "Email Us"}
-                  </Button>
-                </a>
+                {/* Talk now: three colour-coded buttons (was a separate row of boxes). */}
+                <div className="mt-9 border-t border-primary/10 pt-6">
+                  <p className="text-sm font-semibold text-primary mb-3">{A ? A.quickTitle : "Prefer to talk now?"}</p>
+                  <div className="flex flex-wrap gap-2.5">
+                    <a
+                      href={`https://wa.me/2${PHONE}?text=${whatsappMessage}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleWhatsappClick}
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1fb855]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden /> {A ? A.whatsapp : "WhatsApp"}
+                    </a>
+                    <a
+                      href={`tel:+2${PHONE}`}
+                      onClick={handleCallClick}
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden /> <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
+                    </a>
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      onClick={handleEmailClick}
+                      className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/20 px-5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden /> {A ? A.email : "Email us"}
+                    </a>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* Path 2 — Self-serve */}
-            <div className="bg-white rounded-2xl border border-border/40 p-6 md:p-8 flex flex-col text-center">
-              <h2 className="text-xl font-serif font-bold text-primary mb-2">
-                {A ? A.selfTitle : "Browse on your own"}
-              </h2>
-              <p className="text-sm text-muted-foreground mb-8 flex-1">
-                {A ? A.selfText : "Not ready to talk yet? Explore available units or read through our most common questions."}
-              </p>
-              <div className="space-y-3">
-                <Link href={browseHref} className="block">
-                  <Button variant="outline" className="w-full h-12 border-primary/20 text-primary hover:bg-primary hover:text-white">
-                    {A ? A.browse : "Browse Listings"}
-                  </Button>
-                </Link>
-{!A && (
-                <Link href={L("/faqs")} className="block">
-                  <Button variant="outline" className="w-full h-12 border-primary/20 text-primary hover:bg-primary hover:text-white">
-                    Read FAQs
-                  </Button>
-                </Link>
+              {/* Primary action: the brief. Many company tenants won't call or
+                  WhatsApp a broker cold but will send a brief. Same leads
+                  table, admin notification and welcome email as other forms. */}
+              <div id="requirements" className="lg:col-span-6 rounded-3xl border border-border/50 bg-white text-primary p-6 md:p-8 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.25)]">
+                <h2 className="text-xl md:text-2xl font-serif font-bold">
+                  {A ? A.formTitle : "Send us your requirements"}
+                </h2>
+                <p className="mt-2 mb-6 text-sm text-muted-foreground leading-relaxed">
+                  {A ? A.formText : "Area, size, budget and move-in date are enough to start. We reply with a shortlist of available units."}
+                </p>
+                {A ? (
+                  <LeadForm
+                    leadSource="contact_page"
+                    submitLabel={A.submit}
+                    successTitle={A.successTitle}
+                    successBody={A.successBody}
+                    messageLabel={A.messageLabel}
+                    messagePlaceholder={A.messagePlaceholder}
+                  />
+                ) : (
+                  <LeadForm
+                    leadSource="contact_page"
+                    submitLabel="Send my requirements"
+                    successTitle="Thanks, we've got it."
+                    successBody="A PLACES advisor will contact you shortly with matching units. For anything urgent, WhatsApp us."
+                    messageLabel="What are you looking for?"
+                    messagePlaceholder="e.g. 200–300 m², finished, rent, budget 250K EGP/month, move in by March"
+                  />
                 )}
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Requirements form. Many company tenants won't call or WhatsApp a
-              broker cold but will send a brief; this page used to offer only
-              Call / WhatsApp / Email. Goes to the same leads table, admin
-              notification and welcome email as every other form. */}
-          <div
-            id="requirements"
-            className="bg-white rounded-2xl border border-border/40 p-6 md:p-8 mb-10 md:mb-16 max-w-2xl mx-auto"
-          >
-            <h2 className="text-xl md:text-2xl font-serif font-bold text-primary mb-2 text-center">
-              {A ? A.formTitle : "Send us your requirements"}
-            </h2>
-            <p className="text-sm text-muted-foreground mb-6 text-center">
-              {A
-                ? A.formText
-                : "Tell us the area, size, budget and move-in date. An advisor will reply with a shortlist of available units, usually the same day."}
-            </p>
-            {A ? (
-              <LeadForm
-                leadSource="contact_page"
-                submitLabel={A.submit}
-                successTitle={A.successTitle}
-                successBody={A.successBody}
-                messageLabel={A.messageLabel}
-                messagePlaceholder={A.messagePlaceholder}
-              />
-            ) : (
-              <LeadForm
-                leadSource="contact_page"
-                submitLabel="Send my requirements"
-                successTitle="Thanks, we've got it."
-                successBody="A PLACES advisor will contact you shortly with matching units. For anything urgent, WhatsApp us."
-                messageLabel="What are you looking for?"
-                messagePlaceholder="e.g. 200–300 m², finished, rent, budget 250K EGP/month, move in by March"
-              />
-            )}
-          </div>
-
-          {/* What happens next (1 Dec): the page was thin; this answers the
-              questions people have before they get in touch. */}
-          <section className="max-w-3xl mx-auto mb-12 md:mb-16">
-            <h2 className="text-xl md:text-2xl font-serif font-bold text-primary mb-5 text-center">
+        {/* What happens next: dark band (site black) with a connected 1-2-3
+            timeline, to break up the cream and avoid another row of boxes. */}
+        <section className="bg-primary text-white py-14 md:py-20">
+          <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-accent">{A ? "خطوات العمل" : "How it works"}</span>
+            <h2 className="mt-3 text-2xl md:text-4xl font-serif font-bold text-white">
               {A ? "ماذا يحدث بعد أن تتواصل معنا؟" : "What happens after you get in touch"}
             </h2>
-            <ol className="grid gap-4 md:grid-cols-3">
+            <ol className="relative mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+              <div aria-hidden className="hidden md:block absolute top-5 start-5 end-[calc(33%-1.25rem)] h-px bg-gradient-to-r from-accent/70 to-white/10 rtl:bg-gradient-to-l" />
               {(A
                 ? [
                     { t: "قائمة مختصرة", d: "يرد عليك أحد مستشارينا، غالبًا في اليوم نفسه، بوحدات مناسبة من السوق كله، لا من عروضنا فقط." },
@@ -229,28 +235,50 @@ export default function Contact() {
                     { t: "Viewings", d: "We arrange viewings at times that suit you and compare prices, service charges and fit-out condition side by side." },
                     { t: "Negotiation and lease review", d: "We negotiate the terms on your side and review the contract before you sign, then help with handover and fit-out." },
                   ]
-              ).map((s, i) => (
-                <li key={s.t} className="rounded-2xl border border-border/40 bg-white p-5">
-                  <span className="text-xs font-bold text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-1 font-serif font-semibold text-primary">{s.t}</h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{s.d}</p>
+              ).map((st, i) => (
+                <li key={st.t} className="relative">
+                  <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-bold text-white tabular-nums ring-8 ring-primary">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-white">{st.t}</h3>
+                  <p className="mt-2 text-[15px] text-white/70 leading-relaxed max-w-sm">{st.d}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm text-muted-foreground text-center leading-relaxed">
-              {A ? "عند استئجار مكتب، خدمتنا مجانية لشركتك لأن المالك يدفع أتعابنا. اعرف المزيد عن " : "When you rent an office, our service is free for your company because the landlord pays our fee. Read more about "}
-              <Link href={L("/services/tenant-representation")} className="text-accent font-semibold hover:underline">
-                {A ? "الوسيط العقاري للشركات" : "tenant representation"}
-              </Link>
-              {A ? " أو " : " or "}
-              <Link href={L("/guides/how-to-choose-office-broker-egypt")} className="text-accent font-semibold hover:underline">
-                {A ? "كيف تختار شركة بروكر عقارات" : "how to choose an office broker"}
-              </Link>
-              .
-            </p>
-          </section>
+          </div>
+        </section>
 
-        </div>
+        {/* Not ready to talk: self-serve links */}
+        <section className="container mx-auto px-4 md:px-6 max-w-6xl py-12 md:py-16">
+          <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-2">
+            {A ? A.selfTitle : "Not ready to talk yet?"}
+          </h2>
+          <p className="text-muted-foreground mb-6">{A ? A.selfText : "Look around first. We'll be here when you're ready."}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
+            {[
+              { href: browseHref, icon: Search, title: A ? A.browse : "Browse available offices", text: A ? A.browseText : "Rent and sale, all six districts" },
+              { href: L("/guides/how-to-choose-office-broker-egypt"), icon: BookOpen, title: A ? A.guideTitle : "How to choose an office broker", text: A ? A.guideText : "Who pays, what to ask, red flags" },
+              A
+                ? { href: L("/guides"), icon: HelpCircle, title: A.guidesTitle, text: A.guidesText }
+                : { href: "/faqs", icon: HelpCircle, title: "Read the FAQs", text: "Renting, buying and investing" },
+            ].map((c) => (
+              <Link
+                key={c.title}
+                href={c.href}
+                className="group flex items-start gap-4 border-t-2 border-primary pt-5 transition-colors hover:border-accent"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                  <c.icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-lg font-semibold text-primary group-hover:text-accent transition-colors">{c.title}</span>
+                  <span className="block text-sm text-muted-foreground">{c.text}</span>
+                </span>
+                <ArrowRight className="mt-1.5 h-4 w-4 shrink-0 text-primary/40 transition-transform group-hover:translate-x-1 group-hover:text-accent rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
 
       <Footer />
