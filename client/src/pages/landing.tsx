@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Building2, ChevronRight, HelpCircle, Home, MapPin } from "lucide-react";
+import { ArrowRight, Building2, ChevronRight, HelpCircle, MapPin } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -182,10 +182,9 @@ export default function LandingPage() {
       {/* Units */}
       <section id="units" className="py-8 bg-secondary/40 scroll-mt-24">
         <div className="container mx-auto px-6 md:px-10 max-w-6xl">
-          <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary flex items-center gap-3 mb-8">
-            <Home className="w-6 h-6 md:w-7 md:h-7 text-accent shrink-0" />
-            <span>{isAr ? copyAr?.listHeading ?? h1 : copy?.listHeading ?? deal.heading(loc.name)}</span>
-          </h2>
+          {/* The visible title only repeated the page's H1 (2 Dec): kept for
+              screen readers so the listings still have a section heading. */}
+          <h2 className="sr-only">{isAr ? copyAr?.listHeading ?? h1 : copy?.listHeading ?? deal.heading(loc.name)}</h2>
           {failed ? (
             <div className="rounded-2xl border border-border/40 bg-white p-8 text-center">
               <p className="text-muted-foreground mb-4">
