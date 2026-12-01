@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Menu, X, Building2, TrendingUp, Handshake, Repeat, Coins, MessageCircle, ChevronDown, ArrowRight, Newspaper, HelpCircle, BookOpen, Compass, Sparkles, Key } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -35,6 +35,52 @@ const SERVICES = [
 
 const WHATSAPP_HREF = "https://wa.me/201063618217";
 
+type Tone = "light" | "dark";
+
+/**
+ * Luminance (0 black … 1 white) and alpha of a computed CSS colour. Handles
+ * rgb()/rgba() and the oklab()/oklch() values Tailwind v4 produces for
+ * colours with opacity (L is perceptual lightness, so luminance ≈ L³).
+ */
+function parseColor(c: string): { lum: number; alpha: number } | null {
+  const ok = c.match(/okl(?:ab|ch)\(([^)]+)\)/);
+  if (ok) {
+    const [main, alpha = "1"] = ok[1].split("/");
+    const L = parseFloat(main.trim().split(/\s+/)[0]);
+    const l = main.trim().split(/\s+/)[0].endsWith("%") ? L / 100 : L;
+    return { lum: l ** 3, alpha: alpha.trim().endsWith("%") ? parseFloat(alpha) / 100 : parseFloat(alpha) };
+  }
+  const m = c.match(/rgba?\(([^)]+)\)/);
+  if (!m) return null;
+  const [r, g, b, a = "1"] = m[1].split(/[ ,/]+/).filter(Boolean);
+  const lin = (v: string) => {
+    const x = Number(v) / 255;
+    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  };
+  return { lum: 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b), alpha: Number(a) };
+}
+
+/**
+ * What the bar is sitting on (2 Dec): looks at the page content right behind
+ * it. A photo, video or gradient counts as dark (heroes darken their photos);
+ * otherwise the first solid background decides. Cream / white → "light".
+ */
+function toneBehind(header: HTMLElement): Tone {
+  const y = Math.round(header.offsetHeight / 2);
+  for (const x of [16, Math.round(window.innerWidth / 2)]) {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (header.contains(el)) continue;
+      if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement || el instanceof HTMLCanvasElement) return "dark";
+      const cs = getComputedStyle(el);
+      if (cs.backgroundImage && cs.backgroundImage !== "none") return "dark";
+      const c = parseColor(cs.backgroundColor);
+      if (c && c.alpha > 0.5) return c.lum > 0.45 ? "light" : "dark";
+    }
+  }
+  const body = parseColor(getComputedStyle(document.body).backgroundColor);
+  return body && body.lum <= 0.45 ? "dark" : "light";
+}
+
 /** `solid`: always use the solid bar (pages without a dark photo header). */
 export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -60,6 +106,38 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
     /^\/admin\/[^/]+$/.test(enLocation);
   const useSolid = solid || !hasHero || scrolled;
 
+  // The bar takes the colour of the section behind it (2 Dec): cream/white
+  // sections get a light bar with dark text, dark bands and photos the dark
+  // bar. Re-checked on scroll, resize, route change and as content loads.
+  const headerRef = useRef<HTMLElement | null>(null);
+  const [tone, setTone] = useState<Tone>("dark");
+  useEffect(() => {
+    // Throttled to one check per 80 ms while scrolling.
+    let pending = 0;
+    const check = () => {
+      if (pending) return;
+      pending = window.setTimeout(() => {
+        pending = 0;
+        if (headerRef.current) setTone(toneBehind(headerRef.current));
+      }, 80);
+    };
+    check();
+    const timers = [150, 600, 1500, 3000].map((ms) => window.setTimeout(check, ms));
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    const ro = new ResizeObserver(check);
+    ro.observe(document.body);
+    return () => {
+      clearTimeout(pending);
+      timers.forEach(clearTimeout);
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+      ro.disconnect();
+    };
+  }, [location]);
+  // The open phone menu is a dark panel: keep the bar dark with it.
+  const light = tone === "light" && !isMobileMenuOpen;
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
     handleScroll();
@@ -76,12 +154,15 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
     setOpenMobileSection((curr) => (curr === key ? null : key));
 
   return (
-    <header className={cn(
-      "fixed top-0 w-full transition-all duration-500 text-white",
+    <header ref={headerRef} data-tone={light ? "light" : "dark"} className={cn(
+      "group/nav fixed top-0 w-full transition-all duration-500",
+      light ? "text-primary" : "text-white",
       // Open phone menu sits above the corner popups (also z-50).
       isMobileMenuOpen ? "z-[60]" : "z-50",
       useSolid
-        ? "bg-primary/95 backdrop-blur-lg border-b border-white/5 shadow-sm shadow-primary/5"
+        ? light
+          ? "bg-background/95 backdrop-blur-lg border-b border-primary/10 shadow-sm shadow-primary/5"
+          : "bg-primary/95 backdrop-blur-lg border-b border-white/5 shadow-sm shadow-primary/5"
         : "bg-transparent border-b border-transparent"
     )}>
       {/* Both languages (30 Nov): the menu follows the logo in reading order
@@ -94,7 +175,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
       )}>
         {/* Logo (start of the bar) */}
         <Link href={href("/")} className="flex items-center gap-2 shrink-0">
-          <img src="/images/places-logo.png" alt="PLACES" className="h-10 w-auto brightness-0 invert shrink-0" />
+          <img src="/images/places-logo.png" alt="PLACES" className={cn("h-10 w-auto brightness-0 shrink-0 transition-[filter] duration-500", !light && "invert")} />
         </Link>
 
         {/* Menu, right after the logo */}
@@ -103,7 +184,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             <NavigationMenuList className="gap-0">
               {/* Properties */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className={cn("bg-transparent text-white hover:text-accent hover:bg-white/10", navText)}>{t.adminOffices}</NavigationMenuTrigger>
+                <NavigationMenuTrigger className={cn("bg-transparent hover:text-accent", light ? "text-primary hover:bg-primary/5 data-[state=open]:bg-primary/5" : "text-white hover:bg-white/10", navText)}>{t.adminOffices}</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <AdminOfficesMenuContent />
                 </NavigationMenuContent>
@@ -111,14 +192,14 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
 
               {/* Locations */}
               <NavigationMenuItem>
-                <Link href={href("/locations")} className={cn(navigationMenuTriggerStyle(), "bg-transparent text-white hover:text-accent hover:bg-white/10 transition-colors", navText, isActive("/locations") && "text-accent font-medium")}>
+                <Link href={href("/locations")} className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:text-accent transition-colors", light ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/10", navText, isActive("/locations") && "text-accent font-medium")}>
                   {t.locations}
                 </Link>
               </NavigationMenuItem>
 
               {/* Services */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className={cn("bg-transparent text-white hover:text-accent hover:bg-white/10", navText)}>{t.services}</NavigationMenuTrigger>
+                <NavigationMenuTrigger className={cn("bg-transparent hover:text-accent", light ? "text-primary hover:bg-primary/5 data-[state=open]:bg-primary/5" : "text-white hover:bg-white/10", navText)}>{t.services}</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[280px] gap-1.5 p-3">
                     {SERVICES.map((item) => (
@@ -135,14 +216,14 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
 
               {/* About */}
               <NavigationMenuItem>
-                <Link href={href("/why-places")} className={cn(navigationMenuTriggerStyle(), "bg-transparent text-white hover:text-accent hover:bg-white/10 transition-colors", navText, isActive("/why-places") && "text-accent font-medium")}>
+                <Link href={href("/why-places")} className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:text-accent transition-colors", light ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/10", navText, isActive("/why-places") && "text-accent font-medium")}>
                   {t.about}
                 </Link>
               </NavigationMenuItem>
 
               {/* Resources */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className={cn("bg-transparent text-white hover:text-accent hover:bg-white/10", navText)}>{t.resources}</NavigationMenuTrigger>
+                <NavigationMenuTrigger className={cn("bg-transparent hover:text-accent", light ? "text-primary hover:bg-primary/5 data-[state=open]:bg-primary/5" : "text-white hover:bg-white/10", navText)}>{t.resources}</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-55 gap-1.5 p-3">
                     {resources.map((item) => (
@@ -165,7 +246,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
           {/* Language picker: every page except the blog (WordPress has its own). */}
           {!blogPage && <LanguagePicker />}
           <Link href={href("/contact")} className="hidden xl:block">
-            <Button variant="outline" size="sm" className={cn("rounded-full px-4 h-9 text-sm bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white hover:border-white/50", isAr ? "font-semibold" : "font-medium")}>
+            <Button variant="outline" size="sm" className={cn("rounded-full px-4 h-9 text-sm bg-transparent", light ? "border-primary/20 text-primary hover:bg-primary/5 hover:text-primary hover:border-primary/40" : "border-white/30 text-white hover:bg-white/10 hover:text-white hover:border-white/50", isAr ? "font-semibold" : "font-medium")}>
               {t.contact}
             </Button>
           </Link>
@@ -181,7 +262,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             iOS/Android 44×44 minimum) so users don't miss the hamburger
             when they mean to tap it. */}
         <button
-          className="lg:hidden p-3 -me-2 text-white"
+          className={cn("lg:hidden p-3 -me-2", light ? "text-primary" : "text-white")}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? t.closeMenu : t.openMenu}
         >

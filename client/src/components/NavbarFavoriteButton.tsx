@@ -39,7 +39,7 @@ export function NavbarFavoriteButton() {
     <Link
       href={savedHref}
       onClick={handleClick}
-      className="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+      className="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 group-data-[tone=light]/nav:bg-primary/5 group-data-[tone=light]/nav:hover:bg-primary/10 transition-colors"
       aria-label={
         isAr
           ? count > 0
@@ -51,7 +51,7 @@ export function NavbarFavoriteButton() {
       }
     >
       <Heart
-        className={`w-4 h-4 transition-colors ${count > 0 ? "text-accent fill-accent" : "text-white"}`}
+        className={`w-4 h-4 transition-colors ${count > 0 ? "text-accent fill-accent" : "text-white group-data-[tone=light]/nav:text-primary"}`}
       />
       {count > 0 && (
         <span className="absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 bg-accent text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-primary">
