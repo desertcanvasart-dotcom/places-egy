@@ -265,43 +265,42 @@ export default function Home() {
         </section>
       </FadeInSection>
 
-      {/* Buy / Rent CTA tiles */}
+      {/* Buy / Rent (2 Dec redesign): two big text links between hairlines,
+          no boxes or photos, so the page breathes between the services
+          photo panel above and the dark "how it works" band below. */}
       <FadeInSection>
-        <section className="py-8">
+        <section className="py-10 md:py-16">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            {/* Compact photo-background CTA tiles — icon + title + CTA only. */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <Link href={L("/buy")} className="group relative h-40 md:h-44 rounded-2xl overflow-hidden cursor-pointer block shadow-lg shadow-primary/5 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
-                <img src="/images/admin 1.jpg" alt={T ? T.buy.alt : "Buy an office"} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-primary/70 transition-colors duration-500 group-hover:bg-primary/60" />
-                <div className="relative h-full flex flex-col justify-between p-5 md:p-6">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white">
-                    <Coins className="h-5 w-5" />
-                  </div>
+            <div className="grid md:grid-cols-2 border-y border-primary/15 md:divide-x md:rtl:divide-x-reverse divide-primary/15">
+              {[
+                { href: L("/buy"), icon: Coins, eyebrow: T ? T.buy.eyebrow : "Buying", title: T ? T.buy.title : "Buy an office", desc: T ? T.buy.desc : "Units direct from developers, resale offices and leased offices that pay rent.", cta: T ? T.buy.cta : "Browse offices for sale" },
+                { href: L("/rent"), icon: Building2, eyebrow: T ? T.rent.eyebrow : "Renting", title: T ? T.rent.title : "Rent an office", desc: T ? T.rent.desc : "Every office available to rent, with a broker on your side for free.", cta: T ? T.rent.cta : "Browse offices for rent" },
+              ].map((d, i) => (
+                <Link
+                  key={d.href}
+                  href={d.href}
+                  className={`group relative flex items-end justify-between gap-6 py-8 md:py-12 ${i === 0 ? "md:pe-10 border-b md:border-b-0 border-primary/15" : "md:ps-10"}`}
+                >
                   <div>
-                    <h3 className="font-serif text-xl md:text-2xl font-bold text-white mb-1">{T ? T.buy.title : "Buy an office"}</h3>
-                    <span className="inline-flex items-center text-white font-bold uppercase tracking-wider text-[11px] md:text-xs group-hover:text-accent transition-colors">
-                      {T ? T.buy.cta : "Browse offices for sale"} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                      <d.icon className="h-4 w-4" aria-hidden /> {d.eyebrow}
                     </span>
+                    <h3 className="mt-3 font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-none tracking-[-0.03em] text-primary">
+                      <span className="bg-linear-to-r from-accent to-accent bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_3px] rtl:bg-right-bottom">
+                        {d.title}
+                      </span>
+                    </h3>
+                    <p className="mt-4 max-w-sm text-base text-muted-foreground leading-relaxed">{d.desc}</p>
+                    <span className="sr-only">{d.cta}</span>
                   </div>
-                </div>
-              </Link>
-
-              <Link href={L("/rent")} className="group relative h-40 md:h-44 rounded-2xl overflow-hidden cursor-pointer block shadow-lg shadow-primary/5 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
-                <img src="/images/admin 2.jpg" alt={T ? T.rent.alt : "Rent an office"} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-linear-to-t from-[#2E2A28]/85 via-[#2E2A28]/45 to-[#2E2A28]/30 transition-opacity duration-500 group-hover:opacity-90" />
-                <div className="relative h-full flex flex-col justify-between p-5 md:p-6">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white">
-                    <Building2 className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-xl md:text-2xl font-bold text-white mb-1">{T ? T.rent.title : "Rent an office"}</h3>
-                    <span className="inline-flex items-center text-white font-bold uppercase tracking-wider text-[11px] md:text-xs group-hover:text-accent transition-colors">
-                      {T ? T.rent.cta : "Browse offices for rent"} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
+                  <span
+                    aria-hidden
+                    className="flex h-14 w-14 md:h-16 md:w-16 shrink-0 items-center justify-center rounded-full border border-primary/20 text-primary transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:-rotate-45 rtl:group-hover:rotate-45"
+                  >
+                    <ArrowRight className="h-6 w-6 rtl:rotate-180" />
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
