@@ -180,7 +180,7 @@ export default function BlogIndexPage({ lang = "en" }: { lang?: BlogLang }) {
                   }}
                   placeholder={t.search(all.length || 30)}
                   aria-label={t.search(all.length || 30)}
-                  className="h-13 w-full rounded-full bg-white ps-12 pe-12 text-base text-primary placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-search-cancel-button]:hidden"
+                  className="h-13 w-full rounded-full bg-white ps-12 pe-12 text-base text-primary placeholder:text-placeholder focus:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button

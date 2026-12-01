@@ -32,7 +32,10 @@
   --color-secondary-foreground: #111111;
 
   --color-muted: #e8e3dc;
-  --color-muted-foreground: #555555;
+  /* 1 Dec: #555 -> #444 for readability on the cream background (8.6:1).
+     Field placeholders keep a lighter tone (--color-placeholder). */
+  --color-muted-foreground: #444444;
+  --color-placeholder: #8a8580;
 
   --color-destructive: #dc2626;
   --color-destructive-foreground: #FFFFFF;
