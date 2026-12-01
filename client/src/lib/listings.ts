@@ -7,7 +7,7 @@
 // changes, but the id stays the same so old links keep working.
 
 import type { Listing } from "@/lib/supabase";
-import { slugify } from "@/lib/faq";
+import { slugify } from "@/lib/slugify";
 
 // Build the canonical URL for a given listing.
 // Falls back to `{type}-{location}-{area}sqm` if the title is empty so the

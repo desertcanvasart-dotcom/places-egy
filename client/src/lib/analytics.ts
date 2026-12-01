@@ -44,6 +44,7 @@ export function listingEventParams(listing: {
     listing_price: listing.price,
     currency: listingCurrency(listing as Parameters<typeof listingCurrency>[0]),
     price_egp: priceInEgp(listing as Parameters<typeof priceInEgp>[0], currentUsdEgpRate()),
-    transaction_type: listing.transaction_type,
+    // Some rows store "Rent" instead of "rent": one value per type in GA4.
+    transaction_type: listing.transaction_type?.trim().toLowerCase() || undefined,
   };
 }
