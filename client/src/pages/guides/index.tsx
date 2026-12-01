@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { CtaBand } from "@/components/service-page";
 import { useDocumentMeta } from "@/lib/use-document-meta";
+import { STATIC_PAGE_META } from "@/lib/page-meta";
 import { breadcrumbSchema, guidesCollectionSchema } from "@/lib/schema";
 import { GUIDES, type Guide } from "@/lib/guides";
 import { ArrowRight, Check, ChevronRight, Clock } from "lucide-react";
@@ -80,12 +81,7 @@ export default function GuidesIndexPage() {
   useDocumentMeta(
     A
       ? { title: A.title, description: A.description, url: "https://places-egy.com/ar/guides" }
-      : {
-          title: "Cairo Office Guides — Renting, Buying & Fit-Out | PLACES",
-          description:
-            "Practical, data-backed guides on renting, buying, sizing, and fitting out an office in Cairo. Written by PLACES, Egypt's admin-office specialists.",
-          url: "https://places-egy.com/guides",
-        },
+      : STATIC_PAGE_META["/guides"],
   );
   const guides: Guide[] = isAr ? GUIDES.map((g) => ({ ...g, ...GUIDES_AR[g.slug] })) : GUIDES;
 

@@ -15,6 +15,7 @@ import { ArrowRight, Building2, MapPin, Search, X } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
+import { STATIC_PAGE_META } from "@/lib/page-meta";
 import {
   PROJECTS,
   PROJECT_TYPE_LABELS,
@@ -80,10 +81,8 @@ export default function ProjectsPage() {
   // Projects with offices listed have their own page (2 Dec): those cards link to it.
   const withPages = useProjectPages();
   useDocumentMeta({
-    title: A ? A.title : "Office Projects in Cairo — All Developments | PLACES",
-    description: A
-      ? A.description
-      : "Explore administrative office projects across Cairo: business parks, standalone office buildings and mixed-use developments, each with its developer and location. Curated by PLACES.",
+    title: A ? A.title : STATIC_PAGE_META["/projects"].title,
+    description: A ? A.description : STATIC_PAGE_META["/projects"].description,
     url: `https://places-egy.com${base}`,
   });
   const devName = (slug: string) => {

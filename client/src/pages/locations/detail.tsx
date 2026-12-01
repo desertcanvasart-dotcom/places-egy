@@ -32,6 +32,7 @@ import {
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
+import { LOCATION_META_DESCRIPTION } from "@/lib/page-meta";
 import NotFound from "@/pages/not-found";
 import { DEALS, eligibleLandingPages } from "@/lib/landing-pages";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
@@ -142,7 +143,7 @@ export default function LocationDetail() {
         : `Offices in ${content.displayName} — Projects & Prices | PLACES`
       : "Location — PLACES",
     description: content
-      ? content.subtitle
+      ? LOCATION_META_DESCRIPTION[content.slug]?.[A ? "ar" : "en"] ?? content.subtitle
       : "Browse admin offices across Egypt's top business districts.",
     url: content
       ? `https://places-egy.com${L(`/locations/${content.slug}`)}`

@@ -9,6 +9,7 @@ import { DeveloperStrip } from "@/components/DeveloperStrip";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
+import { STATIC_PAGE_META } from "@/lib/page-meta";
 import {
   Accordion,
   AccordionContent,
@@ -34,12 +35,7 @@ import {
 } from "lucide-react";
 
 export default function AdminOffices() {
-  useDocumentMeta({
-    title: "Admin Offices for Rent & Sale in Egypt | PLACES",
-    description:
-      "Administrative offices, business parks, and mixed-use developments across Cairo's main business districts. Built for HQs, growing teams, multinationals, and investors.",
-    url: "https://places-egy.com/admin",
-  });
+  useDocumentMeta(STATIC_PAGE_META["/admin"]);
 
   const { data: adminListings = [] } = useQuery<Listing[]>({
     queryKey: ["admin-listings"],

@@ -13,6 +13,68 @@ export interface StaticPageMeta {
 }
 
 export const STATIC_PAGE_META = {
+  // Hub pages (2 Dec): one wording for the page, the build-time HTML and the
+  // server, built around the positioning "PLACES, an office real estate broker".
+  "/listings": {
+    title: "Office Listings in Egypt — All Available Offices | PLACES",
+    description:
+      "Offices for rent and sale in New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton and Maadi, listed by PLACES, an office real estate broker in Egypt.",
+    url: `${SITE}/listings`,
+  },
+  "/developers": {
+    title: "Real Estate Developers in Egypt — Office Projects | PLACES",
+    description:
+      "Office projects by Egypt's leading developers, from Emaar, SODIC and Marakez to Palm Hills and ORA, with the units PLACES has available now.",
+    url: `${SITE}/developers`,
+  },
+  "/guides": {
+    title: "Cairo Office Guides — Renting, Buying & Fit-Out | PLACES",
+    description:
+      "Practical guides to renting, buying, sizing and fitting out an office in Cairo, with real 2026 numbers. Written by PLACES, an office real estate broker.",
+    url: `${SITE}/guides`,
+  },
+  "/faqs": {
+    title: "Cairo Office FAQs — Renting, Buying & Investing | PLACES",
+    description:
+      "Answers to what companies and investors ask about renting, buying and investing in offices in Egypt, from the advisors at PLACES, an office broker.",
+    url: `${SITE}/faqs`,
+  },
+  "/locations": {
+    title: "Office Locations in Cairo — Business Districts | PLACES",
+    description:
+      "Compare Cairo's six office districts, New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton and Maadi, with projects, prices and advice from PLACES.",
+    url: `${SITE}/locations`,
+  },
+  "/admin": {
+    title: "Admin Offices for Rent & Sale in Egypt | PLACES",
+    description:
+      "Administrative offices for rent and sale in business parks, office buildings and mixed-use projects across Egypt. Find yours with PLACES, an office broker.",
+    url: `${SITE}/admin`,
+  },
+  "/why-places": {
+    title: "Why PLACES | Office Real Estate Broker in Egypt",
+    description:
+      "PLACES is an office real estate broker in Egypt. We help companies and investors rent, buy and resell administrative offices, with honest advice and real data.",
+    url: `${SITE}/why-places`,
+  },
+  "/contact": {
+    title: "Contact PLACES | Office Real Estate Broker in Cairo",
+    description:
+      "Talk to PLACES, an office real estate broker in Cairo. Call, WhatsApp or send your requirements and an advisor gets back to you the same day.",
+    url: `${SITE}/contact`,
+  },
+  "/projects": {
+    title: "Office Projects in Cairo — All Developments | PLACES",
+    description:
+      "Office projects across Cairo: business parks, office buildings and mixed-use developments, with the developer, the location and the offices PLACES has listed.",
+    url: `${SITE}/projects`,
+  },
+  "/blog": {
+    title: "Cairo Office Market Blog — Insights & Guides | PLACES",
+    description:
+      "Articles from PLACES, an office real estate broker in Egypt, on Cairo's office market: rents, developers, buying vs renting and area comparisons.",
+    url: `${SITE}/blog`,
+  },
   "/services/tenant-representation": {
     title: "Tenant Representation in Cairo | Office Leasing | PLACES",
     description:
@@ -190,4 +252,43 @@ export const AR_PAGE_META: Record<string, StaticPageMeta> = {
       "تواصل مع PLACES لإيجار أو شراء مكتب إداري أو للاستشارة الاستثمارية في مصر: اتصال مباشر أو واتساب أو بريد إلكتروني، ورد في اليوم نفسه.",
     url: `${SITE}/ar/contact`,
   },
+};
+
+/**
+ * Area guide descriptions (2 Dec), written for search results (≤160
+ * characters); the long subtitles on the pages were being cut mid-sentence.
+ */
+export const LOCATION_META_DESCRIPTION: Record<string, { en: string; ar: string }> = {
+  "new-cairo": {
+    en: "Offices in New Cairo, Egypt's fastest-growing business hub and home to most business parks. Projects, developers and prices from PLACES, your office broker.",
+    ar: "مكاتب إدارية في التجمع الخامس، أسرع مراكز الأعمال نموًا في مصر وموطن أغلب مشروعات البيزنس بارك. المشروعات والمطورون والأسعار من PLACES، وسيطك العقاري للمكاتب.",
+  },
+  "sheikh-zayed": {
+    en: "Offices in Sheikh Zayed, the business corridor of West Cairo on the 26th of July Axis. Projects, developers and prices from PLACES, your office broker.",
+    ar: "مكاتب إدارية في الشيخ زايد، ممر الأعمال الأكثر اتصالًا في غرب القاهرة على محور 26 يوليو. المشروعات والمطورون والأسعار من PLACES، وسيطك العقاري للمكاتب.",
+  },
+  "6th-october": {
+    en: "Offices in 6th October, a large planned city west of Cairo with mature infrastructure and lower prices. Projects and prices from PLACES, your office broker.",
+    ar: "مكاتب إدارية في 6 أكتوبر، مدينة مخططة كبيرة غرب القاهرة ببنية تحتية مكتملة وأسعار تنافسية. المشروعات والأسعار من PLACES، وسيطك العقاري للمكاتب.",
+  },
+  "downtown-cairo": {
+    en: "Offices in Downtown Cairo, Egypt's original business centre near government offices and the metro. Projects and prices from PLACES, your office broker.",
+    ar: "مكاتب إدارية في وسط البلد، مركز الأعمال الأصلي في مصر قرب الجهات الحكومية والمترو. المشروعات والأسعار من PLACES، وسيطك العقاري للمكاتب.",
+  },
+  maadi: {
+    en: "Offices in Maadi, a quiet, well-connected address favoured by multinationals and embassies. Projects, developers and prices from PLACES, your office broker.",
+    ar: "مكاتب إدارية في المعادي، عنوان هادئ ومتصل جيدًا تفضله الشركات متعددة الجنسيات والسفارات. المشروعات والمطورون والأسعار من PLACES، وسيطك العقاري للمكاتب.",
+  },
+  sheraton: {
+    en: "Offices in Sheraton, a busy east Cairo corridor between Heliopolis and Nasr City, minutes from the airport. Projects and prices from PLACES, your office broker.",
+    ar: "مكاتب إدارية في شيراتون، ممر تجاري نشط شرق القاهرة بين مصر الجديدة ومدينة نصر وقريب من المطار. المشروعات والأسعار من PLACES، وسيطك العقاري للمكاتب.",
+  },
+};
+
+/** Arabic blog hub (2 Dec): same positioning as the English one. */
+export const BLOG_HUB_META_AR = {
+  title: "مدونة سوق المكاتب الإدارية في القاهرة | PLACES",
+  description:
+    "مقالات من PLACES، وسيط عقاري (بروكر) للمكاتب الإدارية في مصر، عن سوق المكاتب في القاهرة: الإيجارات والمطورون والشراء مقابل الإيجار ومقارنة المناطق.",
+  url: "https://places-egy.com/ar/blog",
 };

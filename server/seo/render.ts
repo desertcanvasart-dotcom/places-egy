@@ -55,6 +55,7 @@ import { arabicSkipNav, esc, injectBody, injectJsonLd, injectMeta, prerenderInne
 import { arabicListingPath, getInventory, hasArabic, type SeoListing } from "./data";
 import { DEVELOPER_DISPLAY_NAMES, PROJECTS } from "../../client/src/lib/projects";
 import { developerNameAr } from "../../client/src/lib/developers-ar";
+import { LOCATION_META_DESCRIPTION, STATIC_PAGE_META } from "../../client/src/lib/page-meta";
 import { PROJECT_PAGE_MIN_UNITS, projectOfListing, projectSlug as projectSlugOf, listingsOfProject, perSqmRange, projectBySlug, projectPageCounts, projectPath, relatedProjects } from "../../client/src/lib/project-pages";
 import { projectPageCopy } from "../../client/src/lib/project-page-copy";
 
@@ -443,7 +444,7 @@ export async function renderListingsIndex(page: number): Promise<string | null> 
     page === 1
       ? {
           title: "Office Listings in Egypt — All Available Offices | PLACES",
-          description: `Browse administrative offices for rent and sale across New Cairo, Sheikh Zayed, 6th October, Maadi, Downtown and Sheraton.`,
+          description: STATIC_PAGE_META["/listings"].description,
           url: `${SITE}/listings`,
         }
       : {
@@ -518,7 +519,7 @@ export async function renderLocationAr(slug: string): Promise<string | null> {
   const live = hasArabicTwin(`/locations/${slug}`);
   let html = injectMeta(
     shell(),
-    { title: `دليل ${place} للشركات، المشروعات والأسعار | PLACES`, description: a.subtitle, url: `${SITE}${path}`, image: `${SITE}${loc.heroImage}`, ...(live ? {} : { robots: "noindex, follow" }) },
+    { title: `دليل ${place} للشركات، المشروعات والأسعار | PLACES`, description: LOCATION_META_DESCRIPTION[loc.slug]?.ar ?? a.subtitle, url: `${SITE}${path}`, image: `${SITE}${loc.heroImage}`, ...(live ? {} : { robots: "noindex, follow" }) },
     { lang: "ar" },
   );
   html = arabicSkipNav(html);

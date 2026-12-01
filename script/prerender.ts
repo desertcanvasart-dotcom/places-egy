@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, readdir } from "fs/promises";
 import path from "path";
 import ts from "typescript";
 import { arabicSkipNav, attr, esc, injectBody, injectMeta } from "../server/seo/html";
-import { AR_PAGE_META, STATIC_PAGE_META } from "../client/src/lib/page-meta";
+import { AR_PAGE_META, LOCATION_META_DESCRIPTION, STATIC_PAGE_META } from "../client/src/lib/page-meta";
 import { GUIDES_AR } from "../client/src/lib/guides-ar";
 import { alternatesFor, hasArabicTwin } from "../client/src/lib/i18n";
 import { renderDeveloperBodies } from "./ssr-developers";
@@ -290,7 +290,7 @@ async function collectLocationMeta(): Promise<RouteMeta[]> {
       route: `/locations/${slug}`,
       // Area guides (27 Nov): /rent|buy/{area} own "offices for rent/sale in X".
       title: `Offices in ${displayName} — Projects & Prices | PLACES`,
-      description: subtitle,
+      description: LOCATION_META_DESCRIPTION[slug]?.en ?? subtitle,
       url: `${SITE}/locations/${slug}`,
     });
   }
@@ -682,11 +682,15 @@ export async function prerender() {
   // "Crawled - currently not indexed".)
   const faqItemsBySlugForHub = await collectFaqItems();
 
-  const staticRoutes: RouteMeta[] = Object.entries(STATIC_PAGE_META).map(([route, m]) => ({
-    route,
-    ...m,
-  }));
-  for (const meta of [...INDEX_ROUTES, ...staticRoutes]) {
+  // Titles/descriptions in STATIC_PAGE_META win (2 Dec): one wording for the
+  // page and the build-time HTML.
+  const indexSet = new Set(INDEX_ROUTES.map((r) => r.route));
+  const META = STATIC_PAGE_META as Record<string, { title: string; description: string; url: string }>;
+  const indexRoutes: RouteMeta[] = INDEX_ROUTES.map((r) => (META[r.route] ? { ...r, ...META[r.route] } : r));
+  const staticRoutes: RouteMeta[] = Object.entries(STATIC_PAGE_META)
+    .filter(([route]) => !indexSet.has(route))
+    .map(([route, m]) => ({ route, ...m }));
+  for (const meta of [...indexRoutes, ...staticRoutes]) {
     let html =
       meta.route === "/blog"
         ? injectMeta(shell, meta, {

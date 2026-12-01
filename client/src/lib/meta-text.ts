@@ -24,3 +24,17 @@ export function clampDescription(text: string, max = MAX): string {
   const space = head.lastIndexOf(" ");
   return head.slice(0, space > MIN_KEEP ? space : max).replace(/[\s,،:;؛—–-]+$/, "").trim() + (ar ? "…" : "…");
 }
+
+/**
+ * One brand suffix for titles that come from WordPress (2 Dec): posts ended in
+ * " - PLACES", " - Places", " | PLACES" or nothing. Strips any of those and
+ * adds " | PLACES" when the result still fits in 60 characters.
+ */
+export function brandTitle(title: string): string {
+  const core = title
+    .replace(/ /g, " ")
+    .replace(/\s*[-–—|]\s*places\s*$/i, "")
+    .trim();
+  const branded = `${core} | PLACES`;
+  return branded.length <= 60 ? branded : core;
+}

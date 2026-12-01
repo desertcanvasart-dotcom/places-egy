@@ -10,7 +10,7 @@ import { useDocumentMeta } from "@/lib/use-document-meta";
 import { LeadForm } from "@/components/LeadForm";
 import { useLang } from "@/lib/ui-text";
 import { hasArabicTwin } from "@/lib/i18n";
-import { AR_PAGE_META } from "@/lib/page-meta";
+import { AR_PAGE_META, STATIC_PAGE_META } from "@/lib/page-meta";
 
 // Arabic twin /ar/contact (29 Nov): same page, Arabic text.
 const CONTACT_AR = {
@@ -65,12 +65,7 @@ export default function Contact() {
   useDocumentMeta(
     A
       ? AR_PAGE_META["/ar/contact"]
-      : {
-          title: "Contact PLACES — Talk to an Office Real Estate Advisor",
-          description:
-            "Get in touch with PLACES for office leasing, sales, or investment advice across Egypt. Direct line, WhatsApp, or Calendly — same-day response.",
-          url: "https://places-egy.com/contact",
-        },
+      : STATIC_PAGE_META["/contact"],
   );
   // Arabic "Browse": Arabic listings once live, the Arabic rent hub until then.
   const browseHref = isAr && !hasArabicTwin("/listings") ? L("/rent") : L("/listings");

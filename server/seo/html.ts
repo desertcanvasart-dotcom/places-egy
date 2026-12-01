@@ -9,6 +9,8 @@ export interface PageMeta {
   /** Absolute canonical URL. null removes the canonical tag (404 pages). */
   url: string | null;
   image?: string;
+  /** Describes `image` for screen readers in share cards. */
+  imageAlt?: string;
   /** e.g. "noindex, follow". Omit to keep the shell's default. */
   robots?: string;
 }
@@ -42,6 +44,10 @@ export function injectMeta(
   html = swap(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${d}" />`);
   html = swap(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${t}" />`);
   html = swap(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${d}" />`);
+  // X / Twitter cards read their own tags: without this every page shared the
+  // home page's title and description (found 2 Dec).
+  html = swap(html, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${t}" />`);
+  html = swap(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${d}" />`);
 
   if (meta.url) {
     const u = attr(meta.url);
@@ -53,6 +59,14 @@ export function injectMeta(
   }
   if (meta.image) {
     html = swap(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${attr(meta.image)}" />`);
+    html = swap(html, /<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:secure_url" content="${attr(meta.image)}" />`);
+    html = swap(html, /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${attr(meta.image)}" />`);
+    // The fixed size/type of the default card don't describe another picture.
+    html = html.replace(/\s*<meta\s+property="og:image:(?:type|width|height)"\s+content="[^"]*"\s*\/>/g, "");
+    if (meta.imageAlt) {
+      html = swap(html, /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${attr(meta.imageAlt)}" />`);
+      html = swap(html, /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image:alt" content="${attr(meta.imageAlt)}" />`);
+    }
   }
   if (meta.robots) {
     html = swap(html, /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/, `<meta name="robots" content="${attr(meta.robots)}" />`);

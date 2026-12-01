@@ -2,6 +2,8 @@
 // HTML. Used at build time (script/prerender.ts) and on request by the server
 // (server/seo/routes.ts), so a post published in WordPress is a proper page
 // immediately instead of after the next deploy.
+import { BLOG_HUB_META_AR, STATIC_PAGE_META } from "../../client/src/lib/page-meta";
+import { brandTitle } from "../../client/src/lib/meta-text";
 import { arabicSkipNav, attr, esc, injectBody, injectJsonLd, injectMeta } from "./html";
 import { isRedirectedPath } from "../redirects";
 import { siteImageUrl, siteImageUrls } from "../wp-images";
@@ -254,7 +256,7 @@ export function renderBlogPost(shell: string, post: BlogPostMeta, lang: BlogLang
   }
   const html0 = injectMeta(
     shell,
-    { title: post.title, description: post.description, url, image: post.featuredImage ?? undefined },
+    { title: brandTitle(post.title), description: post.description, url, image: post.featuredImage ?? undefined },
     { lang, alternates },
   );
   const html = lang === "ar" ? arabicSkipNav(html0) : html0;
@@ -263,16 +265,16 @@ export function renderBlogPost(shell: string, post: BlogPostMeta, lang: BlogLang
 
 export const BLOG_HUB_META = {
   en: {
-    title: "PLACES Blog — Cairo Office Market Insights, Guides & News",
+    title: STATIC_PAGE_META["/blog"].title,
     heading: "PLACES Blog",
     description:
-      "Latest articles from PLACES on Cairo's admin-office market — rental trends, developer updates, buy-vs-rent analysis, and location deep-dives for business decision makers.",
+      STATIC_PAGE_META["/blog"].description,
   },
   ar: {
-    title: "المدونة — رؤى وأدلة PLACES",
+    title: BLOG_HUB_META_AR.title,
     heading: "مدونة PLACES",
     description:
-      "أحدث المقالات والأدلة من PLACES عن سوق المكاتب الإدارية في مصر — القاهرة الجديدة، الشيخ زايد، 6 أكتوبر، والمناطق التجارية الرئيسية.",
+      BLOG_HUB_META_AR.description,
   },
 } as const;
 

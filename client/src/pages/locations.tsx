@@ -8,7 +8,7 @@ import { breadcrumbSchema, locationsCollectionSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
 import { useLang } from "@/lib/ui-text";
 import { areaAr } from "@/lib/listing-text-ar";
-import { AR_PAGE_META } from "@/lib/page-meta";
+import { AR_PAGE_META, STATIC_PAGE_META } from "@/lib/page-meta";
 import { LOCATION_CONTENT } from "@/lib/location-content";
 import { LOCATION_CONTENT_AR } from "@/lib/location-content-ar";
 
@@ -77,12 +77,7 @@ export default function Locations() {
   useDocumentMeta(
     A
       ? AR_PAGE_META["/ar/locations"]
-      : {
-          title: "Office Locations Across Cairo | PLACES",
-          description:
-            "Admin offices for buy or rent across Cairo's six most active districts — New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, and Maadi.",
-          url: "https://places-egy.com/locations",
-        },
+      : STATIC_PAGE_META["/locations"],
   );
   const locations = A ? LOCATIONS.map((l) => ({ ...l, name: areaAr(l.slug), desc: DESC_AR[l.slug] ?? l.desc })) : LOCATIONS;
 

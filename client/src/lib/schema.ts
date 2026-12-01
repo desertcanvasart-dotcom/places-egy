@@ -471,7 +471,7 @@ export function guidesCollectionSchema(items: {
     "@id": `${BASE_URL}/guides#collection`,
     name: "PLACES Cairo Office Guides",
     description:
-      "Practical, data-backed guides on renting, buying, sizing, and fitting out an office in Cairo. Written by PLACES, Egypt's admin-office specialists.",
+      "Practical, data-backed guides on renting, buying, sizing, and fitting out an office in Cairo. Written by PLACES, an office real estate broker in Egypt.",
     url: `${BASE_URL}/guides`,
     inLanguage: "en",
     isPartOf: { "@id": `${BASE_URL}/#website` },

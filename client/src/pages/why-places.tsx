@@ -9,7 +9,7 @@ import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { aboutPageSchema, breadcrumbSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
 import { useLang } from "@/lib/ui-text";
-import { AR_PAGE_META } from "@/lib/page-meta";
+import { AR_PAGE_META, STATIC_PAGE_META } from "@/lib/page-meta";
 
 // Arabic twin /ar/why-places (29 Nov): same page, Arabic text. Team names stay
 // as written; titles in Arabic.
@@ -92,12 +92,7 @@ export default function WhyPlaces() {
   useDocumentMeta(
     A
       ? AR_PAGE_META["/ar/why-places"]
-      : {
-          title: "Why PLACES — Egypt's Administrative Office Real Estate Specialists",
-          description:
-            "Meet the team and mission behind PLACES — Egypt's specialized partner for administrative office real estate across Cairo, New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, and Maadi.",
-          url: "https://places-egy.com/why-places",
-        },
+      : STATIC_PAGE_META["/why-places"],
   );
   const valuesEn = [
     {

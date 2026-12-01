@@ -7,7 +7,7 @@ import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
 import { useLang } from "@/lib/ui-text";
-import { AR_PAGE_META } from "@/lib/page-meta";
+import { AR_PAGE_META, STATIC_PAGE_META } from "@/lib/page-meta";
 import { DEVELOPER_DESC_AR, developerNameAr } from "@/lib/developers-ar";
 
 // `logoClass` is an optional override for logos whose source PNG has internal
@@ -242,12 +242,7 @@ export default function Developers() {
   useDocumentMeta(
     isAr
       ? AR_PAGE_META["/ar/developers"]
-      : {
-          title: "Real Estate Developers in Egypt — Office Projects | PLACES",
-          description:
-            "PLACES works with 50+ verified office developers across Egypt — Emaar, Marakez, SODIC, Palm Hills, ORA, and more. Browse developer portfolios, projects, and available units.",
-          url: "https://places-egy.com/developers",
-        },
+      : STATIC_PAGE_META["/developers"],
   );
   const developers = isAr
     ? DEVELOPERS.map((d) => (d.slug ? { ...d, name: developerNameAr(d.slug, d.name), desc: DEVELOPER_DESC_AR[d.slug] ?? d.desc } : d))

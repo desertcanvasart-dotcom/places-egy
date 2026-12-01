@@ -25,6 +25,7 @@ import { PostCard, TopicPill } from "@/components/blog/BlogCards";
 import { CtaBand } from "@/components/service-page";
 import { GUIDES } from "@/lib/guides";
 import { arMinutesRead } from "@/lib/guides-ar";
+import { brandTitle } from "@/lib/meta-text";
 
 const BASE_URL = "https://places-egy.com";
 // FAQ section headings (English + Arabic). "Questions to ask before…" sections don't match.
@@ -152,7 +153,8 @@ export default function BlogPostPage({ lang = "en" }: { lang?: BlogLang }) {
   useEffect(() => {
     if (!post) return;
 
-    const title = post.seo.title || `${post.title} — PLACES`;
+    // Same title as the server-rendered page (server/seo/blog.ts).
+    const title = brandTitle(post.seo.title || post.title);
     const description = post.seo.description || stripHtml(post.excerpt);
     const url = `${BASE_URL}${basePath}/${post.slug}`;
     const image = post.featuredImage?.url

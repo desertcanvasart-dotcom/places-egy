@@ -50,7 +50,7 @@ export const GUIDES: Guide[] = [
     slug: "how-to-rent-office-cairo",
     title: "How to Rent an Office in Cairo (2026 Guide)",
     description:
-      "Step-by-step guide to renting an office in Cairo — from defining your requirements and shortlisting districts to negotiating lease terms and signing. Written by PLACES, Egypt's admin-office specialists.",
+      "Step-by-step guide to renting an office in Cairo — from defining your requirements and shortlisting districts to negotiating lease terms and signing. Written by PLACES, an office real estate broker in Egypt.",
     excerpt:
       "The exact 7-step process — from figuring out how much space you need to signing the lease — with the negotiation levers most tenants leave on the table.",
     category: "Renting",
@@ -65,7 +65,7 @@ export const GUIDES: Guide[] = [
     slug: "buy-vs-rent-office-cairo",
     title: "Should You Buy or Rent an Office in Cairo?",
     description:
-      "Should your business buy or rent its Cairo office? A financial + strategic comparison with real 2026 numbers, break-even analysis, and the situations where each option wins.",
+      "Should your company buy or rent its Cairo office? A financial and strategic comparison with real 2026 numbers, the break-even point and when each option wins.",
     excerpt:
       "The 5-year break-even math with real 2026 Cairo numbers, plus the four situations where owning wins outright and the three where renting is the obvious choice.",
     category: "Buying",
@@ -95,7 +95,7 @@ export const GUIDES: Guide[] = [
     slug: "office-fit-out-costs-cairo",
     title: "Office Fit-Out Costs in Cairo (2026 Budget)",
     description:
-      "What it actually costs to fit out an office in Cairo in 2026: shell-and-core to fully-furnished, itemized budget by category (partitions, HVAC, IT, furniture) with contractor rate ranges.",
+      "What it costs to fit out an office in Cairo in 2026, from core and shell to fully furnished, with a budget by item: partitions, HVAC, IT and furniture.",
     excerpt:
       "The line-by-line 2026 fit-out budget — from partition walls to network cabling — with the four cost categories most SMB owners underestimate.",
     category: "Costs",

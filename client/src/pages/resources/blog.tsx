@@ -7,6 +7,7 @@ import { ChevronRight, Search, X } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, blogIndexSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
+import { BLOG_HUB_META_AR, STATIC_PAGE_META } from "@/lib/page-meta";
 import { BlogLangSwitcher } from "@/components/blog/BlogLangSwitcher";
 import { BlogSlideUpMagnet } from "@/components/magnets/BlogSlideUpMagnet";
 import { FeaturedPost, PostCard, PostRow } from "@/components/blog/BlogCards";
@@ -76,10 +77,8 @@ export default function BlogIndexPage({ lang = "en" }: { lang?: BlogLang }) {
   const serif = isAr ? "font-serif-ar" : "font-serif";
 
   useDocumentMeta({
-    title: isAr
-      ? "PLACES Blog — تحليل سوق العقارات الإدارية في مصر"
-      : "PLACES Blog — Egyptian Office Real Estate Market Analysis",
-    description: t.sub,
+    title: isAr ? BLOG_HUB_META_AR.title : STATIC_PAGE_META["/blog"].title,
+    description: isAr ? BLOG_HUB_META_AR.description : STATIC_PAGE_META["/blog"].description,
     url: `https://places-egy.com${basePath}`,
   });
 
