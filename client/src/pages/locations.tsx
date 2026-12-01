@@ -24,7 +24,7 @@ const DESC_AR: Record<string, string> = {
 const LOCS_AR = {
   home: "الرئيسية",
   crumb: "المناطق",
-  h1: "المناطق التي نغطيها",
+  h1: "مناطق المكاتب الإدارية في القاهرة",
   intro: "تعمل PLACES في أنشط مناطق الأعمال التجارية والإدارية في القاهرة، ولكل منطقة طبيعة طلب ومزيج مستأجرين وديناميكية استثمار خاصة بها.",
   stats: ["مناطق", "مشروع", "مطور"],
   ctaTitle: "لست متأكدًا أي منطقة تناسبك؟",
@@ -101,37 +101,62 @@ export default function Locations() {
       />
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-6">
+      {/* Hero (1 Dec): split. Heading, intro and stats (no box, numbers kept
+          left-to-right so Arabic shows "50+") on one side; a collage of three
+          district photos on the other, tying the top to the zigzag below. */}
+      <section className="pt-28 md:pt-36 pb-10 md:pb-14">
         <div className="container mx-auto px-6 md:px-10">
-          <h1 className="text-3xl md:text-[3.25rem] font-serif font-bold text-primary mb-4 leading-tight flex items-center gap-3">
-            <span>{A ? A.h1 : "Locations we cover"}</span>
-            <MapPin className="w-7 h-7 md:w-9 md:h-9 text-accent shrink-0" />
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            {A ? A.intro : "PLACES operates across Cairo's most active commercial and administrative districts — each with its own demand profile, tenant mix, and investment dynamics."}
-          </p>
-        </div>
-      </section>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent">
+                <MapPin className="h-4 w-4" aria-hidden />
+                {A ? "مناطق الأعمال في القاهرة" : "Cairo's business districts"}
+              </span>
+              <h1 className="mt-4 text-4xl md:text-[3.25rem] font-serif font-bold text-primary leading-tight text-balance">
+                {A ? A.h1 : "Office locations across Cairo"}
+              </h1>
+              <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl">
+                {A ? A.intro : "PLACES operates across Cairo's most active commercial and administrative districts — each with its own demand profile, tenant mix, and investment dynamics."}
+              </p>
+              <div className="mt-8 grid grid-cols-3 divide-x divide-border/70 rtl:divide-x-reverse border-y border-border/70 py-5">
+                {[
+                  { n: "6", l: A ? A.stats[0] : "Districts" },
+                  { n: "150+", l: A ? A.stats[1] : "Projects" },
+                  // No listing counts (rule since 29 Nov): developers instead.
+                  { n: "50+", l: A ? A.stats[2] : "Developers" },
+                ].map((st, i) => (
+                  <div key={st.l} className={i === 0 ? "pe-4" : "px-4"}>
+                    <p className="font-serif text-4xl md:text-5xl font-bold text-accent leading-none" dir="ltr">{st.n}</p>
+                    <p className="mt-2 text-sm text-primary/60">{st.l}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-      {/* Stats */}
-      <section className="py-8">
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="bg-secondary/60 rounded-2xl border border-border/40 p-7 md:p-10">
-            <div className="grid grid-cols-3 gap-6 text-center">
-              <div>
-                <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">6</p>
-                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[0] : "Districts"}</p>
-              </div>
-              <div>
-                <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">150+</p>
-                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[1] : "Projects"}</p>
-              </div>
-              <div>
-                {/* No listing counts (rule since 29 Nov): developers instead. */}
-                <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">50+</p>
-                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[2] : "Developers"}</p>
-              </div>
+            <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4 h-80 md:h-[26rem]">
+              {[4, 3, 5].map((idx, k) => {
+                const loc = locations[idx];
+                return (
+                  <a
+                    key={loc.slug}
+                    href={L(`/locations/${loc.slug}`)}
+                    className={`group relative overflow-hidden rounded-3xl ${k === 0 ? "row-span-2" : ""}`}
+                  >
+                    <img
+                      src={loc.image}
+                      alt={loc.name}
+                      loading={k === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-primary/55 via-transparent to-transparent" />
+                    <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-primary shadow">
+                      <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden />
+                      {loc.name}
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
