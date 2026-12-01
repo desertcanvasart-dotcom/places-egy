@@ -133,7 +133,7 @@ export default function Home() {
             {/* Mobile gets the tight one-line subtitle; sm+ gets the fuller
                 statement. Prevents 3-line wrap on phones. */}
             <p className="text-base md:text-xl text-white mb-6 md:mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
-              <span className="sm:hidden">{T ? T.subShort : "Cairo offices, real advice, no pressure."}</span>
+              <span className="sm:hidden">{T ? T.subShort : "Cairo offices, advice you can trust."}</span>
               <span className="hidden sm:inline">
                 {T ? T.subLong : "Browse offices across Egypt's top business districts with a specialist office real estate broker on your side."}
               </span>
@@ -227,13 +227,17 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+            {/* Phones: a sideways-swiping row (one card and a peek of the next)
+                instead of four full cards stacked down the page (2 Dec). */}
+            <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-6 px-6 sm:mx-auto sm:px-0 pb-2 sm:pb-0 [scrollbar-width:none]">
               {listings.slice(0, 4).map((listing) => (
-                isAr ? <ListingCardAr key={listing.id} listing={listing} /> : <ListingCard key={listing.id} listing={listing} />
+                <div key={listing.id} className="w-[85%] shrink-0 snap-start sm:w-auto">
+                  {isAr ? <ListingCardAr listing={listing} /> : <ListingCard listing={listing} />}
+                </div>
               ))}
             </div>
 
-            <div className="mt-12 text-center md:hidden">
+            <div className="mt-6 text-center md:hidden">
               <Link href={findHref}>
                 <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-white">
                   {T ? T.viewAll : "View all listings"}
@@ -310,32 +314,34 @@ export default function Home() {
       <FadeInSection>
         <section className="py-8 md:py-12">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <div className="bg-primary/95 text-white rounded-3xl p-10 md:p-14 shadow-lg shadow-primary/5">
-              <div className="text-center mb-10 max-w-2xl mx-auto">
+            <div className="bg-primary/95 text-white rounded-3xl px-5 py-8 md:p-14 shadow-lg shadow-primary/5">
+              <div className="text-center mb-7 md:mb-10 max-w-2xl mx-auto">
                 <h2 className="text-2xl md:text-4xl font-serif font-bold mb-3 text-white">{T ? T.howTitle : "The right space for your business exists."}</h2>
                 <p className="text-white/60 text-base">
                   {T ? T.howSub : "We're here to make sure you find it fast."}
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-4 gap-4">
+              <div className="grid md:grid-cols-4 gap-3 md:gap-4">
                 {[
                   { icon: ClipboardList, title: "Understand", desc: "We start by understanding your business model, budget & what you actually need from a space." },
                   { icon: BarChart3, title: "Analyze", desc: "We survey the market, map competing supply & identify options that align with your office requirements." },
                   { icon: ShieldCheck, title: "Advise", desc: "We give you an objective view of your options, including the risks, the trade-offs & even what we'd do in your position." },
                   { icon: CheckCircle2, title: "Execute", desc: "We manage the transaction from offer to handover so nothing falls through the cracks." }
                 ].map((step, i) => (T ? { ...step, ...T.steps[i] } : step)).map((step, i) => (
-                  <div key={i} className="bg-white/[0.04] rounded-2xl p-6 hover:bg-white/[0.08] transition-all duration-300">
-                    <div className="w-10 h-10 bg-accent/15 rounded-full flex items-center justify-center mb-4 text-accent">
+                  <div key={i} className="flex gap-4 md:block bg-white/[0.04] rounded-2xl p-4 md:p-6 hover:bg-white/[0.08] transition-all duration-300">
+                    <div className="w-10 h-10 shrink-0 bg-accent/15 rounded-full flex items-center justify-center md:mb-4 text-accent">
                       <step.icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-lg font-bold mb-2 font-serif text-white">{step.title}</h3>
-                    <p className="text-white/60 text-sm leading-relaxed">{step.desc}</p>
+                    <div>
+                      <h3 className="text-lg font-bold mb-1 md:mb-2 font-serif text-white">{step.title}</h3>
+                      <p className="text-white/60 text-sm leading-relaxed">{step.desc}</p>
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-10 text-center">
+              <div className="mt-7 md:mt-10 text-center">
                 <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): how it works" : "Home: how it works" }} fallbackHref={L("/contact")}>
                   <span className="inline-flex items-center text-accent font-medium hover:text-white transition-colors">
                     {T ? T.howCta : "Tell us what you need — we'll handle the rest"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
@@ -418,10 +424,10 @@ export default function Home() {
       <FadeInSection>
         <section className="py-8 md:py-12">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <div className="bg-white rounded-3xl shadow-xl shadow-primary/5 border border-border/40 p-12 md:p-20 text-center">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">{T ? T.finalTitle : "Need personalized guidance?"}</h2>
-              <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-                {T ? T.finalText : "Our team is ready to listen to your requirements and offer tailored advice for your business. No pressure, just expert support."}
+            <div className="bg-white rounded-3xl shadow-xl shadow-primary/5 border border-border/40 px-6 py-10 md:p-20 text-center">
+              <h2 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-4 md:mb-6">{T ? T.finalTitle : "Need personalized guidance?"}</h2>
+              <p className="text-base md:text-lg text-muted-foreground mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed">
+                {T ? T.finalText : "Our team is ready to listen to your requirements and offer tailored advice for your business."}
               </p>
               <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): final call to action" : "Home: final call to action" }} fallbackHref={L("/contact")}>
                 <Button size="lg" className="bg-accent hover:bg-accent/90 text-white px-6 h-12 text-base md:px-10 md:h-14 md:text-lg font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105">

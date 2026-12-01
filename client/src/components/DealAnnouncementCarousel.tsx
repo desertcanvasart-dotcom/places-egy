@@ -81,7 +81,8 @@ export function DealAnnouncementCarousel({ lang = "en" }: { lang?: "en" | "ar" }
 
       {multiple && (
         <>
-          {/* Prev / next — pinned to the screen edges of the full-bleed strip. */}
+          {/* Prev / next: middle of the edges on desktop; on phones in the bottom
+              corners beside the dots, so they never cover the deal details (2 Dec). */}
           {/* Prev/next — 44×44 on mobile for reliable thumb-taps, 32×32
               on md+ where mouse click precision makes the smaller size
               fine. */}
@@ -89,7 +90,7 @@ export function DealAnnouncementCarousel({ lang = "en" }: { lang?: "en" | "ar" }
             type="button"
             onClick={() => go(index - 1)}
             aria-label={ar ? DEAL_AR.prev : "Previous deal"}
-            className="absolute start-2 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-full bg-[#ECE7D8]/10 text-[#ECE7D8] backdrop-blur-sm transition-colors hover:bg-[#ECE7D8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="absolute start-2 bottom-1 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-30 flex h-10 w-10 md:h-8 md:w-8 items-center justify-center rounded-full bg-[#ECE7D8]/10 text-[#ECE7D8] backdrop-blur-sm transition-colors hover:bg-[#ECE7D8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <ChevronLeft className="h-5 w-5 md:h-4 md:w-4 rtl:rotate-180" />
           </button>
@@ -97,7 +98,7 @@ export function DealAnnouncementCarousel({ lang = "en" }: { lang?: "en" | "ar" }
             type="button"
             onClick={() => go(index + 1)}
             aria-label={ar ? DEAL_AR.next : "Next deal"}
-            className="absolute end-2 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-full bg-[#ECE7D8]/10 text-[#ECE7D8] backdrop-blur-sm transition-colors hover:bg-[#ECE7D8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="absolute end-2 bottom-1 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-30 flex h-10 w-10 md:h-8 md:w-8 items-center justify-center rounded-full bg-[#ECE7D8]/10 text-[#ECE7D8] backdrop-blur-sm transition-colors hover:bg-[#ECE7D8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <ChevronRight className="h-5 w-5 md:h-4 md:w-4 rtl:rotate-180" />
           </button>
@@ -128,7 +129,7 @@ export function DealAnnouncementCarousel({ lang = "en" }: { lang?: "en" | "ar" }
               })}
             </div>
             {count > 5 && (
-              <span className="text-[10px] font-bold tabular-nums tracking-wide text-[#ECE7D8]/60">
+              <span dir="ltr" className="text-[10px] font-bold tabular-nums tracking-wide text-[#ECE7D8]/60">
                 {index + 1} / {count}
               </span>
             )}

@@ -19,7 +19,9 @@ export function CountUp({ end, duration = 2000, suffix = "" }: CountUpProps) {
           const startTime = performance.now();
           const animate = (now: number) => {
             const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
+            // The first frame's timestamp can be a little before startTime:
+            // without the floor the count briefly showed "-4+" (2 Dec).
+            const progress = Math.min(Math.max(elapsed / duration, 0), 1);
             // ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             setCount(Math.round(eased * end));
