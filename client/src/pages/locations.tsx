@@ -137,65 +137,70 @@ export default function Locations() {
         </div>
       </section>
 
-      {/* All locations (1 Dec): each district as one card, photo on one side
-          and its details beside it ("best for", "for investors" from the
-          area guide, link to the guide). Replaces photo-only cards plus a
-          separate comparison table. Two per row on desktop, stacked on phones. */}
-      <section className="py-10">
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="grid lg:grid-cols-2 gap-6">
-            {locations.map((loc) => {
-              const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
-              return (
+      {/* All locations (1 Dec, zigzag): one district per row, photo on one
+          side and its details on the other, swapping sides every row
+          (mirrors automatically in Arabic). Details come from each area
+          guide: headline figure, "best for", "for investors". */}
+      <section className="py-10 md:py-14">
+        <div className="container mx-auto px-6 md:px-10 space-y-10 md:space-y-16">
+          {locations.map((loc, i) => {
+            const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
+            const flip = i % 2 === 1;
+            return (
+              <article key={loc.slug} className="grid items-center gap-6 md:grid-cols-2 md:gap-12 lg:gap-16">
                 <a
-                  key={loc.slug}
                   href={L(`/locations/${loc.slug}`)}
-                  className="group grid grid-cols-1 sm:grid-cols-[2fr_3fr] overflow-hidden rounded-2xl border border-border/40 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className={`group relative block h-64 md:h-[22rem] overflow-hidden rounded-3xl ${flip ? "md:order-2" : ""}`}
+                  aria-label={loc.name}
                 >
-                  <div className="relative h-48 sm:h-auto sm:min-h-[15rem] overflow-hidden">
-                    <img
-                      src={loc.image}
-                      alt={loc.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/25 to-transparent" />
-                    <div className="absolute bottom-0 inset-x-0 p-5 flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-accent" aria-hidden />
-                      <h2 className="text-xl md:text-2xl font-serif font-bold text-white">{loc.name}</h2>
+                  <img
+                    src={loc.image}
+                    alt={loc.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-primary/50 via-transparent to-transparent" />
+                  {c && (
+                    <div className="absolute bottom-4 start-4 rounded-2xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur max-w-[85%]">
+                      <span className="block font-serif text-2xl font-bold text-accent leading-none" dir={/^[\d.,–-]+[+%]?$/.test(c.why.operators.stat) ? "ltr" : undefined}>
+                        {c.why.operators.stat}
+                      </span>
+                      <span className="mt-1 block text-xs text-primary/70 leading-snug">{c.why.operators.statLabel}</span>
                     </div>
-                  </div>
-                  <div className="flex flex-col justify-center gap-3.5 p-5 md:p-6">
-                    {c && (
-                      <div className="flex items-baseline gap-3 border-b border-border/50 pb-3">
-                        <span className="shrink-0 font-serif text-3xl font-bold text-accent leading-none" dir={/^[\d.,–-]+[+%]?$/.test(c.why.operators.stat) ? "ltr" : undefined}>{c.why.operators.stat}</span>
-                        <span className="text-xs text-primary/60 leading-snug">{c.why.operators.statLabel}</span>
-                      </div>
-                    )}
-                    {c ? (
-                      <dl className="space-y-2.5 text-sm">
-                        <div>
-                          <dt className="text-xs font-semibold text-accent">{A ? "مناسبة لـ" : "Best for"}</dt>
-                          <dd className="mt-0.5 text-primary/80 leading-snug">{c.why.operators.headline}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-xs font-semibold text-accent">{A ? "للمستثمرين" : "For investors"}</dt>
-                          <dd className="mt-0.5 text-primary/80 leading-snug">{c.why.investors.headline}</dd>
-                        </div>
-                      </dl>
-                    ) : (
-                      <p className="text-sm text-primary/80 leading-relaxed">{loc.desc}</p>
-                    )}
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-accent transition-colors">
-                      {A ? `دليل ${loc.name}` : `${loc.name} area guide`}
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
-                    </span>
-                  </div>
+                  )}
                 </a>
-              );
-            })}
-          </div>
+
+                <div className={flip ? "md:order-1" : ""}>
+                  <span className="text-xs font-bold text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="mt-2 flex items-center gap-2 text-3xl md:text-4xl font-serif font-bold text-primary">
+                    <MapPin className="h-6 w-6 text-accent shrink-0" aria-hidden />
+                    {loc.name}
+                  </h2>
+                  <p className="mt-3 text-muted-foreground leading-relaxed max-w-lg">{loc.desc}</p>
+                  {c && (
+                    <dl className="mt-6 grid gap-4 sm:grid-cols-2 border-t border-border/60 pt-5">
+                      <div>
+                        <dt className="text-xs font-semibold text-accent">{A ? "مناسبة لـ" : "Best for"}</dt>
+                        <dd className="mt-1 text-sm text-primary/85 leading-snug">{c.why.operators.headline}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-accent">{A ? "للمستثمرين" : "For investors"}</dt>
+                        <dd className="mt-1 text-sm text-primary/85 leading-snug">{c.why.investors.headline}</dd>
+                      </div>
+                    </dl>
+                  )}
+                  <a
+                    href={L(`/locations/${loc.slug}`)}
+                    className="group mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-accent"
+                  >
+                    {A ? `دليل ${loc.name}` : `Explore ${loc.name}`}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
