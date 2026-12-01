@@ -195,16 +195,16 @@ const INDEX_ROUTES: RouteMeta[] = [
   },
   {
     route: "/admin/business-building",
-    title: "Business Buildings in Egypt — Office Towers | PLACES",
+    title: "Business Buildings in Egypt — Rent & Buy Offices | PLACES",
     description:
-      "Standalone corporate towers with premium addresses and turnkey office floors across Cairo — New Cairo, Sheikh Zayed, 6th October, Downtown. Available for rent or purchase, verified by PLACES.",
+      "Business buildings in Egypt are standalone office towers with premium addresses. Rent or buy office floors in New Cairo, Sheikh Zayed, 6th October and Downtown.",
     url: `${SITE}/admin/business-building`,
   },
   {
     route: "/admin/business-park",
-    title: "Business Parks in Egypt — Corporate Campuses | PLACES",
+    title: "Business Parks in Egypt — Rent & Buy Offices | PLACES",
     description:
-      "Integrated corporate communities across Cairo — campus-scale plots, parking, shared amenities. Rent or buy admin office units in Egypt's most established business parks.",
+      "Business parks in Egypt are campus-style office communities with parking and shared amenities. Rent or buy offices in Cairo's established business parks.",
     url: `${SITE}/admin/business-park`,
   },
   {
@@ -240,7 +240,7 @@ const INDEX_ROUTES: RouteMeta[] = [
   },
   {
     route: "/projects",
-    title: "Office Projects in Cairo — Business Parks & Towers | PLACES",
+    title: "Office Projects in Cairo — All Developments | PLACES",
     description:
       "Browse every office project PLACES brokers across Cairo — business parks, corporate towers, and mixed-use developments. Find the right project for your company.",
     url: `${SITE}/projects`,

@@ -19,7 +19,7 @@ const WHY_AR = {
   eyebrow: "عن PLACES",
   h1: "لماذا PLACES",
   about: [
-    "في PLACES نقدم حلولًا عقارية متخصصة بخبرة عميقة في قطاع واحد: المكاتب الإدارية، بيعًا وإيجارًا واستشارة.",
+    "PLACES شركة وساطة عقارية (بروكر) بخبرة عميقة في قطاع واحد: المكاتب الإدارية، بيعًا وإيجارًا واستشارة.",
     "ومن خلال معرفتنا القوية بالسوق وعلاقاتنا الواسعة في القطاع، نساعد المطورين والملاك والمستثمرين والمستأجرين على اتخاذ قرارات واثقة والحصول على أفضل الفرص المتاحة.",
   ],
   focusEyebrow: "تخصصنا",
@@ -74,7 +74,7 @@ const WHY_AR = {
 };
 
 const ABOUT_EN = [
-  "At PLACES, we provide specialized real estate solutions with deep expertise in one focused sector: administrative office real estate — including sales, leasing, and consultancy.",
+  "PLACES is a commercial real estate brokerage with deep expertise in one focused sector: administrative office real estate — including sales, leasing, and consultancy.",
   "Through strong market knowledge and extensive industry relationships, we help developers, property owners, investors, and tenants make confident decisions and secure the best available opportunities.",
 ];
 const WHO_EN = ["Developers", "Property owners", "Investors", "Tenants"];

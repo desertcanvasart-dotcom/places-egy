@@ -53,6 +53,8 @@ const SERVICE_LINKS = [
 const LOCATIONS = Object.values(LOCATION_CONTENT);
 import { arabicSkipNav, esc, injectBody, injectJsonLd, injectMeta, prerenderInner, type PageMeta } from "./html";
 import { arabicListingPath, getInventory, hasArabic, type SeoListing } from "./data";
+import { DEVELOPER_DISPLAY_NAMES, PROJECTS } from "../../client/src/lib/projects";
+import { developerNameAr } from "../../client/src/lib/developers-ar";
 
 export const SITE = "https://places-egy.com";
 export const PAGE_SIZE = 48;
@@ -514,7 +516,7 @@ export async function renderLocationAr(slug: string): Promise<string | null> {
   const live = hasArabicTwin(`/locations/${slug}`);
   let html = injectMeta(
     shell(),
-    { title: `مكاتب إدارية في ${place} | المشروعات والأسعار | PLACES`, description: a.subtitle, url: `${SITE}${path}`, image: `${SITE}${loc.heroImage}`, ...(live ? {} : { robots: "noindex, follow" }) },
+    { title: `دليل ${place} للشركات، المشروعات والأسعار | PLACES`, description: a.subtitle, url: `${SITE}${path}`, image: `${SITE}${loc.heroImage}`, ...(live ? {} : { robots: "noindex, follow" }) },
     { lang: "ar" },
   );
   html = arabicSkipNav(html);
@@ -563,7 +565,7 @@ export async function renderDeveloperAr(slug: string): Promise<string | null> {
   const intro = prerenderInner(base) ?? "";
   let units = `<h2>${esc(inv.count ? `مكاتب ${inv.name} المتاحة` : `مكاتب ${inv.name}`)}</h2><p>${esc(inv.summary)}</p>`;
   if (rows.length) {
-    units += `<ul>${rows.slice(0, 48).map((l) => `<li><a href="${l.path}">${esc(arabicListingTitle(l))}</a></li>`).join("")}</ul>`;
+    units += `<ul>${rows.slice(0, 48).map((l) => `<li><a href="${esc(hasArabic(l) && arabicListingsLive() ? arabicListingPath(l) : l.path)}">${esc(listingTitleAr(l))}</a></li>`).join("")}</ul>`;
     if (inv.landingLinks.length) units += `<ul>${inv.landingLinks.map((l) => `<li><a href="${ar(l.path)}">${esc(l.heading)}</a></li>`).join("")}</ul>`;
   } else {
     units +=
@@ -574,8 +576,26 @@ export async function renderDeveloperAr(slug: string): Promise<string | null> {
   }
   const ownFaq = DEVELOPERS_WITH_OWN_FAQ.has(slug);
   const faqs = ownFaq ? "" : `<h2>${esc(`أسئلة شائعة عن ${inv.name}`)}</h2>` + inv.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("");
-  const html = injectBody(base, intro + units + faqs, "ar");
+  const related = relatedDevelopers(slug);
+  const relatedHtml = related.length
+    ? `<h2>مطورون آخرون لديهم مكاتب في المناطق نفسها</h2><ul>${related.map((d) => `<li><a href="${ar(`/developers/${d}`)}">${esc(developerNameAr(d, DEVELOPER_DISPLAY_NAMES[d] ?? d))}</a></li>`).join("")}</ul>`
+    : "";
+  const html = injectBody(base, intro + units + faqs + relatedHtml, "ar");
   return ownFaq ? html : injectJsonLd(html, faqSchema(inv.faqs));
+}
+
+// Related developers (1 Dec): up to 6 developers with projects in the same
+// areas, so every developer page links to others in the HTML crawlers read
+// (several had a single link pointing to them).
+function relatedDevelopers(slug: string, limit = 6): string[] {
+  const areaOf = (loc: string) => loc.split("·")[0].trim();
+  const mine = new Set(PROJECTS.filter((p) => p.developer === slug).map((p) => areaOf(p.location)));
+  const score = new Map<string, number>();
+  for (const p of PROJECTS) {
+    if (p.developer === slug || !builtFile(`developers/${p.developer}.html`)) continue;
+    score.set(p.developer, (score.get(p.developer) ?? 0) + (mine.has(areaOf(p.location)) ? 2 : 0) + 0.01);
+  }
+  return Array.from(score.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit).map(([d]) => d);
 }
 
 export async function renderDeveloper(slug: string): Promise<string | null> {
@@ -605,7 +625,11 @@ export async function renderDeveloper(slug: string): Promise<string | null> {
   const faqs = ownFaq
     ? ""
     : `<h2>${esc(inv.name)} FAQs</h2>` + inv.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("");
-  const html = injectBody(base, intro + units + faqs + locationNav());
+  const related = relatedDevelopers(slug);
+  const relatedHtml = related.length
+    ? `<h2>Other developers with offices in the same areas</h2><ul>${related.map((d) => `<li><a href="/developers/${d}">${esc(DEVELOPER_DISPLAY_NAMES[d] ?? d)}</a></li>`).join("")}</ul>`
+    : "";
+  const html = injectBody(base, intro + units + faqs + relatedHtml + locationNav());
   return ownFaq ? html : injectJsonLd(html, faqSchema(inv.faqs));
 }
 
@@ -741,7 +765,7 @@ export function listingLinksAr(rows: SeoListing[]): string {
 }
 
 const LISTINGS_INDEX_AR = {
-  h1: "المكاتب الإدارية للإيجار والبيع في مصر",
+  h1: "كل المكاتب الإدارية المتاحة في مصر",
   description:
     "تصفح المكاتب الإدارية للإيجار والبيع في التجمع الخامس والشيخ زايد و6 أكتوبر والمعادي ووسط البلد وشيراتون، مع السعر والمساحة والتشطيب لكل مكتب.",
 };

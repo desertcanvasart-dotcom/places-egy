@@ -36,7 +36,7 @@ export const UI = {
       primary: { title: "Primary", tagline: "Off-plan direct from developers" },
     },
     footer: {
-      tagline: "Egypt's specialized partner for administrative office real estate. Buy, lease, or resell offices throughout Egypt with confidence.",
+      tagline: "Egypt's specialist office real estate brokerage. Buy, lease or resell administrative offices across Egypt with confidence.",
       browse: "Browse",
       allListings: "All listings",
       adminOffices: "Admin offices",
@@ -98,7 +98,7 @@ export const UI = {
       primary: { title: "من المطور", tagline: "وحدات جديدة مباشرة من المطور" },
     },
     footer: {
-      tagline: "PLACES شريكك المتخصص في المكاتب الإدارية في مصر، لشراء المكاتب واستئجارها وإعادة بيعها بثقة.",
+      tagline: "PLACES وسيط عقاري (بروكر) متخصص في المكاتب الإدارية في مصر، لشراء المكاتب واستئجارها وإعادة بيعها بثقة.",
       browse: "تصفح",
       allListings: "كل المكاتب المتاحة",
       adminOffices: "المكاتب الإدارية",

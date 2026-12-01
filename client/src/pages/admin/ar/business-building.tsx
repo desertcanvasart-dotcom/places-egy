@@ -111,7 +111,7 @@ export default function BusinessBuildingAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            مكاتب للإيجار والبيع في مبانٍ إدارية بالقاهرة
+            المباني الإدارية في القاهرة
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-2xl">
             مبانٍ إدارية مستقلة في أبرز مناطق الأعمال بالقاهرة، مصممة للمقرات الرئيسية والمكاتب الإقليمية ومكاتب المحاماة، ولكل شركة يُعد عنوانها جزءًا من صورتها أمام عملائها.

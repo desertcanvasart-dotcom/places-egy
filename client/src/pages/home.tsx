@@ -69,9 +69,9 @@ export default function Home() {
     T
       ? { title: T.title, description: T.description, url: "https://places-egy.com/ar" }
       : {
-          title: "PLACES | Office Real Estate Advisors in Cairo, Egypt",
+          title: "PLACES | Office Real Estate Broker in Cairo, Egypt",
           description:
-            "Buy, lease, or resell administrative offices across Cairo's top districts — New Cairo, Sheikh Zayed, 6th October, Downtown, Sheraton, and Maadi. Verified listings from trusted developers.",
+            "PLACES is an office real estate broker in Egypt. Rent, buy or resell administrative offices in New Cairo, Sheikh Zayed, 6th October, Downtown and Maadi.",
           url: "https://places-egy.com/",
         },
   );
@@ -134,7 +134,7 @@ export default function Home() {
             <p className="text-base md:text-xl text-white mb-6 md:mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
               <span className="sm:hidden">{T ? T.subShort : "Cairo offices, real advice, no pressure."}</span>
               <span className="hidden sm:inline">
-                {T ? T.subLong : "Browse offices across Egypt's top business districts and get expert market guidance before you commit to anything."}
+                {T ? T.subLong : "Browse offices across Egypt's top business districts with a specialist office real estate broker on your side."}
               </span>
             </p>
 

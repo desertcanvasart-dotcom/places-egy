@@ -76,7 +76,7 @@ export default function ProjectsPage() {
   const A = isAr ? PROJECTS_AR : null;
   const base = isAr ? "/ar/projects" : "/projects";
   useDocumentMeta({
-    title: A ? A.title : "Office Projects in Cairo — Business Parks & Towers | PLACES",
+    title: A ? A.title : "Office Projects in Cairo — All Developments | PLACES",
     description: A
       ? A.description
       : "Explore administrative office projects across Cairo: business parks, standalone office buildings and mixed-use developments, each with its developer and location. Curated by PLACES.",

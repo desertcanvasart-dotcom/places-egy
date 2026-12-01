@@ -63,7 +63,7 @@ const LOC_AR = {
   lookingTitle: (n: string) => `تبحث عن مكتب في ${n}؟`,
   lookingText: "نعرف هذا السوق جيدًا. تحدث مع أحد مستشاري PLACES قبل أن تتخذ قرارك.",
   speak: "تحدث مع مستشار من PLACES",
-  title: (n: string) => `مكاتب إدارية في ${n} | المشروعات والأسعار | PLACES`,
+  title: (n: string) => `دليل ${n} للشركات، المشروعات والأسعار | PLACES`,
 };
 /** Arabic page for an office type, once it exists. */
 const OFFICE_TYPE_PAGES = new Set(["business-park", "business-building", "mixed-use"]);

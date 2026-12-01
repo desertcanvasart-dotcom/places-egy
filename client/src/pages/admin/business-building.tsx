@@ -81,7 +81,7 @@ export default function BusinessBuilding() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            Office Space for Rent and Sale in Egypt's Business Buildings
+            Business Buildings in Egypt
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-2xl">
             Standalone administrative buildings in Cairo's main business districts. Built for HQs, regional offices, law firms, and any company where the address is part of the pitch.

@@ -32,8 +32,8 @@ export function budgetShortAr(value: number, currency: "EGP" | "USD"): string {
 export const LISTINGS_AR = {
   metaTitle: (page: number) =>
     page > 1
-      ? `المكاتب الإدارية للإيجار والبيع في مصر — صفحة ${page} | PLACES`
-      : "المكاتب الإدارية للإيجار والبيع في مصر | PLACES",
+      ? `كل المكاتب الإدارية المتاحة في مصر — صفحة ${page} | PLACES`
+      : "كل المكاتب الإدارية المتاحة في مصر | PLACES",
   metaDescription:
     "تصفح المكاتب الإدارية المتاحة للإيجار والبيع في التجمع الخامس، الشيخ زايد، 6 أكتوبر، المعادي، وسط البلد وشيراتون، وقارن المساحات والأسعار مع فريق PLACES.",
   breadcrumbHome: "الرئيسية",

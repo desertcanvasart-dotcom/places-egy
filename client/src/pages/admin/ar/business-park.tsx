@@ -112,7 +112,7 @@ export default function BusinessParkAr() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            مكاتب إدارية للإيجار والبيع في بيزنس بارك بالقاهرة
+            مشروعات البيزنس بارك في القاهرة
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-2xl">
             مجمعات مكتبية متكاملة مصممة لاستيعاب أعداد كبيرة من الموظفين، مع مواقف السيارات والمرونة التي تحتاجها الشركات النامية فعلًا. إيجار أقل من المباني الإدارية المستقلة، ومساحات أكبر، وخدمات متكاملة داخل الموقع.

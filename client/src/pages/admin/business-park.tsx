@@ -81,7 +81,7 @@ export default function BusinessPark() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight max-w-3xl">
-            Office Spaces for Rent and Sale in Cairo's Business Parks
+            Business Parks in Egypt
           </h1>
           <p className="text-base md:text-lg text-white/90 font-medium mb-8 max-w-2xl">
             Campus-style office developments built for headcount, parking, and the kind of flexibility growing companies actually need. Lower rent than standalone business buildings, more space, and proper amenities on site.

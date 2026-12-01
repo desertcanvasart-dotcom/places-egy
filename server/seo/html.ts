@@ -14,6 +14,7 @@ export interface PageMeta {
 }
 
 import { localHref } from "../../client/src/lib/i18n";
+import { clampDescription } from "../../client/src/lib/meta-text";
 
 export function attr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -34,7 +35,8 @@ export function injectMeta(
 ): string {
   let html = shell;
   const t = attr(meta.title);
-  const d = attr(meta.description);
+  // Snippet length rule: ≤160 characters, cut at a sentence/comma (meta-text.ts).
+  const d = attr(clampDescription(meta.description));
 
   html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${t}</title>`);
   html = swap(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${d}" />`);
@@ -100,6 +102,9 @@ export function arabicSkipNav(html: string): string {
     [localHref("/locations", "ar"), "المناطق"],
     [localHref("/services", "ar"), "الخدمات"],
     ["/ar/blog", "المدونة"],
+    [localHref("/guides", "ar"), "أدلة المكاتب الإدارية"],
+    [localHref("/resources/market-report", "ar"), "تقرير سوق المكاتب"],
+    [localHref("/why-places", "ar"), "لماذا PLACES، وسيط عقاري متخصص"],
     [localHref("/contact", "ar"), "تواصل معنا"],
   ];
   const nav =
