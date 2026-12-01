@@ -98,9 +98,9 @@ export function ServiceHero({
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">{intro}</p>
           {/* data-cta-row: the phone bottom bar hides while these buttons are on screen. */}
-          <div data-cta-row className="mt-9 flex flex-wrap items-center gap-3">
+          <div data-cta-row className="mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <PrimaryAction primary={primary}>
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-semibold px-7 h-13 text-base shadow-[0_10px_30px_-10px_rgba(232,64,74,0.6)] transition-transform hover:-translate-y-0.5">
+              <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white font-semibold px-7 h-13 text-base shadow-[0_10px_30px_-10px_rgba(232,64,74,0.6)] transition-transform hover:-translate-y-0.5">
                 {primary.label} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
               </Button>
             </PrimaryAction>
@@ -108,7 +108,7 @@ export function ServiceHero({
               asChild
               size="lg"
               variant="outline"
-              className="bg-white text-primary border-primary/20 hover:border-primary/50 font-semibold px-7 h-13 text-base transition-transform hover:-translate-y-0.5"
+              className="w-full sm:w-auto bg-white text-primary border-primary/20 hover:border-primary/50 font-semibold px-7 h-13 text-base transition-transform hover:-translate-y-0.5"
             >
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="w-4 h-4" /> {isAr ? "راسلنا على واتساب" : "WhatsApp us"}
@@ -313,7 +313,26 @@ export function LinkGrid({ items }: { items: { href: string; title: string; desc
   );
 }
 
-/** FAQs beside a sticky "talk to an advisor" panel. */
+/** Dark "question not here? talk to an advisor" card. */
+function AdvisorPanel({ className = "" }: { className?: string }) {
+  const { isAr } = useLang();
+  return (
+    <div className={`rounded-2xl bg-primary text-white p-7 ${className}`}>
+      <p className="text-lg font-serif font-bold">{isAr ? "لديك سؤال غير موجود هنا؟" : "Have a question that isn't here?"}</p>
+      <p className="mt-2 text-sm text-white/75 leading-relaxed">{isAr ? "تحدث مع أحد مستشارينا وسنرد عليك." : "Talk to an advisor. We'll answer it, no commitment."}</p>
+      <div className="mt-5 flex flex-col gap-2">
+        <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-accent transition-colors">
+          <Phone className="w-4 h-4" /> <span dir="ltr">{PHONE_DISPLAY}</span>
+        </a>
+        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-accent transition-colors">
+          <MessageCircle className="w-4 h-4" /> {isAr ? "واتساب" : "WhatsApp"}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/** FAQs beside a sticky "talk to an advisor" panel (after the questions on phones). */
 export function FaqWithAdvisor({
   title,
   faqs,
@@ -323,27 +342,18 @@ export function FaqWithAdvisor({
   faqs: { question: string; answer: string }[];
   footer?: ReactNode;
 }) {
-  const { isAr } = useLang();
   return (
-    <div className="grid lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-16 items-start">
+    <div className="grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-16 items-start">
       <div className="lg:sticky lg:top-28">
         <h2 className="text-3xl md:text-[2.75rem] font-serif font-bold text-primary leading-[1.1] tracking-[-0.02em] text-balance">{title}</h2>
-        <div className="mt-8 rounded-2xl bg-primary text-white p-7">
-          <p className="text-lg font-serif font-bold">{isAr ? "لديك سؤال غير موجود هنا؟" : "Have a question that isn't here?"}</p>
-          <p className="mt-2 text-sm text-white/75 leading-relaxed">{isAr ? "تحدث مع أحد مستشارينا وسنرد عليك." : "Talk to an advisor. We'll answer it, no commitment."}</p>
-          <div className="mt-5 flex flex-col gap-2">
-            <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-accent transition-colors">
-              <Phone className="w-4 h-4" /> <span dir="ltr">{PHONE_DISPLAY}</span>
-            </a>
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-accent transition-colors">
-              <MessageCircle className="w-4 h-4" /> {isAr ? "واتساب" : "WhatsApp"}
-            </a>
-          </div>
-        </div>
+        {/* Desktop: the panel sits under the heading, beside the questions. */}
+        <AdvisorPanel className="hidden lg:block mt-8" />
       </div>
       <div>
         <FaqAccordionList faqs={faqs} />
         {footer && <p className="mt-6 text-sm text-muted-foreground">{footer}</p>}
+        {/* Phones: the questions come first, then the "ask us" panel. */}
+        <AdvisorPanel className="lg:hidden mt-8" />
       </div>
     </div>
   );
@@ -371,9 +381,9 @@ export function CtaBand({ title, text, primary }: { title: string; text: string;
           <h2 className="text-3xl md:text-[2.75rem] font-serif font-bold leading-[1.1] tracking-[-0.02em] text-balance text-white">{title}</h2>
           <p className="mt-4 text-lg text-white/75">{text}</p>
         </div>
-        <div data-cta-row className="flex flex-wrap gap-3 shrink-0">
+        <div data-cta-row className="grid gap-3 sm:flex sm:flex-wrap shrink-0">
           <PrimaryAction primary={primary}>
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-semibold px-7 h-13 text-base">
+            <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white font-semibold px-7 h-13 text-base">
               {primary.label} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
             </Button>
           </PrimaryAction>
@@ -381,7 +391,7 @@ export function CtaBand({ title, text, primary }: { title: string; text: string;
             asChild
             size="lg"
             variant="outline"
-            className="bg-transparent text-white border-white/30 hover:border-white/70 font-semibold px-7 h-13 text-base"
+            className="w-full sm:w-auto bg-transparent text-white border-white/30 hover:border-white/70 font-semibold px-7 h-13 text-base"
           >
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="w-4 h-4" /> {isAr ? "واتساب" : "WhatsApp"}
