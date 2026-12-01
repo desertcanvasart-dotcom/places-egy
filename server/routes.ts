@@ -1,4 +1,5 @@
 import { invalidateInventory } from "./seo/data";
+import { registerWpImageRoute, siteImageUrlsInJson } from "./wp-images";
 import { healthHandler } from "./health";
 import { blockingProblems, touchesCheckedFields } from "./listing-gate";
 import { syncListingToHotdesk, hotdeskMode, isHotdeskEligible, toHotdeskListing, hotdeskWarnings, type ListingRow } from "./hotdesk";
@@ -108,7 +109,8 @@ async function proxyToWp(path: string, res: Response) {
     res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
 
     const data = await wpRes.json();
-    return res.json(data);
+    // Blog image URLs point at places-egy.com/wp-img/ (see server/wp-images.ts).
+    return res.json(siteImageUrlsInJson(data));
   } catch (err) {
     console.error("[blog] WP proxy error:", err);
     return res.status(502).json({ error: "Failed to reach WordPress" });
@@ -132,6 +134,7 @@ export async function registerRoutes(
   app: Express,
 ): Promise<Server> {
   registerProjectCoordsRoutes(app);
+  registerWpImageRoute(app);
 
   // GET /img/<supabase-key> — public image proxy that serves listings-
   // images from the sending domain (places-egy.com) instead of the raw

@@ -4,6 +4,7 @@
 // immediately instead of after the next deploy.
 import { arabicSkipNav, attr, esc, injectBody, injectJsonLd, injectMeta } from "./html";
 import { isRedirectedPath } from "../redirects";
+import { siteImageUrl, siteImageUrls } from "../wp-images";
 
 const SITE = "https://places-egy.com";
 const CMS = "https://cms.places-egy.com";
@@ -125,11 +126,11 @@ export async function collectBlogPosts(
         title: decodeEntitiesServer(seoTitle),
         description: decodeEntitiesServer(seoDescription),
         publishedAt: p.date,
-        featuredImage: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url ?? null,
+        featuredImage: siteImageUrl(p._embedded?.["wp:featuredmedia"]?.[0]?.source_url),
         otherLangSlug: otherId ? otherSlugMap.get(otherId) ?? null : null,
         heading: decodeEntitiesServer(p.title.rendered),
         excerpt: decodeEntitiesServer(p.excerpt.rendered.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim()),
-        bodyHtml: sanitizeWpHtml(p.content?.rendered ?? ""),
+        bodyHtml: siteImageUrls(sanitizeWpHtml(p.content?.rendered ?? "")),
       };
     });
   } catch (err) {
