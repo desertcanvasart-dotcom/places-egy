@@ -11,6 +11,7 @@ import type { Express, Request, Response } from "express";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as NodeReadableStream } from "node:stream/web";
+import sharp from "sharp";
 
 const CMS_UPLOADS = "https://cms.places-egy.com/wp-content/uploads/";
 const SITE_UPLOADS = "https://places-egy.com/wp-img/";
@@ -26,6 +27,46 @@ const IMAGE_TYPES: Record<string, string> = {
   avif: "image/avif",
   svg: "image/svg+xml",
 };
+
+// Photos uploaded to WordPress are often far bigger than any screen needs (a
+// 1.8 MB PNG featured image, 2 Dec). Raster images over SHRINK_OVER bytes are
+// resized to at most MAX_WIDTH px wide: opaque ones re-encoded as JPEG, ones
+// with transparency kept as (palette) PNG. Anything that fails, or comes out
+// no smaller, is sent as the original bytes. Cloudflare caches the result.
+const SHRINK_TYPES = new Set(["jpg", "jpeg", "png", "webp"]);
+const SHRINK_OVER = 250 * 1024;
+const MAX_WIDTH = 1600;
+const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
+// Small in-process cache so repeat requests (before Cloudflare has a copy)
+// don't resize the same file again. ~40 entries of ≤300 KB each.
+const shrunk = new Map<string, { body: Buffer; type: string }>();
+const SHRUNK_MAX = 40;
+
+async function shrinkImage(input: Buffer): Promise<{ body: Buffer; type: string } | null> {
+  try {
+    const img = sharp(input, { failOn: "none" }).rotate();
+    // Many PNGs carry an alpha channel without using it: only real
+    // transparency keeps the PNG format.
+    const { isOpaque } = await sharp(input, { failOn: "none" }).stats();
+    const resized = img.resize({ width: MAX_WIDTH, withoutEnlargement: true });
+    const out = !isOpaque
+      ? { body: await resized.png({ palette: true, quality: 85, compressionLevel: 9 }).toBuffer(), type: "image/png" }
+      : { body: await resized.jpeg({ quality: 80, mozjpeg: true }).toBuffer(), type: "image/jpeg" };
+    return out.body.length < input.length ? out : null;
+  } catch (err) {
+    console.warn("[wp-img] resize failed:", (err as Error)?.message ?? err);
+    return null;
+  }
+}
+
+function sendImage(res: Response, body: Buffer, type: string, ext: string): void {
+  res.setHeader("Content-Type", type);
+  res.setHeader("Content-Length", String(body.length));
+  res.setHeader("Cache-Control", "public, max-age=2592000");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (ext === "svg") res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'");
+  res.end(body);
+}
 
 /** Points every WordPress uploads URL in a string at places-egy.com/wp-img/. */
 export function siteImageUrls(text: string): string {
@@ -57,6 +98,9 @@ export function registerWpImageRoute(app: Express): void {
     const type = IMAGE_TYPES[ext];
     if (!type) return res.status(400).send("Unsupported extension");
 
+    const cached = shrunk.get(path);
+    if (cached) return sendImage(res, cached.body, cached.type, ext);
+
     // Time limit applies to WordPress answering, not to the download: some
     // featured images are ~2 MB PNGs, so the body is streamed through as it
     // arrives instead of being buffered.
@@ -71,6 +115,21 @@ export function registerWpImageRoute(app: Express): void {
       clearTimeout(headerTimer);
       if (!upstream.ok || !upstream.body) {
         return res.status(upstream.status === 404 ? 404 : 502).send("Image not available");
+      }
+
+      // Big photos: download whole, resize, send the smaller copy.
+      const length0 = Number(upstream.headers.get("content-length") ?? "0");
+      if (SHRINK_TYPES.has(ext) && (length0 === 0 || (length0 > SHRINK_OVER && length0 <= MAX_SOURCE_BYTES))) {
+        const original = Buffer.from(await upstream.arrayBuffer());
+        if (original.length > SHRINK_OVER && original.length <= MAX_SOURCE_BYTES) {
+          const small = await shrinkImage(original);
+          if (small) {
+            if (shrunk.size >= SHRUNK_MAX) shrunk.delete(shrunk.keys().next().value as string);
+            shrunk.set(path, small);
+            return sendImage(res, small.body, small.type, ext);
+          }
+        }
+        return sendImage(res, original, type, ext);
       }
       res.setHeader("Content-Type", type);
       const length = upstream.headers.get("content-length");
