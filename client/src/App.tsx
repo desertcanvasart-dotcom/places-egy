@@ -36,12 +36,14 @@ const GuideHowToRentPage = lazy(() => import("@/pages/guides/how-to-rent-office-
 const GuideBuyVsRentPage = lazy(() => import("@/pages/guides/buy-vs-rent-office-cairo"));
 const GuideSizePage = lazy(() => import("@/pages/guides/office-size-guide"));
 const GuideFitOutPage = lazy(() => import("@/pages/guides/office-fit-out-costs-cairo"));
+const GuideBrokerPage = lazy(() => import("@/pages/guides/how-to-choose-office-broker-egypt"));
 // Arabic guides (29 Nov): same layout, translated bodies.
 const GuideRentalPricesPageAr = lazy(() => import("@/pages/guides/ar/office-rental-prices-cairo-2026"));
 const GuideHowToRentPageAr = lazy(() => import("@/pages/guides/ar/how-to-rent-office-cairo"));
 const GuideBuyVsRentPageAr = lazy(() => import("@/pages/guides/ar/buy-vs-rent-office-cairo"));
 const GuideSizePageAr = lazy(() => import("@/pages/guides/ar/office-size-guide"));
 const GuideFitOutPageAr = lazy(() => import("@/pages/guides/ar/office-fit-out-costs-cairo"));
+const GuideBrokerPageAr = lazy(() => import("@/pages/guides/ar/how-to-choose-office-broker-egypt"));
 const SavedListingsPage = lazy(() => import("@/pages/saved"));
 const PrivacyPolicyAr = lazy(() => import("@/pages/privacy-policy-ar"));
 const TermsOfServiceAr = lazy(() => import("@/pages/terms-of-service-ar"));
@@ -340,6 +342,7 @@ function Router() {
       <Route path="/guides/buy-vs-rent-office-cairo" component={GuideBuyVsRentPage} />
       <Route path="/guides/office-size-guide" component={GuideSizePage} />
       <Route path="/guides/office-fit-out-costs-cairo" component={GuideFitOutPage} />
+      <Route path="/guides/how-to-choose-office-broker-egypt" component={GuideBrokerPage} />
       <Route path="/guides" component={GuidesIndexPage} />
       <Route path="/saved" component={SavedListingsPage} />
       <Route path="/blog">{() => <BlogIndexPage />}</Route>
@@ -456,6 +459,7 @@ function Router() {
       <Route path="/ar/guides/buy-vs-rent-office-cairo" component={GuideBuyVsRentPageAr} />
       <Route path="/ar/guides/office-size-guide" component={GuideSizePageAr} />
       <Route path="/ar/guides/office-fit-out-costs-cairo" component={GuideFitOutPageAr} />
+      <Route path="/ar/guides/how-to-choose-office-broker-egypt" component={GuideBrokerPageAr} />
       <Route path="/ar/rent" component={DealHubPage} />
       <Route path="/ar/buy" component={DealHubPage} />
       <Route path="/ar/income-property" component={DealHubPage} />

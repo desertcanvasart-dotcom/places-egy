@@ -10,6 +10,8 @@ import { useDocumentMeta } from "@/lib/use-document-meta";
 import { useLang } from "@/lib/ui-text";
 import { areaAr } from "@/lib/listing-text-ar";
 import { AR_PAGE_META } from "@/lib/page-meta";
+import { LOCATION_CONTENT } from "@/lib/location-content";
+import { LOCATION_CONTENT_AR } from "@/lib/location-content-ar";
 
 // Arabic twin /ar/locations (29 Nov).
 const DESC_AR: Record<string, string> = {
@@ -163,6 +165,59 @@ export default function Locations() {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Compare the districts (1 Dec): one table built from each area guide's
+          "who it suits" and "for investors" lines, so the hub answers "which
+          district?" on its own (it was a thin list of cards). */}
+      <section className="pb-4 pt-6">
+        <div className="container mx-auto px-6 md:px-10">
+          <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-3">
+            {A ? "مقارنة بين مناطق الأعمال في القاهرة" : "Compare Cairo's business districts"}
+          </h2>
+          <p className="text-muted-foreground max-w-3xl mb-6 leading-relaxed">
+            {A
+              ? "لكل منطقة طابعها، فالتجمع الخامس هو أنشط سوق للمكاتب، والشيخ زايد و6 أكتوبر تقدمان مساحات أوسع غرب القاهرة، ووسط البلد وشيراتون والمعادي عناوين راسخة. ابدأ بالمنطقة التي يسكن فيها فريقك ويصل إليها عملاؤك بسهولة، ثم قارن الأسعار."
+              : "Each district has its own character. New Cairo is the most active office market, Sheikh Zayed and 6th October offer larger floors in west Cairo, and Downtown, Sheraton and Maadi are established addresses. Start with where your team lives and your clients can reach, then compare prices."}
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-border/50 bg-white">
+            <table className="w-full text-sm text-start">
+              <thead className="bg-secondary/40 text-primary">
+                <tr>
+                  <th className="px-4 py-3 text-start font-semibold">{A ? "المنطقة" : "District"}</th>
+                  <th className="px-4 py-3 text-start font-semibold">{A ? "لمن تناسب" : "Who it suits"}</th>
+                  <th className="px-4 py-3 text-start font-semibold">{A ? "للمستثمرين" : "For investors"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {locations.map((loc) => {
+                  const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
+                  if (!c) return null;
+                  return (
+                    <tr key={loc.slug} className="border-t border-border/40 align-top">
+                      <td className="px-4 py-3 font-semibold text-primary whitespace-nowrap">
+                        <Link href={L(`/locations/${loc.slug}`)} className="hover:text-accent">{loc.name}</Link>
+                      </td>
+                      <td className="px-4 py-3 text-primary/80">{c.why.operators.headline}</td>
+                      <td className="px-4 py-3 text-primary/80">{c.why.investors.headline}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-muted-foreground mt-5">
+            {A ? "قارن الإيجارات في " : "Compare rents in "}
+            <Link href={L("/guides/office-rental-prices-cairo-2026")} className="text-accent font-semibold hover:underline">
+              {A ? "أسعار إيجار المكاتب 2026 حسب المنطقة" : "Cairo office rental prices 2026 by district"}
+            </Link>
+            {A ? "، أو اقرأ " : ", or read "}
+            <Link href={L("/guides/how-to-choose-office-broker-egypt")} className="text-accent font-semibold hover:underline">
+              {A ? "كيف تختار شركة بروكر عقارات للمكاتب" : "how to choose an office real estate broker"}
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

@@ -106,6 +106,21 @@ export const GUIDES: Guide[] = [
     imageAlt: "A fitted-out open-plan office with glass partitions",
     learn: ["Costs for three finish levels", "The itemised budget by category", "How long a fit-out really takes"],
   },
+  {
+    slug: "how-to-choose-office-broker-egypt",
+    title: "How to Choose an Office Real Estate Broker in Egypt",
+    description:
+      "How to choose a real estate broker for your office in Egypt: what a broker does, who pays the commission, 8 questions to ask and the red flags to avoid.",
+    excerpt:
+      "What an office broker actually does, who pays the commission in Egypt (usually not you), the 8 questions to ask and the red flags that mean walk away.",
+    category: "Planning",
+    readMinutes: 8,
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    imageUrl: "/images/investment-consultation.jpg",
+    imageAlt: "An adviser and a client reviewing figures at a desk",
+    learn: ["Who pays the broker in Egypt", "8 questions to ask before you hire one", "The red flags to walk away from"],
+  },
 ];
 
 export function findGuide(slug: string): Guide | undefined {

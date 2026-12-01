@@ -229,6 +229,12 @@ export default function WhyPlaces() {
                   </li>
                 ))}
               </ol>
+              <Link
+                href={L("/guides/how-to-choose-office-broker-egypt")}
+                className="mt-6 inline-block text-sm font-semibold text-accent hover:underline"
+              >
+                {A ? "كيف تختار شركة بروكر عقارات للمكاتب في مصر ←" : "How to choose an office real estate broker in Egypt →"}
+              </Link>
             </div>
           </div>
         </div>

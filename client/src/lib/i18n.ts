@@ -51,6 +51,7 @@ export const AR_LIVE: readonly string[] = [
   "/guides/buy-vs-rent-office-cairo",
   "/guides/office-size-guide",
   "/guides/office-fit-out-costs-cairo",
+  "/guides/how-to-choose-office-broker-egypt",
   "/why-places",
   "/resources/market-report",
   "/privacy-policy",

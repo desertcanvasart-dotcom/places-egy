@@ -319,6 +319,10 @@ export default function TenantRepresentation() {
             <Link href={L("/guides/how-to-rent-office-cairo")} className="text-accent font-semibold hover:underline">
               {A ? A.guideLink : "step-by-step guide to renting an office in Cairo"}
             </Link>
+            .{A ? A.brokerGuideBefore : " Comparing brokers? Read "}
+            <Link href={L("/guides/how-to-choose-office-broker-egypt")} className="text-accent font-semibold hover:underline">
+              {A ? A.brokerGuideLink : "how to choose an office real estate broker in Egypt"}
+            </Link>
             .
           </p>
         </Band>

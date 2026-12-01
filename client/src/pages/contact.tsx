@@ -211,6 +211,45 @@ export default function Contact() {
             )}
           </div>
 
+          {/* What happens next (1 Dec): the page was thin; this answers the
+              questions people have before they get in touch. */}
+          <section className="max-w-3xl mx-auto mb-12 md:mb-16">
+            <h2 className="text-xl md:text-2xl font-serif font-bold text-primary mb-5 text-center">
+              {A ? "ماذا يحدث بعد أن تتواصل معنا؟" : "What happens after you get in touch"}
+            </h2>
+            <ol className="grid gap-4 md:grid-cols-3">
+              {(A
+                ? [
+                    { t: "قائمة مختصرة", d: "يرد عليك أحد مستشارينا، غالبًا في اليوم نفسه، بوحدات مناسبة من السوق كله، لا من عروضنا فقط." },
+                    { t: "معاينات", d: "نرتب المعاينات في المواعيد التي تناسبك، ونقارن الأسعار ورسوم الخدمات وحالة التشطيب جنبًا إلى جنب." },
+                    { t: "تفاوض ومراجعة العقد", d: "نتفاوض على الشروط في صفك ونراجع العقد قبل التوقيع، ثم نساعدك في الاستلام والتشطيب." },
+                  ]
+                : [
+                    { t: "A shortlist", d: "An advisor replies, usually the same day, with suitable units from across the market, not just our own listings." },
+                    { t: "Viewings", d: "We arrange viewings at times that suit you and compare prices, service charges and fit-out condition side by side." },
+                    { t: "Negotiation and lease review", d: "We negotiate the terms on your side and review the contract before you sign, then help with handover and fit-out." },
+                  ]
+              ).map((s, i) => (
+                <li key={s.t} className="rounded-2xl border border-border/40 bg-white p-5">
+                  <span className="text-xs font-bold text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-1 font-serif font-semibold text-primary">{s.t}</h3>
+                  <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{s.d}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-sm text-muted-foreground text-center leading-relaxed">
+              {A ? "عند استئجار مكتب، خدمتنا مجانية لشركتك لأن المالك يدفع أتعابنا. اعرف المزيد عن " : "When you rent an office, our service is free for your company because the landlord pays our fee. Read more about "}
+              <Link href={L("/services/tenant-representation")} className="text-accent font-semibold hover:underline">
+                {A ? "الوسيط العقاري للشركات" : "tenant representation"}
+              </Link>
+              {A ? " أو " : " or "}
+              <Link href={L("/guides/how-to-choose-office-broker-egypt")} className="text-accent font-semibold hover:underline">
+                {A ? "كيف تختار شركة بروكر عقارات" : "how to choose an office broker"}
+              </Link>
+              .
+            </p>
+          </section>
+
         </div>
       </main>
 
