@@ -27,6 +27,7 @@ import { marked } from "marked";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { useLang } from "@/lib/ui-text";
 import { arabicPath, localHref } from "@/lib/i18n";
+import { projectOfListing, projectPath } from "@/lib/project-pages";
 import { arabicBidi, arabicBidiMarkdown, areaAr, currencyAr, furnishingAr, projectLocationAr, projectNameAr, rentedLabelAr, subtypeAr, txAr } from "@/lib/listing-text-ar";
 import { developerNameAr } from "@/lib/developers-ar";
 import { dealHeadingAr } from "@/lib/landing-pages-ar";
@@ -588,7 +589,11 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                 </h2>
                 {A ? (
                   <div className="grid sm:grid-cols-2 gap-3">
-                    <DetailRow icon={MapPin} label={A.labels.project} value={listing.project ? <bdi>{projectNameAr(listing.project) !== listing.project ? projectNameAr(listing.project) : formatLabel(listing.project)}</bdi> : null} />
+                    <DetailRow icon={MapPin} label={A.labels.project} value={listing.project ? (() => {
+                      const text = <bdi>{projectNameAr(listing.project) !== listing.project ? projectNameAr(listing.project) : formatLabel(listing.project)}</bdi>;
+                      const proj = projectOfListing(listing);
+                      return proj ? <Link href={`/ar${projectPath(proj)}`} className="text-accent hover:underline">{text}</Link> : text;
+                    })() : null} />
                     <DetailRow icon={MapPin} label={A.labels.location} value={areaAr(listing.location)} />
                     {listing.location_area && projectLocationAr(listing.location_area) !== areaAr(listing.location) && (
                       <DetailRow icon={MapPin} label={A.labels.area} value={<bdi>{projectLocationAr(listing.location_area)}</bdi>} />
@@ -663,7 +668,10 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                   </div>
                 ) : (
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <DetailRow icon={MapPin} label="Project" value={listing.project ? placeName(listing.project) : null} />
+                  <DetailRow icon={MapPin} label="Project" value={listing.project ? (() => {
+                    const proj = projectOfListing(listing);
+                    return proj ? <Link href={projectPath(proj)} className="text-accent hover:underline">{proj.name}</Link> : placeName(listing.project);
+                  })() : null} />
                   <DetailRow icon={MapPin} label="Location" value={listing.location} />
                   {districtName(listing) && (
                     <DetailRow icon={MapPin} label="Area" value={districtName(listing)} />

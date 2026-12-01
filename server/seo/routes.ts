@@ -1,5 +1,5 @@
 import type { Express, Request, Response, NextFunction } from "express";
-import { listingAlternates, renderDealHub, renderDealHubAr, renderHomeAr, renderLocationAr, renderDeveloperAr, renderLandingAr, renderDeveloper, renderHome, renderLanding, renderListing, renderListingAr, renderListingsIndex, renderListingsIndexAr, renderLocation, renderNotFound, setDistPath, shell } from "./render";
+import { listingAlternates, renderDealHub, renderDealHubAr, renderProject, renderProjectAr, renderHomeAr, renderLocationAr, renderDeveloperAr, renderLandingAr, renderDeveloper, renderHome, renderLanding, renderListing, renderListingAr, renderListingsIndex, renderListingsIndexAr, renderLocation, renderNotFound, setDistPath, shell } from "./render";
 import { findBlogPost, getBlogData, renderBlogHub, renderBlogPost, type BlogLang } from "./blog";
 import { getListingById, hasArabic } from "./data";
 import { registerSitemapRoutes } from "./sitemap";
@@ -110,6 +110,23 @@ export function registerSeoRoutes(app: Express, distPath: string): void {
   app.get("/developers/:slug", send((req) => renderDeveloper(String(req.params.slug))));
   // Arabic developer pages (29 Nov).
   app.get("/ar/developers/:slug", send((req) => renderDeveloperAr(String(req.params.slug))));
+  // Project pages (2 Dec): only while the project has offices listed; otherwise a real 404.
+  for (const [route, render, lang] of [
+    ["/projects/:slug", renderProject, "en"],
+    ["/ar/projects/:slug", renderProjectAr, "ar"],
+  ] as const) {
+    app.get(route, async (req, res, next) => {
+      try {
+        const html = await render(String(req.params.slug));
+        res.setHeader("Cache-Control", "no-cache");
+        if (html === null) return res.status(404).type("html").send(renderNotFound("404", lang));
+        res.type("html").send(ensureAlternates(html, alternatesFor(req.path)));
+      } catch (err) {
+        console.warn(`[seo] render failed for ${req.path}:`, err);
+        next();
+      }
+    });
+  }
   // Deal hubs: every available office for rent / for sale / income property in Cairo.
   app.get(["/rent", "/buy", "/income-property"], send((req) => renderDealHub(req.path.slice(1))));
   // Arabic twins of the hubs (28 Nov).

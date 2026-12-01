@@ -55,6 +55,8 @@ import { arabicSkipNav, esc, injectBody, injectJsonLd, injectMeta, prerenderInne
 import { arabicListingPath, getInventory, hasArabic, type SeoListing } from "./data";
 import { DEVELOPER_DISPLAY_NAMES, PROJECTS } from "../../client/src/lib/projects";
 import { developerNameAr } from "../../client/src/lib/developers-ar";
+import { PROJECT_PAGE_MIN_UNITS, projectOfListing, projectSlug as projectSlugOf, listingsOfProject, perSqmRange, projectBySlug, projectPageCounts, projectPath, relatedProjects } from "../../client/src/lib/project-pages";
+import { projectPageCopy } from "../../client/src/lib/project-page-copy";
 
 export const SITE = "https://places-egy.com";
 export const PAGE_SIZE = 48;
@@ -580,7 +582,7 @@ export async function renderDeveloperAr(slug: string): Promise<string | null> {
   const relatedHtml = related.length
     ? `<h2>مطورون آخرون لديهم مكاتب في المناطق نفسها</h2><ul>${related.map((d) => `<li><a href="${ar(`/developers/${d}`)}">${esc(developerNameAr(d, DEVELOPER_DISPLAY_NAMES[d] ?? d))}</a></li>`).join("")}</ul>`
     : "";
-  const html = injectBody(base, intro + units + faqs + relatedHtml, "ar");
+  const html = injectBody(base, intro + units + developerProjectLinks(slug, inventory, "ar") + faqs + relatedHtml, "ar");
   return ownFaq ? html : injectJsonLd(html, faqSchema(inv.faqs));
 }
 
@@ -629,7 +631,7 @@ export async function renderDeveloper(slug: string): Promise<string | null> {
   const relatedHtml = related.length
     ? `<h2>Other developers with offices in the same areas</h2><ul>${related.map((d) => `<li><a href="/developers/${d}">${esc(DEVELOPER_DISPLAY_NAMES[d] ?? d)}</a></li>`).join("")}</ul>`
     : "";
-  const html = injectBody(base, intro + units + faqs + relatedHtml + locationNav());
+  const html = injectBody(base, intro + units + developerProjectLinks(slug, inventory, "en") + faqs + relatedHtml + locationNav());
   return ownFaq ? html : injectJsonLd(html, faqSchema(inv.faqs));
 }
 
@@ -674,6 +676,10 @@ export async function renderListing(l: SeoListing): Promise<string> {
     ["Price", esc(formatPrice(l))],
     ["Area", l.area_sqm ? esc(areaLabel(l)) : "On request"],
     ["Location", locSlug ? `<a href="/locations/${locSlug}">${esc(l.location ?? "")}</a>` : esc(l.location ?? "")],
+    ...((): Array<[string, string]> => {
+      const proj = projectOfListing(l);
+      return proj ? [["Project", `<a href="${projectPath(proj)}">${esc(proj.name)}</a>`]] : [];
+    })(),
     ...(districtName(l) ? ([["Area / district", esc(districtName(l))]] as Array<[string, string]>) : []),
     ...(l.building_name?.trim() ? ([["Building", esc(l.building_name.trim())]] as Array<[string, string]>) : []),
     ...(l.street_name?.trim() ? ([["Street", esc(l.street_name.trim())]] as Array<[string, string]>) : []),
@@ -838,6 +844,10 @@ export async function renderListingAr(l: SeoListing): Promise<string> {
     ["السعر", esc(formatPriceAr(l))],
     ["المساحة", l.area_sqm ? esc(areaLabelAr(l)) : "عند الطلب"],
     ["المنطقة", locSlug ? `<a href="${ar(`/locations/${locSlug}`)}">${esc(areaAr(l.location))}</a>` : esc(areaAr(l.location))],
+    ...((): Array<[string, string]> => {
+      const proj = projectOfListing(l);
+      return proj ? [["المشروع", `<a href="/ar${projectPath(proj)}">${esc(projectNameAr(proj.name))}</a>`]] : [];
+    })(),
     // District, unless it only repeats the area ("new cairo" under التجمع الخامس).
     ...(l.location_area && projectLocationAr(l.location_area) && projectLocationAr(l.location_area) !== areaAr(l.location) ?([["الحي", esc(projectLocationAr(l.location_area))]] as Array<[string, string]>) : []),
     ...(l.building_name?.trim() ? ([["المبنى", esc(l.building_name.trim())]] as Array<[string, string]>) : []),
@@ -933,3 +943,104 @@ export function renderNotFound(kind: "404" | "410" = "404", lang: "en" | "ar" = 
       locationNav(),
   );
 }
+
+/** Links to this developer's project pages (projects with offices listed). */
+function developerProjectLinks(slug: string, inventory: SeoListing[], lang: "en" | "ar"): string {
+  const withPages = projectPageCounts(inventory);
+  const list = PROJECTS.filter((p) => p.developer === slug && withPages.has(projectSlugOf(p.name)));
+  if (!list.length) return "";
+  return lang === "ar"
+    ? `<h3>مكاتب حسب المشروع</h3><ul>${list.map((p) => `<li><a href="/ar${projectPath(p)}">${esc(`مكاتب في ${projectNameAr(p.name)}`)}</a></li>`).join("")}</ul>`
+    : `<h3>Offices by project</h3><ul>${list.map((p) => `<li><a href="${projectPath(p)}">${esc(`Offices in ${p.name}`)}</a></li>`).join("")}</ul>`;
+}
+
+// ── Project pages (2 Dec): /projects/{slug} and /ar/projects/{slug} ──────────
+// Same words as the React page (project-page-copy.ts). A project with no
+// offices listed right now has no page (404), and is left out of the sitemap.
+function projectPageData(slug: string, inventory: SeoListing[]) {
+  const project = projectBySlug(slug);
+  if (!project) return null;
+  const rows = listingsOfProject(project, inventory);
+  if (rows.length < PROJECT_PAGE_MIN_UNITS) return null;
+  const withPages = new Set(projectPageCounts(inventory).keys());
+  return { project, rows, related: relatedProjects(project, withPages) };
+}
+
+function projectFactsHtml(rows: SeoListing[], lang: "en" | "ar"): string {
+  const fmt = (n: number) => n.toLocaleString("en-US");
+  const rent = perSqmRange(rows, "rent");
+  const sale = perSqmRange(rows, "sale");
+  const items = [
+    rent ? (lang === "ar" ? `الإيجار المطلوب عادة ${fmt(rent[0])}–${fmt(rent[1])} ج.م للمتر شهريًا` : `Typical asking rent: EGP ${fmt(rent[0])}–${fmt(rent[1])} per m² per month`) : null,
+    sale ? (lang === "ar" ? `سعر البيع المطلوب عادة ${fmt(sale[0])}–${fmt(sale[1])} ج.م للمتر` : `Typical asking price: EGP ${fmt(sale[0])}–${fmt(sale[1])} per m²`) : null,
+  ].filter(Boolean) as string[];
+  return items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "";
+}
+
+export async function renderProject(slug: string): Promise<string | null> {
+  const inventory = await getInventory();
+  const data = projectPageData(slug, inventory);
+  if (!data) return null;
+  const { project, rows, related } = data;
+  const copy = projectPageCopy(project, rows, "en");
+  const path = projectPath(project);
+  let html = injectMeta(shell(), { title: copy.title, description: copy.description, url: `${SITE}${path}`, image: `${SITE}${encodeURI(project.image)}` });
+  html = injectJsonLd(
+    html,
+    breadcrumbSchema([
+      { name: "Home", url: SITE },
+      { name: "Projects", url: `${SITE}/projects` },
+      { name: project.name, url: `${SITE}${path}` },
+    ]),
+  );
+  html = injectJsonLd(html, itemListSchema({ name: copy.h1, url: path, items: rows.slice(0, 48).map((l) => ({ name: listingTitle(l), url: l.path })) }));
+  return injectBody(
+    html,
+    `<p>${esc(copy.eyebrow)}</p><h1>${esc(copy.h1)}</h1><p>${esc(copy.intro)}</p>` +
+      projectFactsHtml(rows, "en") +
+      `<h2>${esc(copy.listHeading)}</h2>` +
+      listingLinks(rows) +
+      `<h2>Keep exploring</h2><ul>${copy.links.map((l) => `<li><a href="${l.href}">${esc(l.title)}</a>: ${esc(l.desc)}</li>`).join("")}</ul>` +
+      (related.length
+        ? `<h2>Other projects with offices listed</h2><ul>${related.map((p) => `<li><a href="${projectPath(p)}">${esc(p.name)}</a>, ${esc(p.location)}</li>`).join("")}</ul>`
+        : "") +
+      locationNav(),
+  );
+}
+
+export async function renderProjectAr(slug: string): Promise<string | null> {
+  const inventory = await getInventory();
+  const data = projectPageData(slug, inventory);
+  if (!data) return null;
+  const { project, rows, related } = data;
+  const copy = projectPageCopy(project, rows, "ar");
+  const path = `/ar${projectPath(project)}`;
+  const ar = (enPath: string) => localHref(enPath, "ar");
+  let html = injectMeta(
+    shell(),
+    { title: copy.title, description: copy.description, url: `${SITE}${path}`, image: `${SITE}${encodeURI(project.image)}` },
+    { lang: "ar" },
+  );
+  html = arabicSkipNav(html);
+  html = injectJsonLd(
+    html,
+    breadcrumbSchema([
+      { name: "الرئيسية", url: `${SITE}/ar` },
+      { name: "المشروعات", url: `${SITE}${ar("/projects")}` },
+      { name: projectNameAr(project.name), url: `${SITE}${path}` },
+    ]),
+  );
+  html = injectJsonLd(html, itemListSchema({ name: copy.h1, url: path, items: rows.slice(0, 48).map((l) => ({ name: listingTitleAr(l), url: hasArabic(l) ? arabicListingPath(l) : l.path })) }));
+  return injectBody(
+    html,
+    `<p>${esc(copy.eyebrow)}</p><h1>${esc(copy.h1)}</h1><p>${esc(copy.intro)}</p>` +
+      projectFactsHtml(rows, "ar") +
+      `<h2>${esc(copy.listHeading)}</h2>` +
+      listingLinksAr(rows) +
+      `<h2>تابع الاستكشاف</h2><ul>${copy.links.map((l) => `<li><a href="${ar(l.href)}">${esc(l.title)}</a>، ${esc(l.desc)}</li>`).join("")}</ul>` +
+      (related.length
+        ? `<h2>مشروعات أخرى بها مكاتب متاحة</h2><ul>${related.map((p) => `<li><a href="/ar${projectPath(p)}">${esc(projectNameAr(p.name))}</a>، ${esc(projectLocationAr(p.location))}</li>`).join("")}</ul>`
+        : ""),
+  );
+}
+

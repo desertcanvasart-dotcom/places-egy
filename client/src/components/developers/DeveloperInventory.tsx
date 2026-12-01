@@ -14,6 +14,9 @@ import {
   developerRows,
   developersWithStock,
 } from "@/lib/developer-inventory";
+import { PROJECTS } from "@/lib/projects";
+import { projectPageCounts, projectSlug } from "@/lib/project-pages";
+import { projectNameAr } from "@/lib/listing-text-ar";
 
 const CARD_FIELDS =
   "id,title,transaction_type,property_type,subtype,developer,project,location,location_area,price,currency,area_sqm,furnishing,images,rental_status,rental_end,updated_at,price_per_meter,maintenance_fees,maintenance_status,floor,parking,delivery_date";
@@ -47,6 +50,13 @@ export function DeveloperInventory({ slug }: { slug: string }) {
     () => (invAr ? invAr.others : all && invEn && invEn.count === 0 ? developersWithStock(all, slug) : []),
     [all, invEn, invAr, slug],
   );
+
+  // This developer's projects that have their own page (offices listed), 2 Dec.
+  const projectPages = useMemo(() => {
+    if (!all) return [];
+    const withPages = projectPageCounts(all);
+    return PROJECTS.filter((p) => p.developer === slug && withPages.has(projectSlug(p.name)));
+  }, [all, slug]);
 
   if (isLoading || !inv) return null;
   const showFaqs = !DEVELOPERS_WITH_OWN_FAQ.has(slug);
@@ -93,6 +103,25 @@ export function DeveloperInventory({ slug }: { slug: string }) {
                 >
                   {isAr ? "تصفح كل المكاتب المتاحة" : `See all ${inv.name} units`} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
                 </Link>
+              )}
+              {projectPages.length > 0 && (
+                <div className="mt-6">
+                  <p className="mb-3 text-sm font-medium text-primary flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-accent" /> {isAr ? "مكاتب حسب المشروع" : "Offices by project"}
+                  </p>
+                  <ul className="flex flex-wrap gap-3">
+                    {projectPages.map((p) => (
+                      <li key={p.name}>
+                        <Link
+                          href={L(`/projects/${projectSlug(p.name)}`)}
+                          className="inline-flex items-center min-h-11 rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-primary hover:border-accent hover:text-accent transition-colors"
+                        >
+                          {isAr ? `مكاتب في ${projectNameAr(p.name)}` : `Offices in ${p.name}`}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {inv.landingLinks.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-3">

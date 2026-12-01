@@ -27,6 +27,8 @@ import { useLang } from "@/lib/ui-text";
 import { localHref } from "@/lib/i18n";
 import { developerNameAr } from "@/lib/developers-ar";
 import { areaAr, projectLocationAr, subtypeAr } from "@/lib/listing-text-ar";
+import { projectSlug } from "@/lib/project-pages";
+import { useProjectPages } from "@/lib/use-project-pages";
 
 // Arabic copy for /ar/projects (29 Nov). Project and brand names stay in Latin.
 const PROJECTS_AR = {
@@ -75,6 +77,8 @@ export default function ProjectsPage() {
   const { isAr } = useLang();
   const A = isAr ? PROJECTS_AR : null;
   const base = isAr ? "/ar/projects" : "/projects";
+  // Projects with offices listed have their own page (2 Dec): those cards link to it.
+  const withPages = useProjectPages();
   useDocumentMeta({
     title: A ? A.title : "Office Projects in Cairo — All Developments | PLACES",
     description: A
@@ -330,10 +334,12 @@ export default function ProjectsPage() {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredProjects.map((project, i) => (
+              {filteredProjects.map((project, i) => {
+                const slug = projectSlug(project.name);
+                const hasPage = withPages.has(slug);
+                const card = (
                 <div
-                  key={`${project.name}-${i}`}
-                  className="group relative h-72 rounded-2xl overflow-hidden"
+                  className={`group relative h-72 rounded-2xl overflow-hidden ${hasPage ? "transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5" : ""}`}
                 >
                   <img
                     src={project.image}
@@ -361,10 +367,24 @@ export default function ProjectsPage() {
                         <MapPin className="w-3.5 h-3.5 text-accent" />
                         {A ? projectLocationAr(project.location) : project.location}
                       </div>
+                      {hasPage && (
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+                          {A ? "شاهد المكاتب المتاحة" : "See available offices"}
+                          <ArrowRight className="w-3.5 h-3.5 text-accent transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+                return hasPage ? (
+                  <Link key={`${project.name}-${i}`} href={localHref(`/projects/${slug}`, isAr ? "ar" : "en")} className="block rounded-2xl">
+                    {card}
+                  </Link>
+                ) : (
+                  <div key={`${project.name}-${i}`}>{card}</div>
+                );
+              })}
             </div>
           )}
         </div>

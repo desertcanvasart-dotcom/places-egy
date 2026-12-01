@@ -96,6 +96,7 @@ const ElHazekPage = lazy(() => import("@/pages/developers/el-hazek"));
 const WealthPage = lazy(() => import("@/pages/developers/wealth"));
 const Locations = lazy(() => import("@/pages/locations"));
 const ProjectsPage = lazy(() => import("@/pages/projects"));
+const ProjectDetailPage = lazy(() => import("@/pages/project-detail"));
 const LocationDetail = lazy(() => import("@/pages/locations/detail"));
 // Arabic office-type pages (29 Nov).
 const AdminOfficesAr = lazy(() => import("@/pages/admin/ar/index"));
@@ -413,6 +414,7 @@ function Router() {
       <Route path="/ar/admin/business-building" component={BusinessBuildingAr} />
       <Route path="/ar/admin/mixed-use" component={MixedUseAr} />
       <Route path="/ar/projects" component={ProjectsPage} />
+      <Route path="/ar/projects/:slug" component={ProjectDetailPage} />
       <Route path="/ar/developers" component={DevelopersIndexAr} />
       <Route path="/ar/developers/afaaq" component={DevAfaaqAr} />
       <Route path="/ar/developers/akoya" component={DevAkoyaAr} />
@@ -477,6 +479,7 @@ function Router() {
       <Route path="/developers" component={Developers} />
       <Route path="/locations" component={Locations} />
       <Route path="/projects" component={ProjectsPage} />
+      <Route path="/projects/:slug" component={ProjectDetailPage} />
       <Route path="/contact" component={Contact} />
       <Route path="/dashboard" component={AdminPage} />
       {/* 
