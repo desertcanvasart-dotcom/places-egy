@@ -2,8 +2,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CornerSlideMagnet } from "@/components/magnets/CornerSlideMagnet";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, locationsCollectionSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
@@ -27,7 +26,7 @@ const LOCS_AR = {
   crumb: "المناطق",
   h1: "المناطق التي نغطيها",
   intro: "تعمل PLACES في أنشط مناطق الأعمال التجارية والإدارية في القاهرة، ولكل منطقة طبيعة طلب ومزيج مستأجرين وديناميكية استثمار خاصة بها.",
-  stats: ["مناطق", "مشروع", "وحدة معروضة"],
+  stats: ["مناطق", "مشروع", "مطور"],
   ctaTitle: "لست متأكدًا أي منطقة تناسبك؟",
   ctaText: "أخبرنا بمتطلباتك وسنرشح لك المنطقة المناسبة.",
   ctaButton: "تحدث مع مستشار",
@@ -129,8 +128,9 @@ export default function Locations() {
                 <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[1] : "Projects"}</p>
               </div>
               <div>
-                <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">1000+</p>
-                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[2] : "Listings"}</p>
+                {/* No listing counts (rule since 29 Nov): developers instead. */}
+                <p className="text-4xl md:text-5xl font-serif font-bold text-accent mb-1">50+</p>
+                <p className="text-xs text-primary/60 uppercase tracking-widest">{A ? A.stats[2] : "Developers"}</p>
               </div>
             </div>
           </div>
@@ -168,76 +168,71 @@ export default function Locations() {
         </div>
       </section>
 
-      {/* Compare the districts (1 Dec): one table built from each area guide's
-          "who it suits" and "for investors" lines, so the hub answers "which
-          district?" on its own (it was a thin list of cards). */}
-      <section className="pb-4 pt-6">
+      {/* Which district fits (1 Dec, redesigned): one dark band (site black,
+          as on Why PLACES and /contact) that replaces both the plain table and
+          the old "Not sure which location fits?" box. Heading + CTAs on one
+          side, the six districts as rows with "best for / for investors" on
+          the other. Text comes from each area guide (EN + AR). */}
+      <section className="bg-primary text-white py-14 md:py-20 mt-6">
         <div className="container mx-auto px-6 md:px-10">
-          <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-3">
-            {A ? "مقارنة بين مناطق الأعمال في القاهرة" : "Compare Cairo's business districts"}
-          </h2>
-          <p className="text-muted-foreground max-w-3xl mb-6 leading-relaxed">
-            {A
-              ? "لكل منطقة طابعها، فالتجمع الخامس هو أنشط سوق للمكاتب، والشيخ زايد و6 أكتوبر تقدمان مساحات أوسع غرب القاهرة، ووسط البلد وشيراتون والمعادي عناوين راسخة. ابدأ بالمنطقة التي يسكن فيها فريقك ويصل إليها عملاؤك بسهولة، ثم قارن الأسعار."
-              : "Each district has its own character. New Cairo is the most active office market, Sheikh Zayed and 6th October offer larger floors in west Cairo, and Downtown, Sheraton and Maadi are established addresses. Start with where your team lives and your clients can reach, then compare prices."}
-          </p>
-          <div className="overflow-x-auto rounded-2xl border border-border/50 bg-white">
-            <table className="w-full text-sm text-start">
-              <thead className="bg-secondary/40 text-primary">
-                <tr>
-                  <th className="px-4 py-3 text-start font-semibold">{A ? "المنطقة" : "District"}</th>
-                  <th className="px-4 py-3 text-start font-semibold">{A ? "لمن تناسب" : "Who it suits"}</th>
-                  <th className="px-4 py-3 text-start font-semibold">{A ? "للمستثمرين" : "For investors"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {locations.map((loc) => {
-                  const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
-                  if (!c) return null;
-                  return (
-                    <tr key={loc.slug} className="border-t border-border/40 align-top">
-                      <td className="px-4 py-3 font-semibold text-primary whitespace-nowrap">
-                        <Link href={L(`/locations/${loc.slug}`)} className="hover:text-accent">{loc.name}</Link>
-                      </td>
-                      <td className="px-4 py-3 text-primary/80">{c.why.operators.headline}</td>
-                      <td className="px-4 py-3 text-primary/80">{c.why.investors.headline}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm text-muted-foreground mt-5">
-            {A ? "قارن الإيجارات في " : "Compare rents in "}
-            <Link href={L("/guides/office-rental-prices-cairo-2026")} className="text-accent font-semibold hover:underline">
-              {A ? "أسعار إيجار المكاتب 2026 حسب المنطقة" : "Cairo office rental prices 2026 by district"}
-            </Link>
-            {A ? "، أو اقرأ " : ", or read "}
-            <Link href={L("/guides/how-to-choose-office-broker-egypt")} className="text-accent font-semibold hover:underline">
-              {A ? "كيف تختار شركة بروكر عقارات للمكاتب" : "how to choose an office real estate broker"}
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-10">
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8 py-10 border-t border-border/40">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-2">
-                {A ? A.ctaTitle : "Not sure which location fits?"}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
+              <span className="text-xs font-bold uppercase tracking-widest text-accent">
+                {A ? "اختر المنطقة" : "Choosing a district"}
+              </span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
+                {A ? "أي منطقة تناسب شركتك؟" : "Which district fits your company?"}
               </h2>
-              <p className="text-muted-foreground">
-                {A ? A.ctaText : "Tell us your requirements and we'll recommend the right district."}
+              <p className="mt-4 text-white/70 leading-relaxed">
+                {A
+                  ? "ابدأ بالمنطقة التي يسكن فيها فريقك ويصل إليها عملاؤك بسهولة، ثم قارن الأسعار. ونساعدك في الاختيار مجانًا عند الإيجار."
+                  : "Start with where your team lives and your clients can reach, then compare prices. We'll help you choose, free when you're renting."}
               </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href={L("/contact")}
+                  className="inline-flex h-11 items-center rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition-colors hover:bg-accent/90"
+                >
+                  {A ? A.ctaButton : "Talk to an advisor"}
+                </Link>
+                <Link
+                  href={L("/guides/office-rental-prices-cairo-2026")}
+                  className="inline-flex h-11 items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-colors hover:border-white/60"
+                >
+                  {A ? "أسعار 2026 حسب المنطقة" : "2026 prices by district"}
+                </Link>
+              </div>
             </div>
-            <Link href={L("/contact")}>
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white px-8 h-12 text-base font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105 shrink-0">
-                {A ? A.ctaButton : "Talk to an advisor"}
-              </Button>
-            </Link>
+
+            <ul className="lg:col-span-8 divide-y divide-white/10 border-y border-white/10">
+              {locations.map((loc, i) => {
+                const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
+                if (!c) return null;
+                return (
+                  <li key={loc.slug}>
+                    <Link href={L(`/locations/${loc.slug}`)} className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 md:gap-6 py-5 md:py-6">
+                      <span className="pt-1 text-xs font-bold text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="min-w-0">
+                        <span className="block font-serif text-xl md:text-2xl font-semibold text-white transition-colors group-hover:text-accent">
+                          {loc.name}
+                        </span>
+                        <span className="mt-2 grid gap-1.5 text-sm md:grid-cols-2 md:gap-6">
+                          <span className="text-white/70">
+                            <span className="font-semibold text-accent">{A ? "مناسبة لـ " : "Best for "}</span>
+                            {c.why.operators.headline}
+                          </span>
+                          <span className="text-white/70">
+                            <span className="font-semibold text-accent">{A ? "للمستثمرين " : "For investors "}</span>
+                            {c.why.investors.headline}
+                          </span>
+                        </span>
+                      </span>
+                      <ArrowUpRight className="mt-1.5 h-5 w-5 text-white/35 transition-all group-hover:text-accent group-hover:-translate-y-0.5 rtl:-scale-x-100" aria-hidden />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </section>
