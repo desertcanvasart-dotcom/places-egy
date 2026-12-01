@@ -154,6 +154,26 @@ export function GuideLayout({ guide: guideEn, wordCount, children }: Props) {
     image: guide.imageUrl,
   });
 
+  // Phones: tables with 3+ columns don't fit, so each row becomes a small card
+  // (CSS in index.css, .guide-content table.stack-sm). Every cell gets its column
+  // name as a label; the markup itself stays a normal table for crawlers.
+  useEffect(() => {
+    const root = contentRef.current;
+    if (!root) return;
+    root.querySelectorAll("table").forEach((table) => {
+      const heads = Array.from(table.querySelectorAll("thead th")).map((th) => th.textContent?.trim() ?? "");
+      if (heads.length < 3) return;
+      table.classList.add("stack-sm");
+      table.querySelectorAll("tbody tr").forEach((tr) => {
+        Array.from(tr.children).forEach((cell, i) => {
+          if (heads[i]) cell.setAttribute("data-label", heads[i]);
+          // Sentences sit under their label; short values (prices, sizes) beside it.
+          if ((cell.textContent?.trim().length ?? 0) > 28) cell.classList.add("cell-long");
+        });
+      });
+    });
+  }, [guide.slug]);
+
   useEffect(() => {
     trackEvent("guide_view", { guide_slug: guide.slug, guide_title: guide.title, category: guide.category });
   }, [guide.slug, guide.title, guide.category]);

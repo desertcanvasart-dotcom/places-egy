@@ -24,6 +24,7 @@ import { TOPIC_GUIDE, isListed, topicOf } from "@/lib/blog-topics";
 import { PostCard, TopicPill } from "@/components/blog/BlogCards";
 import { CtaBand } from "@/components/service-page";
 import { GUIDES } from "@/lib/guides";
+import { arMinutesRead } from "@/lib/guides-ar";
 
 const BASE_URL = "https://places-egy.com";
 // FAQ section headings (English + Arabic). "Questions to ask before…" sections don't match.
@@ -412,7 +413,7 @@ export default function BlogPostPage({ lang = "en" }: { lang?: BlogLang }) {
                 <span className="flex flex-wrap items-center gap-3">
                   <TopicPill post={post} lang={lang} />
                   <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Clock className="h-3.5 w-3.5" aria-hidden /> {post.readingTimeMinutes} {t.minRead}
+                    <Clock className="h-3.5 w-3.5" aria-hidden /> {isAr ? arMinutesRead(post.readingTimeMinutes) : `${post.readingTimeMinutes} ${t.minRead}`}
                   </span>
                 </span>
                 <h1 className={`mt-5 text-3xl md:text-[2.75rem] font-bold text-primary leading-[1.1] tracking-[-0.02em] text-balance ${serif}`}>

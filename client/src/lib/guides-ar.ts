@@ -92,6 +92,11 @@ export const GUIDE_CATEGORY_AR: Record<string, string> = {
 };
 
 /** Guides hub + layout chrome. */
+/** "N minutes read" in Arabic: 3–10 take the plural (دقائق), 1–2 and 11+ the singular (دقيقة). */
+export function arMinutesRead(m: number): string {
+  return `${m} ${m >= 3 && m <= 10 ? "دقائق" : "دقيقة"} قراءة`;
+}
+
 export const GUIDES_HUB_AR = {
   title: "أدلة المكاتب الإدارية في القاهرة | الإيجار والشراء | PLACES",
   description:
@@ -101,7 +106,7 @@ export const GUIDES_HUB_AR = {
     "كل ما تحتاج معرفته قبل أن تستأجر مكتبًا أو تشتريه في القاهرة: الأسعار والخطوات والمساحة والتشطيب، بأرقام حقيقية من السوق.",
   home: "الرئيسية",
   guides: "الأدلة",
-  readTime: (m: number) => `${m} دقائق قراءة`,
+  readTime: (m: number) => arMinutesRead(m),
   read: "اقرأ الدليل",
   updated: "آخر تحديث",
   youllLearn: "ستتعرف على",

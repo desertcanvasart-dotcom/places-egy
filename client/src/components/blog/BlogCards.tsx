@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Clock } from "lucide-react";
 import { formatPostDate, pickBlogImage, stripHtml, type BlogLang, type BlogPost } from "@/lib/blog";
 import { topicLabel } from "@/lib/blog-topics";
+import { arMinutesRead } from "@/lib/guides-ar";
 
 // Blog cards (28 Nov redesign), same family as the guides hub cards: white
 // card on the cream page, photo on top, no borders or resting shadows.
@@ -25,7 +26,7 @@ function Meta({ post, lang, date = true }: { post: BlogPost; lang: BlogLang; dat
         </>
       )}
       <span className="inline-flex items-center gap-1">
-        <Clock className="h-3 w-3" aria-hidden /> {post.readingTimeMinutes} {T[lang].min}
+        <Clock className="h-3 w-3" aria-hidden /> {lang === "ar" ? arMinutesRead(post.readingTimeMinutes) : `${post.readingTimeMinutes} ${T[lang].min}`}
       </span>
     </span>
   );

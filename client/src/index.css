@@ -524,7 +524,7 @@
   background: #F8F5F1;
 }
 .guide-content th {
-  text-align: left;
+  text-align: start;
   padding: 0.9rem 1rem;
   font-weight: 700;
   color: var(--color-primary);
@@ -543,6 +543,27 @@
 .guide-content tbody tr:last-child td { border-bottom: 0; }
 .guide-content tbody tr:hover td { background: rgba(232, 64, 74, 0.02); }
 .guide-content td:first-child { font-weight: 600; color: var(--color-primary); }
+/* Phones: wide guide tables become one card per row (labels set in GuideLayout). */
+@media (max-width: 639px) {
+  .guide-content table.stack-sm,
+  .guide-content table.stack-sm tbody,
+  .guide-content table.stack-sm tr,
+  .guide-content table.stack-sm td { display: block; width: 100%; }
+  .guide-content table.stack-sm thead { display: none; }
+  .guide-content table.stack-sm tr { padding: 0.9rem 1rem; border-bottom: 1px solid rgba(17, 17, 17, 0.08); }
+  .guide-content table.stack-sm tbody tr:last-child { border-bottom: 0; }
+  .guide-content table.stack-sm td { padding: 0.2rem 0; border: 0; background: none !important; }
+  .guide-content table.stack-sm td:first-child { font-size: 1rem; padding-bottom: 0.45rem; }
+  .guide-content table.stack-sm td:not(:first-child) { display: flex; justify-content: space-between; gap: 1rem; text-align: end; }
+  .guide-content table.stack-sm td:not(:first-child)::before {
+    content: attr(data-label);
+    text-align: start;
+    color: rgba(17, 17, 17, 0.6);
+    font-weight: 500;
+  }
+  .guide-content table.stack-sm td.cell-long:not(:first-child) { display: block; text-align: start; padding-top: 0.35rem; }
+  .guide-content table.stack-sm td.cell-long:not(:first-child)::before { display: block; margin-bottom: 0.15rem; }
+}
 /* Emphasized "callout" style — the .lead paragraph gets slightly larger. */
 .guide-content blockquote {
   border-left: 3px solid var(--color-accent);
