@@ -248,6 +248,28 @@ function matchesDeal(l: Pick<Listing, "transaction_type" | "rental_status">, f: 
   return f === "all" || l.transaction_type === f;
 }
 
+/**
+ * Likely the same unit listed twice (2 Dec, from the Nov listing audit: 93
+ * copies). Same deal type and project (or building), size within 1 m² and the
+ * same floor when both have one; or any photo already used on another listing.
+ */
+function sameUnitMatches(form: ListingForm, existing: Listing[]): Listing[] {
+  const norm = (v: string | null | undefined) => (v ?? "").toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
+  const place = (l: { project?: string | null; building_name?: string | null }) => norm(l.project) || norm(l.building_name);
+  const formPlace = place(form);
+  const formArea = Number(form.area_sqm) || 0;
+  const formImages = new Set((form.images ?? []).filter(Boolean));
+  return existing.filter((l) => {
+    if (l.id === form.id) return false;
+    if ((l.images ?? []).some((img) => formImages.has(img))) return true;
+    if (!formPlace || !formArea || l.transaction_type !== form.transaction_type) return false;
+    if (place(l) !== formPlace) return false;
+    if (Math.abs((Number(l.area_sqm) || 0) - formArea) > 1) return false;
+    const f1 = form.floor, f2 = l.floor;
+    return f1 == null || f2 == null || Number(f1) === Number(f2);
+  });
+}
+
 // Two listings are treated as duplicates when their titles match ignoring
 // case, punctuation and spacing.
 function titleKey(title: string | null | undefined): string {
@@ -273,10 +295,14 @@ function ListingFormDialog({
   const [uploading, setUploading] = useState(false);
   const [issuesChecked, setIssuesChecked] = useState(false);
   const issues = useMemo(() => listingIssues(form), [form]);
+  // New listings only: editing an existing copy shouldn't nag on every save.
+  const sameUnit = useMemo(() => (form.id ? [] : sameUnitMatches(form, existing)), [form, existing]);
+  const [differentUnit, setDifferentUnit] = useState(false);
   const blocking = issues.filter((i) => i.severity === "block");
 
   useEffect(() => {
     setIssuesChecked(false);
+    setDifferentUnit(false);
     if (listing) {
       setForm(listing);
     } else {
@@ -719,6 +745,29 @@ function ListingFormDialog({
             </div>
           )}
 
+          {sameUnit.length > 0 && (
+            <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <p className="font-semibold">This may be a unit that's already listed</p>
+              <p className="mt-1 text-xs">Same project, deal type, size and floor (or the same photo) as:</p>
+              <ul className="mt-2 space-y-1 text-xs">
+                {sameUnit.slice(0, 5).map((m) => (
+                  <li key={m.id}>
+                    <a href={`/listings/${m.id}`} target="_blank" rel="noopener noreferrer" className="font-medium underline">
+                      #{m.id} {m.title}
+                    </a>
+                    {m.area_sqm ? ` · ${m.area_sqm} m²` : ""}
+                    {m.floor != null ? ` · floor ${m.floor}` : ""}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs">If it's the same unit, edit that listing instead. Copies hurt the site in Google and confuse clients.</p>
+              <label className="mt-2 flex items-center gap-2 text-xs font-medium">
+                <Checkbox checked={differentUnit} onCheckedChange={(v) => setDifferentUnit(v === true)} />
+                It's a different unit (e.g. another floor or building), save it
+              </label>
+            </div>
+          )}
+
           <div className="flex gap-3 pt-2">
             <Button onClick={onClose} variant="outline" className="flex-1">
               Cancel
@@ -730,7 +779,8 @@ function ListingFormDialog({
                 !form.title.trim() ||
                 form.price == null ||
                 blocking.length > 0 ||
-                (issues.length > 0 && !issuesChecked)
+                (issues.length > 0 && !issuesChecked) ||
+                (sameUnit.length > 0 && !differentUnit)
               }
               className="flex-1 bg-primary text-white"
             >
