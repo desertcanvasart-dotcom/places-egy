@@ -2,7 +2,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CornerSlideMagnet } from "@/components/magnets/CornerSlideMagnet";
 import { Link } from "wouter";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { breadcrumbSchema, locationsCollectionSchema } from "@/lib/schema";
 import { useDocumentMeta } from "@/lib/use-document-meta";
@@ -137,102 +137,99 @@ export default function Locations() {
         </div>
       </section>
 
-      {/* All locations — 2 per row */}
+      {/* All locations (1 Dec): each district as one card, photo on one side
+          and its details beside it ("best for", "for investors" from the
+          area guide, link to the guide). Replaces photo-only cards plus a
+          separate comparison table. Two per row on desktop, stacked on phones. */}
       <section className="py-10">
         <div className="container mx-auto px-6 md:px-10">
-          <div className="grid md:grid-cols-2 gap-6">
-            {locations.map((loc) => (
-              <a
-                key={loc.slug}
-                href={L(`/locations/${loc.slug}`)}
-                className="group relative h-72 rounded-2xl overflow-hidden block hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                <img
-                  src={loc.image}
-                  alt={loc.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-primary/90 via-primary/35 to-transparent" />
-                <div className="absolute bottom-0 inset-x-0 p-8">
-                  <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="w-4 h-4 text-accent" />
-                    <h2 className="text-2xl font-serif font-bold text-white">{loc.name}</h2>
+          <div className="grid lg:grid-cols-2 gap-6">
+            {locations.map((loc) => {
+              const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
+              return (
+                <a
+                  key={loc.slug}
+                  href={L(`/locations/${loc.slug}`)}
+                  className="group grid grid-cols-1 sm:grid-cols-[2fr_3fr] overflow-hidden rounded-2xl border border-border/40 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="relative h-48 sm:h-auto sm:min-h-[15rem] overflow-hidden">
+                    <img
+                      src={loc.image}
+                      alt={loc.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/25 to-transparent" />
+                    <div className="absolute bottom-0 inset-x-0 p-5 flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-accent" aria-hidden />
+                      <h2 className="text-xl md:text-2xl font-serif font-bold text-white">{loc.name}</h2>
+                    </div>
                   </div>
-                  <p className="text-sm text-white/80 leading-relaxed">{loc.desc}</p>
-                </div>
-              </a>
-            ))}
+                  <div className="flex flex-col justify-center gap-3.5 p-5 md:p-6">
+                    {c && (
+                      <div className="flex items-baseline gap-3 border-b border-border/50 pb-3">
+                        <span className="shrink-0 font-serif text-3xl font-bold text-accent leading-none" dir={/^[\d.,–-]+[+%]?$/.test(c.why.operators.stat) ? "ltr" : undefined}>{c.why.operators.stat}</span>
+                        <span className="text-xs text-primary/60 leading-snug">{c.why.operators.statLabel}</span>
+                      </div>
+                    )}
+                    {c ? (
+                      <dl className="space-y-2.5 text-sm">
+                        <div>
+                          <dt className="text-xs font-semibold text-accent">{A ? "مناسبة لـ" : "Best for"}</dt>
+                          <dd className="mt-0.5 text-primary/80 leading-snug">{c.why.operators.headline}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold text-accent">{A ? "للمستثمرين" : "For investors"}</dt>
+                          <dd className="mt-0.5 text-primary/80 leading-snug">{c.why.investors.headline}</dd>
+                        </div>
+                      </dl>
+                    ) : (
+                      <p className="text-sm text-primary/80 leading-relaxed">{loc.desc}</p>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-accent transition-colors">
+                      {A ? `دليل ${loc.name}` : `${loc.name} area guide`}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Which district fits (1 Dec, redesigned): one dark band (site black,
-          as on Why PLACES and /contact) that replaces both the plain table and
-          the old "Not sure which location fits?" box. Heading + CTAs on one
-          side, the six districts as rows with "best for / for investors" on
-          the other. Text comes from each area guide (EN + AR). */}
-      <section className="bg-primary text-white py-14 md:py-20 mt-6">
+      {/* Not sure which district (1 Dec, v3): a short light call-to-action
+          in the site's cream card style. The photo cards above already
+          describe each district, and a dark band here read as part of the
+          footer. */}
+      <section className="pt-2 pb-16 md:pb-20">
         <div className="container mx-auto px-6 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                {A ? "اختر المنطقة" : "Choosing a district"}
-              </span>
-              <h2 className="mt-3 text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
-                {A ? "أي منطقة تناسب شركتك؟" : "Which district fits your company?"}
+          <div className="flex flex-col gap-6 rounded-3xl border border-border/40 bg-secondary/60 p-7 md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="max-w-xl">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary">
+                {A ? A.ctaTitle : "Not sure which district fits?"}
               </h2>
-              <p className="mt-4 text-white/70 leading-relaxed">
+              <p className="mt-2 text-muted-foreground leading-relaxed">
                 {A
-                  ? "ابدأ بالمنطقة التي يسكن فيها فريقك ويصل إليها عملاؤك بسهولة، ثم قارن الأسعار. ونساعدك في الاختيار مجانًا عند الإيجار."
-                  : "Start with where your team lives and your clients can reach, then compare prices. We'll help you choose, free when you're renting."}
+                  ? "أخبرنا أين يسكن فريقك وأين عملاؤك، ونقترح عليك المنطقة المناسبة، مجانًا عند الإيجار."
+                  : "Tell us where your team lives and where your clients are. We'll suggest the right district, free when you're renting."}
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href={L("/contact")}
-                  className="inline-flex h-11 items-center rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition-colors hover:bg-accent/90"
-                >
-                  {A ? A.ctaButton : "Talk to an advisor"}
-                </Link>
-                <Link
-                  href={L("/guides/office-rental-prices-cairo-2026")}
-                  className="inline-flex h-11 items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-colors hover:border-white/60"
-                >
-                  {A ? "أسعار 2026 حسب المنطقة" : "2026 prices by district"}
-                </Link>
-              </div>
             </div>
-
-            <ul className="lg:col-span-8 divide-y divide-white/10 border-y border-white/10">
-              {locations.map((loc, i) => {
-                const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
-                if (!c) return null;
-                return (
-                  <li key={loc.slug}>
-                    <Link href={L(`/locations/${loc.slug}`)} className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 md:gap-6 py-5 md:py-6">
-                      <span className="pt-1 text-xs font-bold text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="min-w-0">
-                        <span className="block font-serif text-xl md:text-2xl font-semibold text-white transition-colors group-hover:text-accent">
-                          {loc.name}
-                        </span>
-                        <span className="mt-2 grid gap-1.5 text-sm md:grid-cols-2 md:gap-6">
-                          <span className="text-white/70">
-                            <span className="font-semibold text-accent">{A ? "مناسبة لـ " : "Best for "}</span>
-                            {c.why.operators.headline}
-                          </span>
-                          <span className="text-white/70">
-                            <span className="font-semibold text-accent">{A ? "للمستثمرين " : "For investors "}</span>
-                            {c.why.investors.headline}
-                          </span>
-                        </span>
-                      </span>
-                      <ArrowUpRight className="mt-1.5 h-5 w-5 text-white/35 transition-all group-hover:text-accent group-hover:-translate-y-0.5 rtl:-scale-x-100" aria-hidden />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href={L("/contact")}
+                className="inline-flex h-12 items-center rounded-full bg-accent px-7 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition-colors hover:bg-accent/90"
+              >
+                {A ? A.ctaButton : "Talk to an advisor"}
+              </Link>
+              <Link
+                href={L("/guides/office-rental-prices-cairo-2026")}
+                className="inline-flex h-12 items-center rounded-full border border-primary/20 px-7 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+              >
+                {A ? "أسعار 2026 حسب المنطقة" : "2026 prices by district"}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
