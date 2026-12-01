@@ -1,4 +1,5 @@
 import { Link, useLocation } from "wouter";
+import { RequirementsTrigger } from "@/components/RequirementsForm";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CornerSlideMagnet } from "@/components/magnets/CornerSlideMagnet";
@@ -144,11 +145,11 @@ export default function Home() {
                   {T ? T.ctaFind : "Find an Office"}
                 </Button>
               </Link>
-              <Link href={L("/contact")}>
+              <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): hero" : "Home: hero" }} fallbackHref={L("/contact")}>
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary font-medium px-6 h-12 text-base md:px-8 md:h-14 md:text-lg backdrop-blur-sm bg-white/10">
                   {T ? T.ctaTalk : "Talk to Us"}
                 </Button>
-              </Link>
+              </RequirementsTrigger>
             </div>
           </div>
         </div>
@@ -336,9 +337,11 @@ export default function Home() {
               </div>
 
               <div className="mt-10 text-center">
-                <Link href={L("/contact")} className="inline-flex items-center text-accent font-medium hover:text-white transition-colors">
-                  {T ? T.howCta : "Tell us what you need — we'll handle the rest"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
-                </Link>
+                <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): how it works" : "Home: how it works" }} fallbackHref={L("/contact")}>
+                  <span className="inline-flex items-center text-accent font-medium hover:text-white transition-colors">
+                    {T ? T.howCta : "Tell us what you need — we'll handle the rest"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
+                  </span>
+                </RequirementsTrigger>
               </div>
             </div>
           </div>
@@ -421,11 +424,11 @@ export default function Home() {
               <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
                 {T ? T.finalText : "Our team is ready to listen to your requirements and offer tailored advice for your business. No pressure, just expert support."}
               </p>
-              <Link href={L("/contact")}>
+              <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): final call to action" : "Home: final call to action" }} fallbackHref={L("/contact")}>
                 <Button size="lg" className="bg-accent hover:bg-accent/90 text-white px-6 h-12 text-base md:px-10 md:h-14 md:text-lg font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105">
                   {T ? T.finalCta : "Talk to an Advisor"}
                 </Button>
-              </Link>
+              </RequirementsTrigger>
             </div>
           </div>
         </section>

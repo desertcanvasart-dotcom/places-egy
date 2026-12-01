@@ -28,6 +28,7 @@ import { TenantRepCallout } from "@/components/TenantRepCallout";
 import { useLang } from "@/lib/ui-text";
 import { arabicPath, localHref } from "@/lib/i18n";
 import { projectOfListing, projectPath } from "@/lib/project-pages";
+import { RequirementsTrigger } from "@/components/RequirementsForm";
 import { arabicBidi, arabicBidiMarkdown, areaAr, currencyAr, furnishingAr, projectLocationAr, projectNameAr, rentedLabelAr, subtypeAr, txAr } from "@/lib/listing-text-ar";
 import { developerNameAr } from "@/lib/developers-ar";
 import { dealHeadingAr } from "@/lib/landing-pages-ar";
@@ -788,6 +789,17 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                     </Button>
                   </a>
                 </div>
+                {/* Not quite right? The requirements form (2 Dec) catches people
+                    who like the area but not this unit. */}
+                <RequirementsTrigger
+                  config={{ intent: listing.transaction_type === "sale" ? "buy" : listing.transaction_type === "income-property" ? "invest" : "rent", pageName: `Listing #${listing.id}${A ? " (AR)" : ""}` }}
+                  fallbackHref={A ? "/ar/contact" : "/contact"}
+                >
+                  <span className="mt-4 block text-center text-xs text-muted-foreground">{A ? "ليست الوحدة المناسبة؟" : "Not the right unit?"}</span>
+                  <span className="mt-1.5 flex w-full items-center justify-center rounded-full border border-primary/15 bg-white px-4 py-2.5 text-sm font-semibold text-primary hover:border-accent hover:text-accent transition-colors">
+                    {A ? "أرسل متطلباتك" : "Send your requirements"}
+                  </span>
+                </RequirementsTrigger>
                 {/* Tertiary CTA — self-serve booking. Deliberately styled
                     as a low-key link, not a third full-width button, so
                     Call/WhatsApp stay the primary paths for hot leads. */}
