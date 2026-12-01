@@ -292,3 +292,36 @@ export const BLOG_HUB_META_AR = {
     "مقالات من PLACES، وسيط عقاري (بروكر) للمكاتب الإدارية في مصر، عن سوق المكاتب في القاهرة: الإيجارات والمطورون والشراء مقابل الإيجار ومقارنة المناطق.",
   url: "https://places-egy.com/ar/blog",
 };
+
+/**
+ * Share-card photo per page (2 Dec), by English path; Arabic twins use the
+ * same photo. Each is the page's own hero photo. Pages not listed keep the
+ * brand card (og-image.jpg). Left out on purpose until real photos exist:
+ * Maadi, 6th October and Sheraton (their heroes show a villa / a hotel).
+ */
+export const PAGE_IMAGE: Record<string, string> = {
+  "/services": "/images/general-office.jpg",
+  "/services/tenant-representation": "/images/leasing.jpg",
+  "/services/primary-property": "/images/hero-main.jpg",
+  "/services/property-resale": "/images/hero-section.jpg",
+  "/services/investment-consultation": "/images/investment-consultation.jpg",
+  "/services/income-generating-property": "/images/Allegria-Business-Park.jpg",
+  "/admin/business-park": "/images/business-park.jpg",
+  "/admin/mixed-use": "/images/mixed-use.jpg",
+  "/locations/new-cairo": "/images/new-cairo.jpg",
+  "/rent/new-cairo": "/images/new-cairo.jpg",
+  "/buy/new-cairo": "/images/new-cairo.jpg",
+  "/income-property/new-cairo": "/images/new-cairo.jpg",
+  "/locations/sheikh-zayed": "/images/Sheikh-zayed.jpg",
+  "/rent/sheikh-zayed": "/images/Sheikh-zayed.jpg",
+  "/locations/downtown-cairo": "/images/downtown-cairo.jpg",
+};
+
+/** Absolute share-card URL for a page URL (either language), or undefined. */
+export function pageImageFor(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  const path = url.replace(/^https?:\/\/[^/]+/, "").replace(/\/+$/, "") || "/";
+  const en = path === "/ar" ? "/" : path.startsWith("/ar/") ? path.slice(3) : path;
+  const img = PAGE_IMAGE[en];
+  return img ? `${SITE}${encodeURI(img)}` : undefined;
+}

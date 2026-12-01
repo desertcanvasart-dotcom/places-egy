@@ -17,6 +17,7 @@ export interface PageMeta {
 
 import { localHref } from "../../client/src/lib/i18n";
 import { clampDescription } from "../../client/src/lib/meta-text";
+import { pageImageFor } from "../../client/src/lib/page-meta";
 
 export function attr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -56,6 +57,11 @@ export function injectMeta(
   } else {
     html = html.replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, "");
     html = html.replace(/\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, "");
+  }
+  // Pages with their own hero photo use it on share cards (page-meta.ts).
+  if (!meta.image) {
+    const own = pageImageFor(meta.url);
+    if (own) meta = { ...meta, image: own };
   }
   if (meta.image) {
     html = swap(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${attr(meta.image)}" />`);

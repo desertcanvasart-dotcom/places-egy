@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { clampDescription } from "./meta-text";
+import { pageImageFor } from "./page-meta";
 
 // Imperatively sets <title>, meta description, Open Graph / Twitter tags, and a
 // canonical link for the current page, restoring the previous values on unmount.
@@ -42,7 +43,9 @@ export interface DocumentMeta {
   type?: string;
 }
 
-export function useDocumentMeta({ title, description: rawDescription, url, image, type = "website" }: DocumentMeta) {
+export function useDocumentMeta({ title, description: rawDescription, url, image: ownImage, type = "website" }: DocumentMeta) {
+  // Pages with their own hero photo share it (page-meta.ts PAGE_IMAGE).
+  const image = ownImage ?? pageImageFor(url);
   // Snippet length rule: ≤160 characters, cut at a sentence/comma (meta-text.ts).
   const description = clampDescription(rawDescription);
   useEffect(() => {
