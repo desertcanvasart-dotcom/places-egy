@@ -73,8 +73,10 @@ export function ServicesExplorer({ lang = "en" }: { lang?: Lang } = {}) {
     const row = rowRef.current;
     const tab = row?.children[active] as HTMLElement | undefined;
     if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
-    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
-    row.scrollTo({ left, behavior: "smooth" });
+    // Centre the tab by its on-screen position: works for RTL rows too.
+    const r = row.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    row.scrollBy({ left: t.left + t.width / 2 - (r.left + r.width / 2), behavior: "smooth" });
   }, [active]);
   const list = services.map((s, i) => ({
     ...s,
