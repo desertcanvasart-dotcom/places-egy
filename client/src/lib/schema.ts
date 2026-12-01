@@ -71,7 +71,7 @@ export const organizationSchema = {
     "@type": "QuantitativeValue",
     value: 21,
   },
-  slogan: "Egypt's specialized partner for administrative office real estate.",
+  slogan: "Office real estate broker in Egypt",
   description:
     "PLACES is a Cairo commercial real estate advisor for administrative offices: free tenant representation for companies renting an office, plus buying from developers, resale, investment consultation and income-generating property.",
   sameAs: [

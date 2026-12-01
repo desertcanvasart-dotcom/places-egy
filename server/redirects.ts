@@ -150,6 +150,8 @@ const PERMANENT_REDIRECTS: Record<string, string> = {
   "/blog/office-space-for-rent-in-new-cairo-a-practical-business-guide": "/blog/offices-for-rent-new-cairo",
   "/blog/office-space-for-rent-new-cairo": "/blog/offices-for-rent-new-cairo",
   "/blog/offices-for-sale-in-new-cairo-what-to-check-before-buying": "/blog/offices-for-sale-new-cairo",
+  // Old Arabic copy of the same slug: Search Console 404 (1 Dec). Arabic twin is post #24.
+  "/ar/blog/offices-for-sale-in-new-cairo-what-to-check-before-buying": "/ar/blog/مكاتب-للبيع-التجمع-الخامس",
   // North/South 90 Street EN post slug cleanup (2026-09-11). Post #80
   // was renamed from `blog-north-90-street-offices-new-cairo` → the
   // freed slug `north-90-street-offices` (post #86 vacated it after
