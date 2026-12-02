@@ -102,7 +102,10 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[580px] flex items-center justify-center overflow-hidden">
+      {/* Phones (2 Dec): a shorter hero (about two thirds of the screen) so the
+          landscape photo isn't zoomed in and stretched to fill a tall screen;
+          desktop keeps the full-height hero. */}
+      <section className="relative h-[66svh] min-h-[500px] max-h-[620px] md:max-h-none md:h-[85vh] md:min-h-[580px] flex items-center justify-center overflow-hidden pt-16 md:pt-0">
         <div className="absolute inset-0 z-0">
           <img
             src="/images/hero-section.jpg"
@@ -117,7 +120,7 @@ export default function Home() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-10 max-w-7xl text-center text-white">
           <div className="animate-in fade-in zoom-in duration-1000 slide-in-from-bottom-10">
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl font-bold mb-4 md:mb-6 tracking-tight leading-tight text-white">
+            <h1 className="font-serif text-[2.1rem] sm:text-5xl md:text-7xl font-bold mb-3 md:mb-6 tracking-tight leading-tight text-white">
               {T ? (
                 <>
                   {T.h1.before}
@@ -139,7 +142,7 @@ export default function Home() {
               </span>
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
               <Link href={findHref}>
                 <Button size="lg" className="bg-accent text-white hover:bg-accent/90 font-bold px-6 h-12 text-base md:px-8 md:h-14 md:text-lg shadow-xl shadow-accent/30 transition-all hover:scale-105">
                   {T ? T.ctaFind : "Find an Office"}
@@ -154,7 +157,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/40 z-10">
+        <div className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/40 z-10">
           <div className="w-px h-16 bg-linear-to-b from-transparent via-white to-transparent" />
         </div>
       </section>
