@@ -362,23 +362,40 @@ export default function Home() {
         </section>
       </FadeInSection>
 
-      {/* FAQ */}
+      {/* FAQ (4 Dec): an inset white band that echoes the hero's rounded
+          shape, heading on one side and the questions on the other, so it no
+          longer reads like the closing call-to-action stacked on top of it. */}
       <FadeInSection>
-        <section className="py-8 md:py-12">
+        <section className="mx-2 md:mx-4 mt-8 md:mt-12 rounded-[24px] md:rounded-[40px] bg-white py-12 md:py-20">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <h2 className="text-2xl md:text-4xl font-serif font-bold text-primary mb-8">{T ? T.faqTitle : "Frequently asked questions"}</h2>
-            <Accordion type="single" collapsible className="w-full">
-              {(T ? T.faqs : HOME_FAQS).map((f, i, all) => (
-                <AccordionItem key={f.question} value={`item-${i + 1}`} className={i < all.length - 1 ? "border-b border-border/40" : undefined}>
-                  <AccordionTrigger className="text-lg font-medium text-primary hover:text-accent hover:no-underline text-start">
-                    {f.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground text-base leading-relaxed">
-                    {f.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+              <div className="lg:pt-2">
+                <h2 className="text-2xl md:text-4xl font-serif font-bold text-primary leading-tight">{T ? T.faqTitle : "Frequently asked questions"}</h2>
+                <p className="mt-3 max-w-sm text-base text-muted-foreground leading-relaxed">
+                  {T ? T.faqLead : "Short answers to what companies ask us most."}
+                </p>
+                {!T && (
+                  <Link href="/faqs" className="mt-5 inline-flex items-center text-sm font-semibold text-accent hover:underline underline-offset-4">
+                    See all FAQs <ArrowRight className="ms-1.5 h-4 w-4" aria-hidden />
+                  </Link>
+                )}
+              </div>
+              <Accordion type="single" collapsible className="w-full border-t border-primary/10">
+                {(T ? T.faqs : HOME_FAQS).map((f, i) => (
+                  <AccordionItem key={f.question} value={`item-${i + 1}`} className="border-b border-primary/10">
+                    <AccordionTrigger className="gap-4 py-5 text-start text-base md:text-lg font-medium text-primary hover:text-accent hover:no-underline">
+                      <span className="flex items-baseline gap-4">
+                        <span dir="ltr" className="w-6 shrink-0 font-serif text-sm font-bold tabular-nums text-accent/80">{String(i + 1).padStart(2, "0")}</span>
+                        <span>{f.question}</span>
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className="ps-10 text-muted-foreground text-base leading-relaxed">
+                      {f.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </div>
         </section>
       </FadeInSection>
@@ -388,7 +405,7 @@ export default function Home() {
       <FadeInSection>
         <section className="py-14 md:py-20">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-center border-y border-primary/15 py-12 md:py-16">
+            <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-center border-b border-primary/15 pb-12 md:pb-16">
               <div>
                 <h2 className="text-3xl md:text-5xl font-serif font-bold text-primary leading-[1.1] tracking-[-0.02em] text-balance">
                   {T ? T.finalTitle : "Need personalized guidance?"}

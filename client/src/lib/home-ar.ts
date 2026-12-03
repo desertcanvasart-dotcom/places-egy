@@ -41,6 +41,7 @@ export const HOME_AR = {
   explore: "اكتشف",
   newCairoBlurb: "قلب الأعمال الجديد في القاهرة، بمجمعات إدارية متميزة.",
   faqTitle: "أسئلة شائعة",
+  faqLead: "إجابات قصيرة عن أكثر ما تسألنا عنه الشركات.",
   faqs: [
     {
       question: "ما نوع العقارات التي تعرضها PLACES؟",
