@@ -101,11 +101,13 @@ export default function Home() {
       {!isAr && <SchemaMarkup schema={faqSchema(HOME_FAQS)} />}
       <Navbar />
 
-      {/* Hero (3 Dec redesign, "option 1"): the photo fades into the cream
-          page instead of stopping at a white box; text sits low and to the
-          reading start, with a broker line above the H1; one red button and
-          a quiet text link; the numbers are one slim line inside the hero. */}
-      <section className="relative isolate overflow-hidden mx-2 md:mx-4 rounded-b-[24px] md:rounded-b-[40px]">
+      {/* Hero (3 Dec, "option B"): a rounded photo panel exactly as wide as
+          the sections below (same container), so every edge lines up. The
+          bottom of the photo softens with a progressive blur behind the
+          numbers instead of fading to cream. Broker line above the H1; one
+          red button and a quiet text link; numbers as one slim line. */}
+      <section className="container mx-auto px-6 md:px-10 max-w-7xl pt-24 md:pt-28">
+       <div className="relative isolate overflow-hidden rounded-[28px] md:rounded-[36px] shadow-[0_30px_80px_-40px_rgba(17,17,17,0.6)]">
         <div className="absolute inset-0 -z-10">
           <img
             src="/images/hero-section.jpg"
@@ -114,15 +116,15 @@ export default function Home() {
             decoding="async"
             className="h-full w-full object-cover object-[50%_35%]"
           />
-          {/* Dark at the top for the menu and deepest at the bottom behind the
-              text and numbers; the photo ends on a clean rounded edge (3 Dec:
-              replaced a fade into the page, which looked dated). */}
-          <div className="absolute inset-0 bg-linear-to-b from-[#111111]/65 via-[#111111]/45 to-[#111111]/85" />
+          <div className="absolute inset-0 bg-linear-to-b from-[#111111]/50 via-[#111111]/35 to-[#111111]/60" />
+          {/* Progressive blur: the photo gradually softens and darkens towards
+              the bottom, behind the text and numbers. */}
+          <div className="absolute inset-x-0 bottom-0 h-[62%] backdrop-blur-[14px] bg-linear-to-t from-[#111111]/80 via-[#111111]/45 to-transparent [mask-image:linear-gradient(to_top,black_45%,transparent)]" />
         </div>
 
-        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(88vh,860px)] flex-col justify-end pt-28 pb-6 md:pb-10">
+        <div className="flex min-h-[min(68svh,600px)] md:min-h-[min(76vh,720px)] flex-col justify-end px-6 pt-20 pb-6 md:px-14 md:pt-24 md:pb-10">
           <div className="max-w-3xl text-white animate-in fade-in slide-in-from-bottom-6 duration-1000">
-            <p className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-white/85">
+            <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
               {T ? T.heroEyebrow : "Office real estate broker in Cairo"}
             </p>
@@ -176,11 +178,12 @@ export default function Home() {
                 <dd dir="ltr" className="inline-block origin-bottom font-serif text-xl md:text-3xl font-bold tabular-nums transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-accent">
                   <CountUp end={s.end} duration={2500} suffix={s.suffix} />
                 </dd>
-                <dd className="whitespace-nowrap text-[13px] md:text-sm text-white/65 transition-colors duration-300 group-hover:text-white">{s.label}</dd>
+                <dd className="text-[12px] leading-tight md:whitespace-nowrap md:text-sm text-white/65 transition-colors duration-300 group-hover:text-white">{s.label}</dd>
               </div>
             ))}
           </dl>
         </div>
+       </div>
       </section>
 
       {/* Latest closed deals — extra top margin + a small section eyebrow
