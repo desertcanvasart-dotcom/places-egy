@@ -67,7 +67,9 @@ function parseColor(c: string): { lum: number; alpha: number } | null {
  */
 function toneBehind(header: HTMLElement): Tone {
   const y = Math.round(header.offsetHeight / 2);
-  for (const x of [16, Math.round(window.innerWidth / 2)]) {
+  // Middle of the bar first: the edges can sit on the page margin beside an
+  // inset hero panel (3 Dec), which made the logo dark over a dark photo.
+  for (const x of [Math.round(window.innerWidth / 2), 16]) {
     for (const el of document.elementsFromPoint(x, y)) {
       if (header.contains(el)) continue;
       if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement || el instanceof HTMLCanvasElement) return "dark";
