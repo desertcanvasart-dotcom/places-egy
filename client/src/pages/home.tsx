@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RequirementsTrigger } from "@/components/RequirementsForm";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,8 +10,7 @@ import { CountUp } from "@/components/ui/count-up";
 import { ServicesExplorer } from "@/components/ServicesExplorer";
 import { DeveloperStrip } from "@/components/DeveloperStrip";
 import { DealAnnouncementCarousel } from "@/components/DealAnnouncementCarousel";
-import { ListingCard } from "@/components/listings/ListingCard";
-import { ListingCardAr } from "@/components/listings/ListingCardAr";
+import { HomeListingCard } from "@/components/listings/HomeListingCard";
 import { ArrowLeft, ArrowRight, Building2, ClipboardList, BarChart3, ShieldCheck, CheckCircle2, Coins } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase, type Listing } from "@/lib/supabase";
@@ -409,30 +408,35 @@ export default function Home() {
   );
 }
 
-/** "New available units": a scroll-snap row with the next card peeking in. */
+/** "New available units" (4 Dec): slim cards, four in the page column, arrows + a progress line. */
 function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isAr: boolean; T: typeof HOME_AR | null; findHref: string }) {
   const rowRef = useRef<HTMLDivElement | null>(null);
-  // Tablet/desktop (3 Dec): start with the third card in the middle, so a card
-  // peeks in on BOTH sides and the row looks centred, not lopsided.
-  useEffect(() => {
+  // Progress line: how much of the row is in view, and where.
+  const [bar, setBar] = useState({ size: 1, offset: 0 });
+  const updateBar = () => {
     const row = rowRef.current;
-    const card = row?.children[2] as HTMLElement | undefined;
-    if (!row || !card || !window.matchMedia("(min-width: 640px)").matches) return;
-    const r = row.getBoundingClientRect();
-    const t = card.getBoundingClientRect();
-    row.scrollBy({ left: t.left + t.width / 2 - (r.left + r.width / 2), behavior: "instant" as ScrollBehavior });
+    if (!row || row.scrollWidth <= 0) return;
+    const size = Math.min(1, row.clientWidth / row.scrollWidth);
+    const offset = Math.abs(row.scrollLeft) / row.scrollWidth; // RTL scrolls negative
+    setBar({ size, offset });
+  };
+  useEffect(() => {
+    updateBar();
+    window.addEventListener("resize", updateBar);
+    return () => window.removeEventListener("resize", updateBar);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listings.length]);
   // One card's width per click; in RTL the row scrolls the other way.
   const scrollBy = (dir: 1 | -1) => {
     const row = rowRef.current;
     const card = row?.firstElementChild as HTMLElement | null;
     if (!row || !card) return;
-    row.scrollBy({ left: dir * (card.offsetWidth + 20) * (isAr ? -1 : 1), behavior: "smooth" });
+    row.scrollBy({ left: dir * (card.offsetWidth + 24) * (isAr ? -1 : 1), behavior: "smooth" });
   };
   return (
-    <section className="py-8 md:py-12 overflow-x-clip">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-        <div className="flex justify-between items-center gap-4 mb-8">
+        <div className="flex justify-between items-center gap-4 mb-6 md:mb-8">
           <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-4 py-2 rounded-full shadow-sm shadow-accent/20">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
@@ -455,21 +459,29 @@ function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isA
           </div>
         </div>
 
-        {/* Tablet/desktop: the row stretches out past the text column on both
-            sides, stopping 24px / 48px from the screen edge so the cut-off
-            cards don't touch the page edge (3 Dec); cards snap to the centre
-            and half a card fades in on each side (symmetrical). Phones: one
-            card + the next one. */}
+        {/* Inside the page column: 4 cards on desktop, 3 on small laptops, 2 on
+            tablets; phones show one card with the next one peeking in. */}
         <div
           ref={rowRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:px-0 sm:-mx-[calc((100vw-100%)/2-1.5rem)] md:-mx-[calc((100vw-100%)/2-3rem)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:snap-mandatory sm:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.5),black_6%,black_94%,rgba(0,0,0,0.5))]"
+          onScroll={updateBar}
+          className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:mx-0 sm:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {listings.map((listing) => (
-            <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.6)] lg:w-[calc((100%-3.75rem)/4)] shrink-0 snap-start sm:snap-center">
-              {isAr ? <ListingCardAr listing={listing} /> : <ListingCard listing={listing} />}
+            <div key={listing.id} className="w-[78%] sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)] shrink-0 snap-start">
+              <HomeListingCard listing={listing} lang={isAr ? "ar" : "en"} />
             </div>
           ))}
         </div>
+
+        {/* Progress line under the row */}
+        {bar.size < 1 && (
+          <div className="relative mt-6 h-0.5 rounded-full bg-primary/10" aria-hidden>
+            <div
+              className="absolute top-0 h-full rounded-full bg-primary/60 transition-[inset-inline-start] duration-150"
+              style={{ width: `${bar.size * 100}%`, insetInlineStart: `${bar.offset * 100}%` }}
+            />
+          </div>
+        )}
 
         <div className="mt-6 text-center md:hidden">
           <Link href={findHref}>
