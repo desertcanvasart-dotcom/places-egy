@@ -99,9 +99,9 @@ export default function Locations() {
       {/* Hero (1 Dec): split. Heading, intro and stats (no box, numbers kept
           left-to-right so Arabic shows "50+") on one side; a collage of three
           district photos on the other, tying the top to the zigzag below. */}
-      <section className="pt-28 md:pt-36 pb-10 md:pb-14">
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <section className="pt-28 md:pt-36 pb-14 md:pb-20">
+        <div className="container mx-auto px-6 md:px-10 max-w-7xl">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent">
                 <MapPin className="h-4 w-4" aria-hidden />
@@ -113,7 +113,7 @@ export default function Locations() {
               <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl">
                 {A ? A.intro : "PLACES operates across Cairo's most active commercial and administrative districts — each with its own demand profile, tenant mix, and investment dynamics."}
               </p>
-              <div className="mt-8 grid grid-cols-3 divide-x divide-border/70 rtl:divide-x-reverse border-y border-border/70 py-5">
+              <div className="mt-10 grid grid-cols-3 divide-x divide-border/70 rtl:divide-x-reverse border-y border-border/70 py-6">
                 {[
                   { n: "6", l: A ? A.stats[0] : "Districts" },
                   { n: "150+", l: A ? A.stats[1] : "Projects" },
@@ -128,7 +128,7 @@ export default function Locations() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4 h-80 md:h-[26rem]">
+            <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4 h-80 md:h-[28rem]">
               {[4, 3, 5].map((idx, k) => {
                 const loc = locations[idx];
                 return (
@@ -161,16 +161,28 @@ export default function Locations() {
           side and its details on the other, swapping sides every row
           (mirrors automatically in Arabic). Details come from each area
           guide: headline figure, "best for", "for investors". */}
-      <section className="py-10 md:py-14">
-        <div className="container mx-auto px-6 md:px-10 space-y-10 md:space-y-16">
+      <section className="pb-14 md:pb-20">
+        <div className="container mx-auto px-6 md:px-10 max-w-7xl">
+          {/* Lead-in between the hero and the rows (4 Dec). */}
+          <div className="mb-10 md:mb-14 border-t border-border/70 pt-10 md:pt-14">
+            <h2 className="text-2xl md:text-4xl font-serif font-bold text-primary">
+              {A ? "قارن بين مناطق المكاتب في القاهرة" : "Compare Cairo's office districts"}
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">
+              {A
+                ? "لكل منطقة طابعها: من يناسبها، وما الذي يجذب المستثمرين إليها. افتح دليل أي منطقة لترى مشروعاتها وأسعارها."
+                : "Each district has its own character: who it suits and what draws investors. Open any area guide for its projects and prices."}
+            </p>
+          </div>
+          <div className="space-y-14 md:space-y-24">
           {locations.map((loc, i) => {
             const c = A ? LOCATION_CONTENT_AR[loc.slug] : LOCATION_CONTENT[loc.slug];
             const flip = i % 2 === 1;
             return (
-              <article key={loc.slug} className="grid items-center gap-6 md:grid-cols-2 md:gap-12 lg:gap-16">
+              <article key={loc.slug} className="grid items-center gap-7 md:grid-cols-2 md:gap-14 lg:gap-24">
                 <a
                   href={L(`/locations/${loc.slug}`)}
-                  className={`group relative block h-64 md:h-[22rem] overflow-hidden rounded-3xl ${flip ? "md:order-2" : ""}`}
+                  className={`group relative block h-64 md:h-[24rem] overflow-hidden rounded-3xl ${flip ? "md:order-2" : ""}`}
                   aria-label={loc.name}
                 >
                   <img
@@ -191,15 +203,15 @@ export default function Locations() {
                   )}
                 </a>
 
-                <div className={flip ? "md:order-1" : ""}>
-                  <span className="text-xs font-bold text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="mt-2 flex items-center gap-2 text-3xl md:text-4xl font-serif font-bold text-primary">
+                <div className={`max-w-lg ${flip ? "md:order-1" : ""}`}>
+                  <span className="text-xs font-bold text-accent tabular-nums tracking-widest">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="mt-3 flex items-center gap-2 text-3xl md:text-4xl font-serif font-bold text-primary">
                     <MapPin className="h-6 w-6 text-accent shrink-0" aria-hidden />
                     {loc.name}
                   </h2>
-                  <p className="mt-3 text-muted-foreground leading-relaxed max-w-lg">{loc.desc}</p>
+                  <p className="mt-4 text-[17px] text-muted-foreground leading-relaxed">{loc.desc}</p>
                   {c && (
-                    <dl className="mt-6 grid gap-4 sm:grid-cols-2 border-t border-border/60 pt-5">
+                    <dl className="mt-7 grid gap-5 sm:grid-cols-2 border-t border-border/60 pt-6">
                       <div>
                         <dt className="text-xs font-semibold text-accent">{A ? "مناسبة لـ" : "Best for"}</dt>
                         <dd className="mt-1 text-sm text-primary/85 leading-snug">{c.why.operators.headline}</dd>
@@ -212,7 +224,7 @@ export default function Locations() {
                   )}
                   <a
                     href={L(`/locations/${loc.slug}`)}
-                    className="group mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-accent"
+                    className="group mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-accent"
                   >
                     {A ? `دليل ${loc.name}` : `Explore ${loc.name}`}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
@@ -221,6 +233,7 @@ export default function Locations() {
               </article>
             );
           })}
+          </div>
         </div>
       </section>
 
@@ -228,8 +241,8 @@ export default function Locations() {
           in the site's cream card style. The photo cards above already
           describe each district, and a dark band here read as part of the
           footer. */}
-      <section className="pt-2 pb-16 md:pb-20">
-        <div className="container mx-auto px-6 md:px-10">
+      <section className="pb-16 md:pb-24">
+        <div className="container mx-auto px-6 md:px-10 max-w-7xl">
           <div className="flex flex-col gap-6 rounded-3xl border border-border/40 bg-secondary/60 p-7 md:flex-row md:items-center md:justify-between md:p-10">
             <div className="max-w-xl">
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary">
