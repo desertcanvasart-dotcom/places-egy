@@ -362,11 +362,11 @@ export default function Home() {
         </section>
       </FadeInSection>
 
-      {/* FAQ (4 Dec): an inset white band that echoes the hero's rounded
-          shape, heading on one side and the questions on the other, so it no
-          longer reads like the closing call-to-action stacked on top of it. */}
+      {/* FAQ (4 Dec): heading on one side, numbered questions on the other,
+          on the page background (no white band), so it no longer reads like
+          the closing call-to-action stacked on top of it. */}
       <FadeInSection>
-        <section className="mx-2 md:mx-4 mt-8 md:mt-12 rounded-[24px] md:rounded-[40px] bg-white py-12 md:py-20">
+        <section className="pt-12 md:pt-20 pb-2 md:pb-4">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
             <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
               <div className="lg:pt-2">
