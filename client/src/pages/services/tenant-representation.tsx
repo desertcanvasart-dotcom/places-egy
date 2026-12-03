@@ -225,7 +225,7 @@ export default function TenantRepresentation() {
           image="/images/leasing.jpg"
           imageAlt={A ? A.heroAlt : "Reviewing an office lease before signing"}
           promise={A ? A.promise : { title: "Free for tenants", text: "The landlord pays our fee once the lease is signed. Your company gets its own advisor at no cost." }}
-          points={A ? A.points : ["Free for tenants", "4–8 weeks to a signed lease", "All six Cairo office districts"]}
+          points={A ? A.points : ["Free for tenants", "4–8 weeks to a signed lease", "All across Cairo"]}
         />
 
         <Band tone="white">

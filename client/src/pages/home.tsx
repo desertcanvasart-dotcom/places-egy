@@ -397,7 +397,7 @@ export default function Home() {
                   {T ? T.finalText : "Our team is ready to listen to your requirements and offer tailored advice for your business."}
                 </p>
                 <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5">
-                  {(T ? T.finalPoints : ["Free for tenants", "A reply the same day", "All six Cairo districts"]).map((pt) => (
+                  {(T ? T.finalPoints : ["Free for tenants", "A reply the same day", "All across Cairo"]).map((pt) => (
                     <li key={pt} className="flex items-center gap-2 text-sm font-medium text-primary">
                       <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white">
                         <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
@@ -410,17 +410,19 @@ export default function Home() {
 
               <div className="flex flex-col items-start gap-5 lg:items-end">
                 <div className="flex items-center gap-3">
-                  <div className="flex -space-x-3 rtl:space-x-reverse">
-                    {["Ahmed Eslam.JPG", "Mohamed Safwat .JPG", "Omar Gamal.JPG", "Ahmed Ali.JPG"].map((f) => (
-                      <span key={f} className="block h-12 w-12 overflow-hidden rounded-full ring-[3px] ring-background bg-[#2a2826]">
-                        <img
-                          src={`/images/optimized/why-places/${f}`}
-                          alt=""
-                          aria-hidden
-                          loading="lazy"
-                          className="h-full w-full object-cover object-[50%_0%] scale-[1.9] origin-[50%_4%]"
-                        />
-                      </span>
+                  <div className="flex">
+                    {/* Faces pre-cropped per photo (public/images/optimized/advisors); overlap uses logical margins so EN and AR match. */}
+                    {["ahmed-eslam", "mohamed-safwat", "omar-gamal", "ahmed-ali"].map((f) => (
+                      <img
+                        key={f}
+                        src={`/images/optimized/advisors/${f}.jpg`}
+                        alt=""
+                        aria-hidden
+                        loading="lazy"
+                        width={48}
+                        height={48}
+                        className="-ms-3 first:ms-0 h-12 w-12 rounded-full object-cover ring-[3px] ring-background bg-[#2a2826]"
+                      />
                     ))}
                   </div>
                   <span className="text-sm font-medium text-primary/70">{T ? T.finalTeam : "PLACES advisors"}</span>
