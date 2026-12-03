@@ -205,9 +205,9 @@ export default function Home() {
       </FadeInSection>
       )}
 
-      {/* New available units (3 Dec): a sideways row that runs off the
-          reading-end edge of the screen like the hero, with the next card
-          peeking in so it's clear you can scroll; arrows on desktop. */}
+      {/* New available units (3 Dec): a sideways row inside the page column,
+          with the next card peeking in so it's clear you can scroll; arrows
+          on desktop. */}
       <FadeInSection>
         <NewUnitsRow listings={listings} isAr={isAr} T={T} findHref={findHref} />
       </FadeInSection>
@@ -409,7 +409,7 @@ export default function Home() {
   );
 }
 
-/** "New available units": a scroll-snap row that bleeds to the screen edge. */
+/** "New available units": a scroll-snap row with the next card peeking in. */
 function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isAr: boolean; T: typeof HOME_AR | null; findHref: string }) {
   const rowRef = useRef<HTMLDivElement | null>(null);
   // One card's width per click; in RTL the row scrolls the other way.
@@ -420,7 +420,7 @@ function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isA
     row.scrollBy({ left: dir * (card.offsetWidth + 20) * (isAr ? -1 : 1), behavior: "smooth" });
   };
   return (
-    <section className="py-8 md:py-12 overflow-x-clip">
+    <section className="py-8 md:py-12">
       <div className="container mx-auto px-6 md:px-10 max-w-7xl">
         <div className="flex justify-between items-center gap-4 mb-8">
           <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-4 py-2 rounded-full shadow-sm shadow-accent/20">
@@ -445,11 +445,12 @@ function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isA
           </div>
         </div>
 
-        {/* Starts on the page's text line and runs to the screen edge:
-            -me / pe = the gap between the container and the screen edge. */}
+        {/* Same left and right edges as the heading and every other section
+            (3 Dec: running to the screen edge looked lopsided). The next card
+            peeks in at the reading-end edge, under a soft fade. */}
         <div
           ref={rowRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:mx-0 sm:px-0 sm:-me-[calc((100vw-100%)/2)] sm:pe-[calc((100vw-100%)/2)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:linear-gradient(to_right,black_88%,transparent)] sm:rtl:[mask-image:linear-gradient(to_left,black_88%,transparent)]"
         >
           {listings.map((listing) => (
             <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.3)] lg:w-[calc((100%-5rem)/4.35)] shrink-0 snap-start">
