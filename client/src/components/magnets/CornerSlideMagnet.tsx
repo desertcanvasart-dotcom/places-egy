@@ -173,36 +173,27 @@ export function CornerSlideMagnet() {
           </div>
         </div>
       ) : (
+        // 3 Dec: a compact cream pill (same family as the help pop-up)
+        // instead of a big dark card with a pulsing icon, which felt
+        // overwhelming on phones and covered the page.
         <button
           onClick={open}
-          className="group relative flex items-center gap-4 bg-primary text-white rounded-2xl shadow-2xl shadow-primary/40 ring-1 ring-accent/30 px-5 py-4 md:px-6 md:py-5 max-w-md hover:shadow-accent/40 hover:ring-accent/60 transition-all duration-300 hover:-translate-y-0.5"
+          className="group relative flex items-center gap-3 rounded-full bg-[#F5F0EA] text-primary shadow-[0_18px_44px_-14px_rgba(17,17,17,0.45)] ring-1 ring-primary/10 ps-1.5 pe-1.5 py-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:ring-accent/40"
         >
-          {/* Pulse ring on the icon — draws the eye */}
-          <span className="relative flex h-12 w-12 items-center justify-center shrink-0">
-            <span
-              className="absolute inline-flex h-full w-full rounded-full bg-accent/40 animate-ping"
-              aria-hidden="true"
-            />
-            <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white shadow-lg">
-              <FileText className="w-5 h-5" />
+          <span className="flex h-9 w-9 lg:h-11 lg:w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+            <FileText className="h-4 w-4 lg:h-5 lg:w-5" />
+          </span>
+
+          <span className="min-w-0 text-start">
+            <span className="block text-[13px] lg:text-[15px] font-semibold leading-tight">{T.title}</span>
+            <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] lg:text-xs leading-tight text-primary/60">
+              {T.badge}
+              <ArrowRight className="h-3 w-3 text-accent transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
             </span>
           </span>
 
-          <div className="text-start min-w-0 pe-6">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-accent leading-none mb-1.5">
-              {T.badge}
-            </p>
-            <p className="text-base md:text-lg font-serif font-bold leading-tight">
-              {T.title}
-            </p>
-            <p className="text-xs text-white/70 mt-1 inline-flex items-center gap-1 font-medium">
-              {T.cta}
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
-            </p>
-          </div>
-
-          {/* X positioned absolute so it doesn't stretch the button, and doesn't
-              inherit the button click. Use span+onClick with stopPropagation. */}
+          {/* Close: a quiet × inside the pill. span+stopPropagation so it
+              doesn't trigger the button. */}
           <span
             role="button"
             tabIndex={0}
@@ -217,7 +208,7 @@ export function CornerSlideMagnet() {
                 dismiss();
               }
             }}
-            className="absolute top-2 end-2 flex items-center justify-center w-6 h-6 rounded-full text-white/40 hover:text-white hover:bg-white/10 cursor-pointer transition-colors"
+            className="flex h-8 w-7 shrink-0 items-center justify-center rounded-full text-primary/40 transition-colors hover:text-primary cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </span>
