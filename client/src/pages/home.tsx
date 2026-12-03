@@ -400,10 +400,16 @@ export default function Home() {
         </section>
       </FadeInSection>
 
-      {/* Final call to action (4 Dec): an open row between thin lines (no
-          box), with real advisor faces and three reasons to reach out. */}
+      {/* Final call to action (4 Dec): an open row (no box) on a soft glow,
+          with real advisor faces and three reasons to reach out. */}
       <FadeInSection>
-        <section className="py-14 md:py-20">
+        <section className="relative isolate py-14 md:py-20">
+          {/* Soft edgeless glow (no box): a light lift behind the heading and a
+              faint red warmth behind the buttons; mirrored for Arabic. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10 rtl:-scale-x-100 bg-[radial-gradient(80%_35%_at_40%_22%,rgba(255,255,255,1),transparent_75%),radial-gradient(75%_28%_at_50%_82%,rgba(232,64,74,0.16),transparent_75%)] md:bg-[radial-gradient(50%_65%_at_28%_45%,rgba(255,255,255,1),transparent_75%),radial-gradient(40%_60%_at_78%_50%,rgba(232,64,74,0.2),transparent_75%),radial-gradient(70%_45%_at_50%_95%,rgba(17,17,17,0.06),transparent_75%)]"
+          />
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
             <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-center border-b border-primary/15 pb-12 md:pb-16">
               <div>
