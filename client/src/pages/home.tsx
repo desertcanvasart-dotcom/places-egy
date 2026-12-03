@@ -455,13 +455,14 @@ function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isA
           </div>
         </div>
 
-        {/* Tablet/desktop: the row stretches out to the hero's edges on both
-            sides (8px / 16px from the screen edge), cards snap to the centre
+        {/* Tablet/desktop: the row stretches out past the text column on both
+            sides, stopping 24px / 48px from the screen edge so the cut-off
+            cards don't touch the page edge (3 Dec); cards snap to the centre
             and half a card fades in on each side (symmetrical). Phones: one
             card + the next one. */}
         <div
           ref={rowRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:px-0 sm:-mx-[calc((100vw-100%)/2-0.5rem)] md:-mx-[calc((100vw-100%)/2-1rem)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:snap-mandatory sm:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.5),black_6%,black_94%,rgba(0,0,0,0.5))]"
+          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:px-0 sm:-mx-[calc((100vw-100%)/2-1.5rem)] md:-mx-[calc((100vw-100%)/2-3rem)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:snap-mandatory sm:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.5),black_6%,black_94%,rgba(0,0,0,0.5))]"
         >
           {listings.map((listing) => (
             <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.6)] lg:w-[calc((100%-3.75rem)/4)] shrink-0 snap-start sm:snap-center">
