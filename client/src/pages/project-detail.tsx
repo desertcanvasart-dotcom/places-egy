@@ -46,8 +46,9 @@ export default function ProjectDetailPage() {
   const project = projectBySlug(String(params.slug ?? ""));
   const { isAr, href } = useLang();
   const [deal, setDeal] = useState<Deal>("all");
-  // Big projects (Mivida, District 5) have 50+ units: show 9 at a time.
-  const [visible, setVisible] = useState(9);
+  // Big projects (Mivida, District 5) have 50+ units: show 6 at a time
+  // (4 Dec: 9 full cards made the phone page ~9,700px long).
+  const [visible, setVisible] = useState(6);
 
   // Same query (and cache) as the /listings page.
   const { data: all = [], isLoading } = useQuery<Listing[]>({
@@ -212,7 +213,7 @@ export default function ProjectDetailPage() {
                       aria-selected={deal === d}
                       onClick={() => {
                         setDeal(d);
-                        setVisible(9);
+                        setVisible(6);
                       }}
                       className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${deal === d ? "bg-primary text-white" : "bg-background text-primary hover:bg-primary/10"}`}
                     >
@@ -235,7 +236,7 @@ export default function ProjectDetailPage() {
                 </div>
                 {shown.length > visible && (
                   <div className="mt-8 text-center">
-                    <Button type="button" variant="outline" size="lg" onClick={() => setVisible((v) => v + 9)} className="bg-white text-primary border-primary/20 hover:border-primary/50 font-semibold px-7">
+                    <Button type="button" variant="outline" size="lg" onClick={() => setVisible((v) => v + 6)} className="bg-white text-primary border-primary/20 hover:border-primary/50 font-semibold px-7">
                       {isAr ? "عرض مكاتب أكثر" : "Show more offices"}
                     </Button>
                   </div>
