@@ -430,7 +430,7 @@ function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isA
     row.scrollBy({ left: dir * (card.offsetWidth + 20) * (isAr ? -1 : 1), behavior: "smooth" });
   };
   return (
-    <section className="py-8 md:py-12">
+    <section className="py-8 md:py-12 overflow-x-clip">
       <div className="container mx-auto px-6 md:px-10 max-w-7xl">
         <div className="flex justify-between items-center gap-4 mb-8">
           <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-4 py-2 rounded-full shadow-sm shadow-accent/20">
@@ -455,15 +455,16 @@ function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isA
           </div>
         </div>
 
-        {/* Same left and right edges as the heading and every other section.
-            Tablet/desktop: cards snap to the centre, a partial card fades out
-            on each side (symmetrical). Phones: one card + the next one. */}
+        {/* Tablet/desktop: the row stretches out to the hero's edges on both
+            sides (8px / 16px from the screen edge), cards snap to the centre
+            and half a card fades in on each side (symmetrical). Phones: one
+            card + the next one. */}
         <div
           ref={rowRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:snap-mandatory sm:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.5),black_6%,black_94%,rgba(0,0,0,0.5))]"
+          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:px-0 sm:-mx-[calc((100vw-100%)/2-0.5rem)] md:-mx-[calc((100vw-100%)/2-1rem)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:snap-mandatory sm:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.5),black_6%,black_94%,rgba(0,0,0,0.5))]"
         >
           {listings.map((listing) => (
-            <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.5)] lg:w-[calc((100%-3.75rem)/3.5)] shrink-0 snap-start sm:snap-center">
+            <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.6)] lg:w-[calc((100%-3.75rem)/4)] shrink-0 snap-start sm:snap-center">
               {isAr ? <ListingCardAr listing={listing} /> : <ListingCard listing={listing} />}
             </div>
           ))}
