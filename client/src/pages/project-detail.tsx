@@ -5,8 +5,7 @@ import { ArrowRight, ChevronRight, MapPin, MessageCircle } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
-import { ListingCard } from "@/components/listings/ListingCard";
-import { ListingCardAr } from "@/components/listings/ListingCardAr";
+import { HomeListingCard } from "@/components/listings/HomeListingCard";
 import { CtaBand } from "@/components/service-page";
 import { RequirementsTrigger } from "@/components/RequirementsForm";
 import { Button } from "@/components/ui/button";
@@ -46,9 +45,9 @@ export default function ProjectDetailPage() {
   const project = projectBySlug(String(params.slug ?? ""));
   const { isAr, href } = useLang();
   const [deal, setDeal] = useState<Deal>("all");
-  // Big projects (Mivida, District 5) have 50+ units: show 6 at a time
-  // (4 Dec: 9 full cards made the phone page ~9,700px long).
-  const [visible, setVisible] = useState(6);
+  // Big projects (Mivida, District 5) have 50+ units: show 8 slim cards at a time
+  // (4 Dec redesign).
+  const [visible, setVisible] = useState(8);
 
   // Same query (and cache) as the /listings page.
   const { data: all = [], isLoading } = useQuery<Listing[]>({
@@ -152,57 +151,66 @@ export default function ProjectDetailPage() {
       )}
       <Navbar />
       <main className="flex-1">
-        {/* Hero: name, facts and actions beside the project photo */}
-        <section className="pt-28 md:pt-36 pb-14 md:pb-20">
-          <div className="container mx-auto px-6 md:px-10 max-w-6xl grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-16 items-center">
-            <div>
-              <nav className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground mb-7" aria-label={isAr ? "مسار التنقل" : "Breadcrumb"}>
-                {crumbs.map((c, i) => (
-                  <span key={i} className="inline-flex items-center gap-1.5">
-                    {i > 0 && <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />}
-                    {c.href ? (
-                      <Link href={c.href} className="hover:text-primary transition-colors">{c.name}</Link>
-                    ) : (
-                      <span className="text-primary font-medium" aria-current="page">{c.name}</span>
-                    )}
-                  </span>
-                ))}
-              </nav>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{copy.eyebrow}</p>
-              <h1 className="mt-3 text-4xl md:text-[3.3rem] font-serif font-bold text-primary leading-[1.05] tracking-[-0.03em] text-balance">{copy.h1}</h1>
-              <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl">{copy.intro}</p>
-              <dl className="mt-7 divide-y divide-primary/10 border-y border-primary/10">
-                {facts.map((f) => (
-                  <div key={f.label} className="flex items-baseline justify-between gap-4 py-3 text-[15px]">
-                    <dt className="text-muted-foreground">{f.label}</dt>
-                    <dd className="text-end">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div data-cta-row className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-                <RequirementsTrigger config={{ intent: deals.length === 1 && deals[0] === "sale" ? "buy" : "rent", pageName: `Project page: ${project.name}` }} fallbackHref={href("/contact")}>
-                  <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white font-semibold px-7 h-13 text-base">
-                    {isAr ? "أرسل متطلباتك" : "Send us your requirements"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
-                  </Button>
-                </RequirementsTrigger>
-                <Button asChild size="lg" variant="outline" className="w-full sm:w-auto bg-white text-primary border-primary/20 hover:border-primary/50 font-semibold px-7 h-13 text-base">
-                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="w-4 h-4" /> {isAr ? "راسلنا على واتساب" : "WhatsApp us"}
+        {/* Hero (4 Dec): fits one screen. Title, short intro and actions beside
+            a wide photo; the key facts as one slim strip across the bottom. */}
+        <section className="pt-24 md:pt-28 pb-10 md:pb-14">
+          <div className="container mx-auto px-6 md:px-10 max-w-7xl">
+            <nav className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground mb-5 md:mb-7" aria-label={isAr ? "مسار التنقل" : "Breadcrumb"}>
+              {crumbs.map((c, i) => (
+                <span key={i} className="inline-flex items-center gap-1.5">
+                  {i > 0 && <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />}
+                  {c.href ? (
+                    <Link href={c.href} className="hover:text-primary transition-colors">{c.name}</Link>
+                  ) : (
+                    <span className="text-primary font-medium" aria-current="page">{c.name}</span>
+                  )}
+                </span>
+              ))}
+            </nav>
+            <div className="grid lg:grid-cols-[1fr_1.1fr] gap-6 lg:gap-14 items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{copy.eyebrow}</p>
+                <h1 className="mt-3 text-[2.1rem] md:text-5xl font-serif font-bold text-primary leading-[1.05] tracking-[-0.03em] text-balance">{copy.h1}</h1>
+                <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl line-clamp-3 md:line-clamp-none">{copy.intro}</p>
+                <div data-cta-row className="mt-6 flex items-center gap-3">
+                  <RequirementsTrigger config={{ intent: deals.length === 1 && deals[0] === "sale" ? "buy" : "rent", pageName: `Project page: ${project.name}` }} fallbackHref={href("/contact")}>
+                    <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-semibold px-5 md:px-7 h-12 md:h-13 text-[15px] md:text-base">
+                      {isAr ? "أرسل متطلباتك" : "Send us your requirements"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
+                    </Button>
+                  </RequirementsTrigger>
+                  <a
+                    href={WHATSAPP}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={isAr ? "راسلنا على واتساب" : "WhatsApp us"}
+                    className="inline-flex h-12 md:h-13 shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-white px-4 md:px-6 text-base font-semibold text-primary transition-colors hover:border-primary/50"
+                  >
+                    <MessageCircle className="w-4 h-4" /> <span className="hidden sm:inline">{isAr ? "واتساب" : "WhatsApp"}</span>
                   </a>
-                </Button>
+                </div>
+              </div>
+              <div className="order-first lg:order-none aspect-[2/1] lg:aspect-[16/10] lg:max-h-[46vh] w-full overflow-hidden rounded-2xl md:rounded-3xl bg-muted">
+                <img src={project.image} alt={isAr ? `مشروع ${name}` : `${project.name}, ${project.location}`} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
               </div>
             </div>
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted">
-              <img src={project.image} alt={isAr ? `مشروع ${name}` : `${project.name}, ${project.location}`} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
-            </div>
+
+            {/* Key facts: one strip (scrolls sideways on phones) */}
+            <dl className="mt-6 md:mt-8 flex gap-6 md:gap-0 overflow-x-auto [scrollbar-width:none] border-y border-primary/10 py-4 md:py-5 md:divide-x md:rtl:divide-x-reverse md:divide-primary/10">
+              {facts.map((f) => (
+                <div key={f.label} className="shrink-0 md:flex-1 md:px-6 md:first:ps-0">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{f.label}</dt>
+                  <dd className="mt-1 whitespace-nowrap text-[15px]">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* Offices listed in the project */}
-        <section className="bg-white py-14 md:py-20">
-          <div className="container mx-auto px-6 md:px-10 max-w-6xl">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <h2 className="text-3xl md:text-[2.5rem] font-serif font-bold text-primary leading-[1.1] tracking-[-0.02em]">{copy.listHeading}</h2>
+        {/* Offices listed in the project: same background, slim cards */}
+        <section className="pb-14 md:pb-20">
+          <div className="container mx-auto px-6 md:px-10 max-w-7xl">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary leading-tight">{copy.listHeading}</h2>
               {deals.length > 1 && (
                 <div className="flex gap-2" role="tablist">
                   {(["all", "rent", "sale"] as Deal[]).map((d) => (
@@ -213,9 +221,9 @@ export default function ProjectDetailPage() {
                       aria-selected={deal === d}
                       onClick={() => {
                         setDeal(d);
-                        setVisible(6);
+                        setVisible(8);
                       }}
-                      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${deal === d ? "bg-primary text-white" : "bg-background text-primary hover:bg-primary/10"}`}
+                      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${deal === d ? "bg-primary text-white" : "bg-white text-primary ring-1 ring-primary/10 hover:ring-primary/30"}`}
                     >
                       {d === "all" ? (isAr ? "الكل" : "All") : d === "rent" ? (isAr ? "للإيجار" : "For rent") : isAr ? "للبيع" : "For sale"}
                     </button>
@@ -224,26 +232,28 @@ export default function ProjectDetailPage() {
               )}
             </div>
             {isLoading ? (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="h-80 rounded-2xl bg-background animate-pulse" />
+              <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="h-72 rounded-2xl bg-white/60 animate-pulse" />
                 ))}
               </div>
             ) : shown.length ? (
               <>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {shown.slice(0, visible).map((l) => (isAr ? <ListingCardAr key={l.id} listing={l} /> : <ListingCard key={l.id} listing={l} />))}
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                  {shown.slice(0, visible).map((l) => (
+                    <HomeListingCard key={l.id} listing={l} lang={isAr ? "ar" : "en"} />
+                  ))}
                 </div>
                 {shown.length > visible && (
                   <div className="mt-8 text-center">
-                    <Button type="button" variant="outline" size="lg" onClick={() => setVisible((v) => v + 6)} className="bg-white text-primary border-primary/20 hover:border-primary/50 font-semibold px-7">
+                    <Button type="button" variant="outline" size="lg" onClick={() => setVisible((v) => v + 8)} className="bg-white text-primary border-primary/20 hover:border-primary/50 font-semibold px-7">
                       {isAr ? "عرض مكاتب أكثر" : "Show more offices"}
                     </Button>
                   </div>
                 )}
               </>
             ) : (
-              <div className="rounded-2xl bg-background p-8 text-center">
+              <div className="rounded-2xl bg-white p-8 text-center ring-1 ring-primary/[0.07]">
                 <p className="text-lg font-serif font-bold text-primary">{copy.emptyTitle}</p>
                 <p className="mt-2 text-muted-foreground">{copy.emptyText}</p>
               </div>
@@ -251,13 +261,13 @@ export default function ProjectDetailPage() {
           </div>
         </section>
 
-        {/* Keep exploring: developer, area, type, other projects */}
-        <section className="py-14 md:py-20">
-          <div className="container mx-auto px-6 md:px-10 max-w-6xl">
+        {/* Keep exploring: one style of link list, then related projects */}
+        <section className="pb-16 md:pb-24">
+          <div className="container mx-auto px-6 md:px-10 max-w-7xl">
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary">{isAr ? "تابع الاستكشاف" : "Keep exploring"}</h2>
-            <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
               {copy.links.map((l) => (
-                <Link key={l.href} href={href(l.href)} className="group flex items-start justify-between gap-3 rounded-2xl bg-white p-5 transition-shadow hover:shadow-[0_12px_32px_-20px_rgba(17,17,17,0.35)]">
+                <Link key={l.href} href={href(l.href)} className="group flex items-start justify-between gap-4 border-t border-primary/10 py-5">
                   <span>
                     <span className="block font-serif text-lg font-bold text-primary group-hover:text-accent transition-colors">{l.title}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{l.desc}</span>
@@ -269,10 +279,10 @@ export default function ProjectDetailPage() {
             {related.length > 0 && (
               <>
                 <h3 className="mt-12 text-xl font-serif font-bold text-primary">{isAr ? "مشروعات أخرى بها مكاتب متاحة" : "Other projects with offices listed"}</h3>
-                <ul className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-                  {related.map((p) => (
+                <ul className="mt-5 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+                  {related.slice(0, 4).map((p) => (
                     <li key={p.name}>
-                      <Link href={href(`/projects/${projectSlug(p.name)}`)} className="group relative block h-36 md:h-44 overflow-hidden rounded-2xl">
+                      <Link href={href(`/projects/${projectSlug(p.name)}`)} className="group relative block h-40 md:h-52 overflow-hidden rounded-2xl">
                         <img src={p.image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
                         <span className="absolute inset-x-0 bottom-0 p-4">
