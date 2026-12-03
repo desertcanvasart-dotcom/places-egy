@@ -66,6 +66,9 @@ export const HOME_AR = {
   finalTitle: "تحتاج إلى استشارة تناسب شركتك؟",
   finalText: "فريقنا مستعد للاستماع إلى متطلباتك وتقديم نصيحة تناسب نشاطك.",
   finalCta: "تحدث مع مستشار",
+  finalPoints: ["مجانًا للشركات المستأجرة", "رد في اليوم نفسه", "في مناطق القاهرة الست"],
+  finalTeam: "مستشارو PLACES",
+  finalWhatsApp: "واتساب",
   developers: "مطورون نتعامل معهم",
   learnMore: "اعرف المزيد",
 } as const;

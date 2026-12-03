@@ -11,7 +11,7 @@ import { ServicesExplorer } from "@/components/ServicesExplorer";
 import { DeveloperStrip } from "@/components/DeveloperStrip";
 import { DealAnnouncementCarousel } from "@/components/DealAnnouncementCarousel";
 import { HomeListingCard } from "@/components/listings/HomeListingCard";
-import { ArrowLeft, ArrowRight, Building2, ClipboardList, BarChart3, ShieldCheck, CheckCircle2, Coins } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, MessageCircle, Building2, ClipboardList, BarChart3, ShieldCheck, CheckCircle2, Coins } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase, type Listing } from "@/lib/supabase";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
@@ -383,20 +383,64 @@ export default function Home() {
         </section>
       </FadeInSection>
 
-      {/* Final CTA */}
+      {/* Final call to action (4 Dec): an open row between thin lines (no
+          box), with real advisor faces and three reasons to reach out. */}
       <FadeInSection>
-        <section className="py-8 md:py-12">
+        <section className="py-14 md:py-20">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <div className="bg-white rounded-3xl shadow-xl shadow-primary/5 border border-border/40 px-6 py-10 md:p-20 text-center">
-              <h2 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-4 md:mb-6">{T ? T.finalTitle : "Need personalized guidance?"}</h2>
-              <p className="text-base md:text-lg text-muted-foreground mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed">
-                {T ? T.finalText : "Our team is ready to listen to your requirements and offer tailored advice for your business."}
-              </p>
-              <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): final call to action" : "Home: final call to action" }} fallbackHref={L("/contact")}>
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white px-6 h-12 text-base md:px-10 md:h-14 md:text-lg font-medium shadow-lg shadow-accent/30 transition-all hover:scale-105">
-                  {T ? T.finalCta : "Talk to an Advisor"}
-                </Button>
-              </RequirementsTrigger>
+            <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-center border-y border-primary/15 py-12 md:py-16">
+              <div>
+                <h2 className="text-3xl md:text-5xl font-serif font-bold text-primary leading-[1.1] tracking-[-0.02em] text-balance">
+                  {T ? T.finalTitle : "Need personalized guidance?"}
+                </h2>
+                <p className="mt-4 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
+                  {T ? T.finalText : "Our team is ready to listen to your requirements and offer tailored advice for your business."}
+                </p>
+                <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5">
+                  {(T ? T.finalPoints : ["Free for tenants", "A reply the same day", "All six Cairo districts"]).map((pt) => (
+                    <li key={pt} className="flex items-center gap-2 text-sm font-medium text-primary">
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white">
+                        <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+                      </span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col items-start gap-5 lg:items-end">
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-3 rtl:space-x-reverse">
+                    {["Ahmed Eslam.JPG", "Mohamed Safwat .JPG", "Omar Gamal.JPG", "Ahmed Ali.JPG"].map((f) => (
+                      <span key={f} className="block h-12 w-12 overflow-hidden rounded-full ring-[3px] ring-background bg-[#2a2826]">
+                        <img
+                          src={`/images/optimized/why-places/${f}`}
+                          alt=""
+                          aria-hidden
+                          loading="lazy"
+                          className="h-full w-full object-cover object-[50%_0%] scale-[1.9] origin-[50%_4%]"
+                        />
+                      </span>
+                    ))}
+                  </div>
+                  <span className="text-sm font-medium text-primary/70">{T ? T.finalTeam : "PLACES advisors"}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): final call to action" : "Home: final call to action" }} fallbackHref={L("/contact")}>
+                    <Button size="lg" className="bg-accent hover:bg-accent/90 text-white px-7 h-13 text-base font-semibold shadow-[0_14px_36px_-12px_rgba(232,64,74,0.7)] transition-transform hover:-translate-y-0.5">
+                      {T ? T.finalCta : "Talk to an advisor"} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
+                    </Button>
+                  </RequirementsTrigger>
+                  <a
+                    href="https://wa.me/201063618217"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-13 items-center gap-2 rounded-full border border-primary/20 bg-white px-6 text-base font-semibold text-primary transition-colors hover:border-primary/50"
+                  >
+                    <MessageCircle className="h-4 w-4" /> {T ? T.finalWhatsApp : "WhatsApp"}
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
