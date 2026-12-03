@@ -51,8 +51,8 @@ type Lang = "en" | "ar";
 
 const COPY = {
   en: {
-    bubblePrompt: "Looking for something specific?",
-    bubbleSub: "We'll help you find it",
+    bubblePrompt: "Looking for an office?",
+    bubbleSub: "We'll shortlist the right ones for you",
     headline: "Hi 👋 How can we help?",
     sub: "Tell us what you're looking for and a PLACES advisor will reach out with the right options.",
     intentLabel: "What are you looking for?",
@@ -89,8 +89,8 @@ const COPY = {
     error: "Something went wrong — please try again.",
   },
   ar: {
-    bubblePrompt: "تبحث عن شيء محدد؟",
-    bubbleSub: "دعنا نساعدك في إيجاده",
+    bubblePrompt: "تبحث عن مكتب إداري؟",
+    bubbleSub: "نرشح لك المكاتب المناسبة",
     headline: "مرحبًا 👋 كيف يمكننا مساعدتك؟",
     sub: "أخبرنا بما تبحث عنه وسيتواصل معك مستشار PLACES بأفضل الخيارات المناسبة.",
     intentLabel: "عن ماذا تبحث؟",

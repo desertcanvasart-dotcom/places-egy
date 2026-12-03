@@ -49,7 +49,7 @@ const PROJECTS_AR = {
   noneTitle: "لا توجد مشروعات تطابق اختياراتك",
   noneText: "جرّب إزالة بعض الفلاتر أو تصفح كل المشروعات.",
   noneButton: "مسح كل الفلاتر",
-  ctaTitle: "تبحث عن مشروع بعينه؟",
+  ctaTitle: "تبحث عن مكتب في مشروع بعينه؟",
   ctaText: "تحدث مع مستشار من PLACES عن الوحدات المتاحة والأسعار ومدى ملاءمة المشروع لشركتك.",
   ctaButton: "تحدث مع مستشار",
   medicalHub: "مجمع طبي",
@@ -395,7 +395,7 @@ export default function ProjectsPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 py-10 border-t border-border/40">
             <div>
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-1">
-                {A ? A.ctaTitle : "Looking for something specific?"}
+                {A ? A.ctaTitle : "Looking for an office in a specific project?"}
               </h2>
               <p className="text-muted-foreground">
                 {A ? A.ctaText : "Talk to a PLACES advisor about availability, pricing, and project fit."}
