@@ -101,26 +101,32 @@ export default function Home() {
       {!isAr && <SchemaMarkup schema={faqSchema(HOME_FAQS)} />}
       <Navbar />
 
-      {/* Hero Section */}
-      {/* Phones (2 Dec): a shorter hero (about two thirds of the screen) so the
-          landscape photo isn't zoomed in and stretched to fill a tall screen;
-          desktop keeps the full-height hero. */}
-      <section className="relative h-[66svh] min-h-[500px] max-h-[620px] md:max-h-none md:h-[85vh] md:min-h-[580px] flex items-center justify-center overflow-hidden pt-16 md:pt-0">
-        <div className="absolute inset-0 z-0">
+      {/* Hero (3 Dec redesign, "option 1"): the photo fades into the cream
+          page instead of stopping at a white box; text sits low and to the
+          reading start, with a broker line above the H1; one red button and
+          a quiet text link; the numbers are one slim line inside the hero. */}
+      <section className="relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10">
           <img
             src="/images/hero-section.jpg"
             alt={T ? T.heroAlt : "Modern Office Building"}
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover object-[50%_35%]"
           />
-          <div className="absolute inset-0 bg-[#111111]/60 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-[#F5F0EA]/15 mix-blend-overlay" />
+          {/* Dark at the top for the menu, darkest behind the text, then
+              melting into the page colour at the bottom. */}
+          <div className="absolute inset-0 bg-linear-to-b from-[#111111]/70 via-[#111111]/55 to-[#111111]/75" />
+          <div className="absolute inset-x-0 bottom-0 h-32 md:h-40 bg-linear-to-b from-transparent via-[#F5F0EA]/85 to-[#F5F0EA]" />
         </div>
 
-        <div className="relative z-10 container mx-auto px-6 md:px-10 max-w-7xl text-center text-white">
-          <div className="animate-in fade-in zoom-in duration-1000 slide-in-from-bottom-10">
-            <h1 className="font-serif text-[2.1rem] sm:text-5xl md:text-7xl font-bold mb-3 md:mb-6 tracking-tight leading-tight text-white">
+        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(88vh,860px)] flex-col justify-end pt-28 pb-6 md:pb-10">
+          <div className="max-w-3xl text-white animate-in fade-in slide-in-from-bottom-6 duration-1000">
+            <p className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-white/85">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+              {T ? T.heroEyebrow : "Office real estate broker in Cairo"}
+            </p>
+            <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
               {T ? (
                 <>
                   {T.h1.before}
@@ -129,75 +135,51 @@ export default function Home() {
                 </>
               ) : (
                 <>
-                  Find <span className="text-accent">Your Office</span> in Egypt
+                  Find <span className="text-accent">your office</span> in Egypt
                 </>
               )}
             </h1>
-            {/* Mobile gets the tight one-line subtitle; sm+ gets the fuller
-                statement. Prevents 3-line wrap on phones. */}
-            <p className="text-base md:text-xl text-white mb-6 md:mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
+            <p className="mt-5 max-w-xl text-base md:text-xl text-white/85 leading-relaxed">
               <span className="sm:hidden">{T ? T.subShort : "Cairo offices, advice you can trust."}</span>
               <span className="hidden sm:inline">
                 {T ? T.subLong : "Browse offices across Egypt's top business districts with a specialist office real estate broker on your side."}
               </span>
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href={findHref}>
-                <Button size="lg" className="bg-accent text-white hover:bg-accent/90 font-bold px-6 h-12 text-base md:px-8 md:h-14 md:text-lg shadow-xl shadow-accent/30 transition-all hover:scale-105">
-                  {T ? T.ctaFind : "Find an Office"}
+                <Button size="lg" className="bg-accent text-white hover:bg-accent/90 font-semibold px-7 h-13 text-base md:h-14 md:px-9 md:text-lg shadow-[0_14px_36px_-12px_rgba(232,64,74,0.75)] transition-transform hover:-translate-y-0.5">
+                  {T ? T.ctaFind : "Find an office"} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
                 </Button>
               </Link>
               <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): hero" : "Home: hero" }} fallbackHref={L("/contact")}>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary font-medium px-6 h-12 text-base md:px-8 md:h-14 md:text-lg backdrop-blur-sm bg-white/10">
-                  {T ? T.ctaTalk : "Talk to Us"}
-                </Button>
+                <span className="group inline-flex items-center gap-1.5 text-base font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-white hover:decoration-accent">
+                  {T ? T.heroTalkLink : "or talk to an advisor"}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
+                </span>
               </RequirementsTrigger>
             </div>
           </div>
-        </div>
 
-        <div className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/40 z-10">
-          <div className="w-px h-16 bg-linear-to-b from-transparent via-white to-transparent" />
+          {/* The numbers, on the faded (cream) part of the photo. */}
+          <dl className="mt-12 md:mt-20 grid grid-cols-2 md:flex md:flex-wrap gap-x-4 gap-y-2.5 md:gap-x-12 text-primary">
+            {[
+              { end: 50, suffix: "+", label: T ? T.stats.developers : "developers" },
+              { end: 1000, suffix: "+", label: T ? T.stats.listings : "listings" },
+              { end: 6, suffix: "", label: T ? T.stats.locations : "office districts" },
+              { end: 500, suffix: "+", label: T ? T.stats.businesses : "businesses helped" },
+            ].map((s) => (
+              <div key={s.label} className="flex items-baseline gap-2">
+                <dt className="sr-only">{s.label}</dt>
+                <dd dir="ltr" className="font-serif text-xl md:text-3xl font-bold tabular-nums">
+                  <CountUp end={s.end} duration={2500} suffix={s.suffix} />
+                </dd>
+                <dd className="whitespace-nowrap text-[13px] md:text-sm text-primary/70">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
-
-      {/* Stats Trust Bar — slimmed to a light inline strip so it reads as
-          part of the hero-close, not as a floating card competing with
-          the deals section below. Card treatment stripped (no shadow, no
-          heavy background), just hairline dividers between numbers. */}
-      <FadeInSection>
-        <section className="pt-8 md:pt-10 pb-6 md:pb-8 relative z-20 bg-white/60 backdrop-blur-sm">
-          <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 text-center md:divide-x md:rtl:divide-x-reverse md:divide-primary/10">
-              <div className="md:px-4">
-                <p dir="ltr" className="text-2xl md:text-4xl font-serif font-bold text-primary hover:text-accent transition-colors cursor-default mb-1">
-                  <CountUp end={50} duration={3500} suffix="+" />
-                </p>
-                <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">{T ? T.stats.developers : "Developers"}</p>
-              </div>
-              <div className="md:px-4">
-                <p dir="ltr" className="text-2xl md:text-4xl font-serif font-bold text-primary hover:text-accent transition-colors cursor-default mb-1">
-                  <CountUp end={1000} duration={3500} suffix="+" />
-                </p>
-                <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">{T ? T.stats.listings : "Listings"}</p>
-              </div>
-              <div className="md:px-4">
-                <p dir="ltr" className="text-2xl md:text-4xl font-serif font-bold text-primary hover:text-accent transition-colors cursor-default mb-1">
-                  <CountUp end={6} duration={3500} />
-                </p>
-                <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">{T ? T.stats.locations : "Key Locations"}</p>
-              </div>
-              <div className="md:px-4">
-                <p dir="ltr" className="text-2xl md:text-4xl font-serif font-bold text-primary hover:text-accent transition-colors cursor-default mb-1">
-                  <CountUp end={500} duration={3500} suffix="+" />
-                </p>
-                <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">{T ? T.stats.businesses : "Businesses Helped"}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </FadeInSection>
 
       {/* Latest closed deals — extra top margin + a small section eyebrow
           so it reads as its own moment on the page instead of a second
