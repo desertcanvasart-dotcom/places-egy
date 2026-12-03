@@ -1,4 +1,5 @@
 import { Link, useLocation } from "wouter";
+import { useRef } from "react";
 import { RequirementsTrigger } from "@/components/RequirementsForm";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -11,7 +12,7 @@ import { DeveloperStrip } from "@/components/DeveloperStrip";
 import { DealAnnouncementCarousel } from "@/components/DealAnnouncementCarousel";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { ListingCardAr } from "@/components/listings/ListingCardAr";
-import { ArrowRight, Building2, ClipboardList, BarChart3, ShieldCheck, CheckCircle2, Coins } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ClipboardList, BarChart3, ShieldCheck, CheckCircle2, Coins } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase, type Listing } from "@/lib/supabase";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
@@ -82,8 +83,9 @@ export default function Home() {
   );
 
   const { data: listings = [] } = useQuery<Listing[]>({
-    // Own key + limit: the homepage shows 4 cards; fetching all listings
-    // here cost ~150 KB on the most-visited page.
+    // Own key + limit: the homepage row shows 10 cards (3 Dec: a sideways
+    // row with a peek of the next card); fetching all listings here cost
+    // ~150 KB on the most-visited page.
     queryKey: ["home-listings"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -93,7 +95,7 @@ export default function Home() {
         .eq("property_type", "admin")
         .neq("rental_status", "rented")
         .order("updated_at", { ascending: false })
-        .limit(4);
+        .limit(10);
       if (error) throw error;
       return data;
     },
@@ -203,42 +205,11 @@ export default function Home() {
       </FadeInSection>
       )}
 
-      {/* Curated Opportunities */}
+      {/* New available units (3 Dec): a sideways row that runs off the
+          reading-end edge of the screen like the hero, with the next card
+          peeking in so it's clear you can scroll; arrows on desktop. */}
       <FadeInSection>
-        <section className="py-8 md:py-12">
-          <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <div className="flex justify-between items-center mb-8">
-              <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-4 py-2 rounded-full shadow-sm shadow-accent/20">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
-                </span>
-                {T ? T.newUnits : "New Available Units"}
-              </span>
-              <Link href={findHref} className="hidden md:inline-flex items-center text-primary font-medium hover:text-accent transition-colors group">
-                {T ? T.viewAll : "View all available offices"} <ArrowRight className="ms-2 w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-              </Link>
-            </div>
-
-            {/* Phones: a sideways-swiping row (one card and a peek of the next)
-                instead of four full cards stacked down the page (2 Dec). */}
-            <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-6 px-6 sm:mx-auto sm:px-0 pb-2 sm:pb-0 [scrollbar-width:none]">
-              {listings.slice(0, 4).map((listing) => (
-                <div key={listing.id} className="w-[85%] shrink-0 snap-start sm:w-auto">
-                  {isAr ? <ListingCardAr listing={listing} /> : <ListingCard listing={listing} />}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 text-center md:hidden">
-              <Link href={findHref}>
-                <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-white">
-                  {T ? T.viewAll : "View all listings"}
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </section>
+        <NewUnitsRow listings={listings} isAr={isAr} T={T} findHref={findHref} />
       </FadeInSection>
 
       {/* Developer Logo Strip */}
@@ -435,5 +406,66 @@ export default function Home() {
       <Footer />
       <CornerSlideMagnet />
     </div>
+  );
+}
+
+/** "New available units": a scroll-snap row that bleeds to the screen edge. */
+function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isAr: boolean; T: typeof HOME_AR | null; findHref: string }) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  // One card's width per click; in RTL the row scrolls the other way.
+  const scrollBy = (dir: 1 | -1) => {
+    const row = rowRef.current;
+    const card = row?.firstElementChild as HTMLElement | null;
+    if (!row || !card) return;
+    row.scrollBy({ left: dir * (card.offsetWidth + 20) * (isAr ? -1 : 1), behavior: "smooth" });
+  };
+  return (
+    <section className="py-8 md:py-12 overflow-x-clip">
+      <div className="container mx-auto px-6 md:px-10 max-w-7xl">
+        <div className="flex justify-between items-center gap-4 mb-8">
+          <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-4 py-2 rounded-full shadow-sm shadow-accent/20">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
+            </span>
+            {T ? T.newUnits : "New Available Units"}
+          </span>
+          <div className="hidden md:flex items-center gap-5">
+            <Link href={findHref} className="inline-flex items-center text-primary font-medium hover:text-accent transition-colors group">
+              {T ? T.viewAll : "View all available offices"} <ArrowRight className="ms-2 w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+            </Link>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => scrollBy(-1)} aria-label={isAr ? "السابق" : "Previous offices"} className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/15 bg-white text-primary transition-colors hover:border-accent hover:text-accent">
+                <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+              </button>
+              <button type="button" onClick={() => scrollBy(1)} aria-label={isAr ? "التالي" : "Next offices"} className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-accent">
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Starts on the page's text line and runs to the screen edge:
+            -me / pe = the gap between the container and the screen edge. */}
+        <div
+          ref={rowRef}
+          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:mx-0 sm:px-0 sm:-me-[calc((100vw-100%)/2)] sm:pe-[calc((100vw-100%)/2)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {listings.map((listing) => (
+            <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.3)] lg:w-[calc((100%-5rem)/4.35)] shrink-0 snap-start">
+              {isAr ? <ListingCardAr listing={listing} /> : <ListingCard listing={listing} />}
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 text-center md:hidden">
+          <Link href={findHref}>
+            <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-white">
+              {T ? T.viewAll : "View all listings"}
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
