@@ -160,9 +160,10 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
       // Open phone menu sits above the corner popups (also z-50).
       isMobileMenuOpen ? "z-[60]" : "z-50",
       useSolid
-        ? light
-          ? "bg-background/95 backdrop-blur-lg border-b border-primary/10 shadow-sm shadow-primary/5"
-          : "bg-primary/95 backdrop-blur-lg border-b border-white/5 shadow-sm shadow-primary/5"
+        ? // No line or shadow under the bar (3 Dec): it blends into the page as you scroll.
+          light
+          ? "bg-background/90 backdrop-blur-xl border-b border-transparent"
+          : "bg-primary/90 backdrop-blur-xl border-b border-transparent"
         : "bg-transparent border-b border-transparent"
     )}>
       {/* Both languages (30 Nov): the menu follows the logo in reading order

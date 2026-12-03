@@ -304,7 +304,11 @@ export function ConciergeWidget() {
       // pinned under the navbar). Book-a-Meeting is desktop-only, and the
       // PDF magnet never shows at the same time (magnet-coord).
       // Desktop: top-right, below the navbar, sliding down on entry.
-      className={`fixed left-4 bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] md:left-auto md:bottom-auto md:top-24 md:right-6 z-40 max-w-[calc(100vw-2rem)] transition-all duration-400 ease-out ${
+      className={`fixed left-4 bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] md:bottom-auto md:top-24 ${
+        // Desktop: top corner opposite the reading start (right in English,
+        // left in Arabic) so it never sits on the hero text (3 Dec).
+        isRtl ? "md:left-6 md:right-auto" : "md:left-auto md:right-6"
+      } z-40 max-w-[calc(100vw-2rem)] transition-all duration-400 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-8 md:-translate-y-8 opacity-0 pointer-events-none"
       }`}
     >
@@ -570,14 +574,15 @@ export function ConciergeWidget() {
         </div>
       ) : (
         // ── Collapsed bubble ──────────────────────────────────────────
-        // 3 Dec redesign: a slim dark pill with a real advisor's photo (no
+        // 3 Dec redesign: a slim cream pill (brand background colour: stands out on
+        // the dark hero without stark white) with a real advisor's photo (no
         // "online" dot: replies aren't live), instead of a big white card with a pulsing
         // red circle. Phones keep the small red "How can we help?" pill.
         <button
           type="button"
           onClick={openForm}
           aria-label={isRtl ? "نساعدك؟" : "How can we help?"}
-          className="group relative flex items-center gap-2 md:gap-3 rounded-full bg-accent md:bg-[#161413]/90 md:backdrop-blur-md text-white shadow-lg shadow-black/25 md:shadow-[0_18px_40px_-14px_rgba(0,0,0,0.55)] md:ring-1 md:ring-white/10 ps-1.5 pe-4 py-1.5 md:ps-1.5 md:pe-2.5 md:py-1.5 transition-all duration-300 hover:-translate-y-0.5 md:hover:ring-accent/50"
+          className="group relative flex items-center gap-2 md:gap-3 rounded-full bg-accent md:bg-[#F5F0EA] text-white md:text-primary shadow-lg shadow-black/25 md:shadow-[0_18px_44px_-14px_rgba(17,17,17,0.45)] md:ring-1 md:ring-primary/10 ps-1.5 pe-4 py-1.5 md:ps-1.5 md:pe-2.5 md:py-1.5 transition-all duration-300 hover:-translate-y-0.5 md:hover:ring-accent/50"
         >
           {/* Phones: icon in a white circle */}
           <span className="md:hidden relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-accent">
@@ -586,13 +591,13 @@ export function ConciergeWidget() {
           {/* Desktop: one of the PLACES advisors */}
           <span className="relative hidden md:block h-11 w-11 shrink-0">
             {/* Full-length portrait: zoomed in on the face for the small circle. */}
-            <span className="block h-full w-full overflow-hidden rounded-full ring-2 ring-white/15 bg-[#2a2826]">
+            <span className="block h-full w-full overflow-hidden rounded-full ring-2 ring-white bg-[#2a2826]">
               <img
                 src="/images/optimized/why-places/Ahmed Eslam.JPG"
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
-                className="h-full w-full object-cover object-[50%_8%] scale-[2.4] origin-[50%_12%]"
+                className="h-full w-full object-cover object-[50%_0%] scale-[1.9] origin-[50%_4%]"
               />
             </span>
           </span>
@@ -602,8 +607,8 @@ export function ConciergeWidget() {
           </span>
 
           <span className={`hidden md:block min-w-0 ${isRtl ? "text-right" : "text-left"}`}>
-            <span className="block text-[15px] font-semibold leading-tight text-white">{t.bubblePrompt}</span>
-            <span className="mt-0.5 block text-xs leading-tight text-white/60">{t.bubbleSub}</span>
+            <span className="block text-[15px] font-semibold leading-tight text-primary">{t.bubblePrompt}</span>
+            <span className="mt-0.5 block text-xs leading-tight text-primary/60">{t.bubbleSub}</span>
           </span>
 
           <span className="hidden md:flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
@@ -627,7 +632,7 @@ export function ConciergeWidget() {
                 dismiss();
               }
             }}
-            className="hidden md:flex h-8 w-6 shrink-0 items-center justify-center rounded-full text-white/45 transition-colors hover:text-white cursor-pointer"
+            className="hidden md:flex h-8 w-6 shrink-0 items-center justify-center rounded-full text-primary/40 transition-colors hover:text-primary cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </span>
