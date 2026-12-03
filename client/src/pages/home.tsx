@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { RequirementsTrigger } from "@/components/RequirementsForm";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -412,6 +412,16 @@ export default function Home() {
 /** "New available units": a scroll-snap row with the next card peeking in. */
 function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isAr: boolean; T: typeof HOME_AR | null; findHref: string }) {
   const rowRef = useRef<HTMLDivElement | null>(null);
+  // Tablet/desktop (3 Dec): start with the third card in the middle, so a card
+  // peeks in on BOTH sides and the row looks centred, not lopsided.
+  useEffect(() => {
+    const row = rowRef.current;
+    const card = row?.children[2] as HTMLElement | undefined;
+    if (!row || !card || !window.matchMedia("(min-width: 640px)").matches) return;
+    const r = row.getBoundingClientRect();
+    const t = card.getBoundingClientRect();
+    row.scrollBy({ left: t.left + t.width / 2 - (r.left + r.width / 2), behavior: "instant" as ScrollBehavior });
+  }, [listings.length]);
   // One card's width per click; in RTL the row scrolls the other way.
   const scrollBy = (dir: 1 | -1) => {
     const row = rowRef.current;
@@ -445,15 +455,15 @@ function NewUnitsRow({ listings, isAr, T, findHref }: { listings: Listing[]; isA
           </div>
         </div>
 
-        {/* Same left and right edges as the heading and every other section
-            (3 Dec: running to the screen edge looked lopsided). The next card
-            peeks in at the reading-end edge, under a soft fade. */}
+        {/* Same left and right edges as the heading and every other section.
+            Tablet/desktop: cards snap to the centre, a partial card fades out
+            on each side (symmetrical). Phones: one card + the next one. */}
         <div
           ref={rowRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:linear-gradient(to_right,black_88%,transparent)] sm:rtl:[mask-image:linear-gradient(to_left,black_88%,transparent)]"
+          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-ps-6 sm:scroll-ps-0 -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:snap-mandatory sm:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.5),black_6%,black_94%,rgba(0,0,0,0.5))]"
         >
           {listings.map((listing) => (
-            <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.3)] lg:w-[calc((100%-5rem)/4.35)] shrink-0 snap-start">
+            <div key={listing.id} className="w-[85%] sm:w-[calc((100%-2.5rem)/2.5)] lg:w-[calc((100%-3.75rem)/3.5)] shrink-0 snap-start sm:snap-center">
               {isAr ? <ListingCardAr listing={listing} /> : <ListingCard listing={listing} />}
             </div>
           ))}
