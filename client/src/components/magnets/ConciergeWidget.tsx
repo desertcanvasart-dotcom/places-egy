@@ -570,44 +570,49 @@ export function ConciergeWidget() {
         </div>
       ) : (
         // ── Collapsed bubble ──────────────────────────────────────────
+        // 3 Dec redesign: a slim dark pill with a real advisor's photo (no
+        // "online" dot: replies aren't live), instead of a big white card with a pulsing
+        // red circle. Phones keep the small red "How can we help?" pill.
         <button
           type="button"
           onClick={openForm}
-          // Mobile: chunky round accent-red pill — eye-catchy against
-          // the site's cream backgrounds without hijacking the whole
-          // viewport. The white card + text layout is kept intact for
-          // md+ so desktop reads exactly as before.
           aria-label={isRtl ? "نساعدك؟" : "How can we help?"}
-          className="group relative flex items-center gap-2 md:gap-4 bg-accent md:bg-white text-white md:text-primary rounded-full md:rounded-2xl shadow-lg shadow-black/25 md:shadow-2xl md:shadow-primary/25 md:ring-1 md:ring-primary/10 pl-1.5 md:pl-4 pr-4 md:pr-7 py-1.5 md:py-4 max-w-md md:hover:shadow-primary/35 md:hover:ring-accent/40 transition-all duration-300 hover:-translate-y-0.5"
+          className="group relative flex items-center gap-2 md:gap-3 rounded-full bg-accent md:bg-[#161413]/90 md:backdrop-blur-md text-white shadow-lg shadow-black/25 md:shadow-[0_18px_40px_-14px_rgba(0,0,0,0.55)] md:ring-1 md:ring-white/10 ps-1.5 pe-4 py-1.5 md:ps-1.5 md:pe-2.5 md:py-1.5 transition-all duration-300 hover:-translate-y-0.5 md:hover:ring-accent/50"
         >
-          <span className="relative flex h-8 w-8 md:h-12 md:w-12 items-center justify-center shrink-0">
-            <span
-              className="absolute hidden md:inline-flex h-full w-full rounded-full bg-accent/30 animate-ping"
-              aria-hidden="true"
-            />
-            <span className="relative inline-flex h-8 w-8 md:h-12 md:w-12 items-center justify-center rounded-full bg-white md:bg-accent text-accent md:text-white md:shadow-md">
-              <MessageCircle className="w-4 h-4 md:w-6 md:h-6" />
+          {/* Phones: icon in a white circle */}
+          <span className="md:hidden relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-accent">
+            <MessageCircle className="w-4 h-4" />
+          </span>
+          {/* Desktop: one of the PLACES advisors */}
+          <span className="relative hidden md:block h-11 w-11 shrink-0">
+            {/* Full-length portrait: zoomed in on the face for the small circle. */}
+            <span className="block h-full w-full overflow-hidden rounded-full ring-2 ring-white/15 bg-[#2a2826]">
+              <img
+                src="/images/optimized/why-places/Ahmed Eslam.JPG"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="h-full w-full object-cover object-[50%_8%] scale-[2.4] origin-[50%_12%]"
+              />
             </span>
           </span>
 
-          {/* Mobile: shows a short label next to the icon so the icon has
-              a "handle" without feeling like a full text card. Desktop keeps
-              the fuller two-line pitch. */}
           <span className={`md:hidden text-[13px] font-semibold whitespace-nowrap ${isRtl ? "text-right" : "text-left"}`}>
             {isRtl ? "نساعدك؟" : "How can we help?"}
           </span>
 
-          <div className={`hidden md:block text-${isRtl ? "right" : "left"} min-w-0 pr-6`}>
-            <p className="text-base md:text-lg font-serif font-bold leading-tight">
-              {t.bubblePrompt}
-            </p>
-            <p className="text-xs text-muted-foreground mt-1 leading-tight">
-              {t.bubbleSub}
-            </p>
-          </div>
+          <span className={`hidden md:block min-w-0 ${isRtl ? "text-right" : "text-left"}`}>
+            <span className="block text-[15px] font-semibold leading-tight text-white">{t.bubblePrompt}</span>
+            <span className="mt-0.5 block text-xs leading-tight text-white/60">{t.bubbleSub}</span>
+          </span>
 
-          {/* Close X — hidden on mobile (icon-only bubble handles both
-              actions on tap: open form. Dismiss is on the expanded card.) */}
+          <span className="hidden md:flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+          </span>
+
+          {/* Close: a quiet × inside the pill, after the arrow (desktop).
+              3 Dec: a white circle on the corner looked broken and got cut
+              off at the screen edge. */}
           <span
             role="button"
             tabIndex={0}
@@ -622,7 +627,7 @@ export function ConciergeWidget() {
                 dismiss();
               }
             }}
-            className={`hidden md:flex absolute top-2 ${isRtl ? "left-2" : "right-2"} items-center justify-center w-6 h-6 rounded-full text-muted-foreground hover:text-accent hover:bg-accent/10 cursor-pointer transition-colors`}
+            className="hidden md:flex h-8 w-6 shrink-0 items-center justify-center rounded-full text-white/45 transition-colors hover:text-white cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </span>

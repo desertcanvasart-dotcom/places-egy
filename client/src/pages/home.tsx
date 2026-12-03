@@ -105,7 +105,7 @@ export default function Home() {
           page instead of stopping at a white box; text sits low and to the
           reading start, with a broker line above the H1; one red button and
           a quiet text link; the numbers are one slim line inside the hero. */}
-      <section className="relative isolate overflow-hidden">
+      <section className="relative isolate overflow-hidden mx-2 md:mx-4 rounded-b-[24px] md:rounded-b-[40px]">
         <div className="absolute inset-0 -z-10">
           <img
             src="/images/hero-section.jpg"
@@ -114,10 +114,10 @@ export default function Home() {
             decoding="async"
             className="h-full w-full object-cover object-[50%_35%]"
           />
-          {/* Dark at the top for the menu, darkest behind the text, then
-              melting into the page colour at the bottom. */}
-          <div className="absolute inset-0 bg-linear-to-b from-[#111111]/70 via-[#111111]/55 to-[#111111]/75" />
-          <div className="absolute inset-x-0 bottom-0 h-32 md:h-40 bg-linear-to-b from-transparent via-[#F5F0EA]/85 to-[#F5F0EA]" />
+          {/* Dark at the top for the menu and deepest at the bottom behind the
+              text and numbers; the photo ends on a clean rounded edge (3 Dec:
+              replaced a fade into the page, which looked dated). */}
+          <div className="absolute inset-0 bg-linear-to-b from-[#111111]/65 via-[#111111]/45 to-[#111111]/85" />
         </div>
 
         <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(88vh,860px)] flex-col justify-end pt-28 pb-6 md:pb-10">
@@ -161,20 +161,22 @@ export default function Home() {
             </div>
           </div>
 
-          {/* The numbers, on the faded (cream) part of the photo. */}
-          <dl className="mt-12 md:mt-20 grid grid-cols-2 md:flex md:flex-wrap gap-x-4 gap-y-2.5 md:gap-x-12 text-primary">
+          {/* The numbers: one slim line under a hairline, inside the photo.
+              Hover: the number turns red and grows a little. */}
+          <dl className="mt-10 md:mt-16 grid grid-cols-2 md:flex md:flex-wrap gap-x-4 gap-y-3 md:gap-x-14 border-t border-white/15 pt-5 md:pt-6 text-white">
             {[
               { end: 50, suffix: "+", label: T ? T.stats.developers : "developers" },
               { end: 1000, suffix: "+", label: T ? T.stats.listings : "listings" },
               { end: 6, suffix: "", label: T ? T.stats.locations : "office districts" },
               { end: 500, suffix: "+", label: T ? T.stats.businesses : "businesses helped" },
             ].map((s) => (
-              <div key={s.label} className="flex items-baseline gap-2">
+              <div key={s.label} className="group flex cursor-default items-baseline gap-3">
                 <dt className="sr-only">{s.label}</dt>
-                <dd dir="ltr" className="font-serif text-xl md:text-3xl font-bold tabular-nums">
+                {/* Grows from its centre (never into the label beside it). */}
+                <dd dir="ltr" className="inline-block origin-bottom font-serif text-xl md:text-3xl font-bold tabular-nums transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-accent">
                   <CountUp end={s.end} duration={2500} suffix={s.suffix} />
                 </dd>
-                <dd className="whitespace-nowrap text-[13px] md:text-sm text-primary/70">{s.label}</dd>
+                <dd className="whitespace-nowrap text-[13px] md:text-sm text-white/65 transition-colors duration-300 group-hover:text-white">{s.label}</dd>
               </div>
             ))}
           </dl>
