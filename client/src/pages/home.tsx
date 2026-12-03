@@ -53,6 +53,10 @@ import {
 // "/" and its Arabic twin "/ar" (29 Nov): one template, Arabic text from
 // lib/home-ar.ts. The server renders the same Arabic copy for crawlers
 // (renderHomeAr) including the Arabic FAQ JSON-LD.
+// "Recently closed" deals strip: hidden for now (3 Dec, user's call: it didn't
+// sit well under the wide hero). Set to true to bring it back.
+const SHOW_RECENT_DEALS = false;
+
 export default function Home() {
   const [rawPath] = useLocation();
   const isAr = langOfPath(rawPath) === "ar";
@@ -186,6 +190,7 @@ export default function Home() {
       {/* Latest closed deals — extra top margin + a small section eyebrow
           so it reads as its own moment on the page instead of a second
           card stacked on the stats above. */}
+      {SHOW_RECENT_DEALS && (
       <FadeInSection>
         <section className="pt-14 md:pt-20 pb-6">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
@@ -196,6 +201,7 @@ export default function Home() {
           </div>
         </section>
       </FadeInSection>
+      )}
 
       {/* Curated Opportunities */}
       <FadeInSection>
