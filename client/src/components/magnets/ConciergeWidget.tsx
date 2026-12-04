@@ -590,7 +590,9 @@ export function ConciergeWidget() {
           type="button"
           onClick={openForm}
           aria-label={isRtl ? "نساعدك؟" : "How can we help?"}
-          className="group relative flex items-center md:gap-3 rounded-full md:bg-[#F5F0EA] text-primary md:shadow-[0_18px_44px_-14px_rgba(17,17,17,0.45)] md:ring-1 md:ring-primary/10 md:ps-1.5 md:pe-2.5 md:py-1.5 transition-all duration-300 hover:-translate-y-0.5 md:hover:ring-accent/50"
+          // concierge-nudge: a slow zoom in and out to catch the eye (4 Dec);
+          // pauses on hover, off for reduced motion (index.css).
+          className="concierge-nudge group relative flex items-center md:gap-3 rounded-full md:bg-[#F5F0EA] text-primary md:shadow-[0_18px_44px_-14px_rgba(17,17,17,0.45)] md:ring-1 md:ring-primary/10 md:ps-1.5 md:pe-2.5 md:py-1.5 transition-all duration-300 hover:-translate-y-0.5 md:hover:ring-accent/50"
         >
           {/* Phones: round advisor photo + small red chat badge */}
           <span className="md:hidden relative block h-13 w-13 shrink-0">

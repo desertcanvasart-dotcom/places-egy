@@ -135,8 +135,11 @@ export default function Home() {
               line + buttons on the right; phones stack them as before.
               It starts on the same edge as the headline (left in English,
               right in Arabic), not centred: centred, it lined up with
-              nothing and looked off. */}
-          <HeroWordmark className="mb-auto w-full text-white lg:w-[min(80%,max(20rem,calc((100svh-35rem)*4.36)))] xl:w-[min(80%,max(24rem,calc((100svh-33rem)*4.36)))]" />
+              nothing and looked off. The letters sit 2.2% inside their box
+              (82 of 3750 units), so the box is pulled out by that much and
+              the P's stem lines up with the headline (the S's edge in
+              Arabic). */}
+          <HeroWordmark className="mb-auto w-full text-white lg:[--wm-w:min(80%,max(20rem,calc((100svh-35rem)*4.36)))] xl:[--wm-w:min(80%,max(24rem,calc((100svh-33rem)*4.36)))] lg:w-(--wm-w) lg:ms-[calc(var(--wm-w)*-0.0219)] lg:rtl:ms-[calc(var(--wm-w)*-0.0223)]" />
           <div className="mt-6 max-w-3xl text-white lg:mt-10 lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
             <div>
               <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">

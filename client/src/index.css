@@ -701,3 +701,21 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-wordmark path { animation: none; }
 }
+
+/* "Looking for an office?" pop-up (4 Dec): a slow zoom in and out every few
+   seconds so it catches the eye. Animates `scale` (not `transform`) so it
+   doesn't fight the hover lift (Tailwind's `translate`). */
+@keyframes conciergeNudge {
+  0%, 36%, 100% { scale: 1; }
+  18% { scale: 1.06; }
+}
+.concierge-nudge {
+  animation: conciergeNudge 3.2s ease-in-out 1s infinite;
+}
+.concierge-nudge:hover,
+.concierge-nudge:focus-visible {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .concierge-nudge { animation: none; }
+}
