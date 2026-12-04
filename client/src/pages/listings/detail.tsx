@@ -775,9 +775,9 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                 <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
                   {A ? A.interested : "Interested in this unit?"}
                 </p>
-                <h3 className="text-lg font-serif font-bold text-primary mb-1">
+                <h2 className="text-lg font-serif font-bold text-primary mb-1">
                   {A ? A.talkAdvisor : "Talk to a PLACES advisor"}
-                </h3>
+                </h2>
                 <p className="text-sm text-muted-foreground mb-6">
                   {A ? A.talkAdvisorLead : "Get more details, schedule a viewing, or ask about availability."}
                 </p>

@@ -694,13 +694,16 @@ export async function renderListing(l: SeoListing): Promise<string> {
   const body =
     `<article><h1>${esc(title)}</h1>` +
     (photo ? `<img src="${esc(photo)}" alt="${esc(title)}" width="1200" height="800">` : "") +
-    `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` +
+    // Section titles are H2, in the same order as the page (4 Dec).
+    `<h2>About this unit</h2>` +
     (descriptionParagraphs(l.description ?? "") || `<p>${esc(meta.description)}</p>`) +
+    `<h2>Unit details</h2>` +
+    `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` +
     `</article>` +
     (l.transaction_type === "rent" && l.rental_status !== "rented" ? tenantRepHtml("listing", esc) : "") +
     (landing ? `<p>See all <a href="${landing.path}">${esc(landing.heading)}</a></p>` : "") +
     (locSlug ? `<p><a href="/locations/${locSlug}">More offices in ${esc(l.location ?? "")}</a></p>` : "") +
-    (similar.length ? `<h2>Similar units</h2>${listingLinks(similar)}` : "") +
+    (similar.length ? `<h2>Check out similar units</h2>${listingLinks(similar)}` : "") +
     `<p><a href="/listings">Browse all listings</a></p>`;
 
   return injectBody(injectJsonLd(injectMeta(shell(), meta), listingSchema({ ...l, title })), body);
@@ -862,8 +865,10 @@ export async function renderListingAr(l: SeoListing): Promise<string> {
   const body =
     `<article><h1>${esc(title)}</h1>` +
     (photo ? `<img src="${esc(photo)}" alt="${esc(title)}" width="1200" height="800">` : "") +
-    `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` +
+    `<h2>عن الوحدة</h2>` +
     (descriptionParagraphs(descriptionAr) || `<p>${esc(meta.description)}</p>`) +
+    `<h2>تفاصيل الوحدة</h2>` +
+    `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` +
     `</article>` +
     (landing ? `<p><a href="${ar(landing.path)}">${esc(`تصفح كل ${dealHeadingAr(landing.path.split("/")[1] as DealSlug, areaAr(l.location))}`)}</a></p>` : "") +
     (locSlug ? `<p><a href="${ar(`/locations/${locSlug}`)}">${esc(`المزيد من المكاتب في ${areaAr(l.location)}`)}</a></p>` : "") +
