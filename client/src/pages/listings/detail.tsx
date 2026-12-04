@@ -427,10 +427,15 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                 one cohesive vertical group. Heart sits above the price
                 so the whole right side reads as one column instead of
                 a floating heart + a bottom-anchored price. */}
-            <div className="flex flex-col items-start md:items-end shrink-0 gap-3">
-              <FavoriteButton listingId={listing.id} size="lg" />
+            {/* Phones (4 Dec): the heart sits at the end of the price row
+                instead of on its own line, so the photo comes up sooner. */}
+            <div className="flex flex-col items-start md:items-end shrink-0 gap-3 w-full md:w-auto">
+              <div className="hidden md:block">
+                <FavoriteButton listingId={listing.id} size="lg" />
+              </div>
+              <div className="flex w-full items-center justify-between gap-3 md:block md:w-auto">
               {listing.price != null && (
-                <div className="md:text-end">
+                <div className="min-w-0 md:text-end">
                   <div className="flex items-baseline gap-1.5 md:justify-end">
                     <span className="text-3xl md:text-4xl font-bold text-primary font-serif">
                       {A ? money(listing.price) : listing.price.toLocaleString()}
@@ -480,6 +485,10 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                   )}
                 </div>
               )}
+                <div className="md:hidden ms-auto shrink-0">
+                  <FavoriteButton listingId={listing.id} size="lg" />
+                </div>
+              </div>
               <Button
                 type="button"
                 onClick={() => setViewingOpen(true)}
