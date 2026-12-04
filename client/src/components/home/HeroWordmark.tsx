@@ -12,7 +12,8 @@ import { heroLogo } from "@/lib/hero-logo";
  * locked to the scroll (GSAP ScrollTrigger), then hands over to the bar's own
  * logo (lib/hero-logo.ts). Lenis smooths wheel scrolling on this page only,
  * on mouse/trackpad devices; phones keep native scrolling.
- * Less motion: no rise and no travel; the bar's logo comes back once the
+ * Desktop: the whole hero also shrinks into a rounded card as it scrolls away.
+ * Less motion: no rise, travel or shrink; the bar's logo comes back once the
  * wordmark has scrolled away.
  *
  * The letters are a vector trace of /images/places-logo.png (same 3750:1150
@@ -33,6 +34,8 @@ const VB_W = 3750;
 const FULL_H = 1150;
 const VB_Y = 130;
 const VB_H = 860;
+// How small the hero gets on desktop as it scrolls away.
+const SHRINK_TO = 0.9;
 
 export function HeroWordmark({ className }: { className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -82,21 +85,74 @@ export function HeroWordmark({ className }: { className?: string }) {
           lockWatch.observe(document.body, { attributes: true, attributeFilter: ["data-scroll-locked"] });
         }
 
+        // Desktop (4 Dec): the whole hero shrinks into a rounded card as it
+        // scrolls away (scale from its bottom edge, so it stays attached to
+        // the section below; the top corners round off too). Phones and
+        // less-motion keep the hero as it is.
+        const section = wrap.closest("section") as HTMLElement | null;
+        // Layout position (ignores CSS transforms, unlike getBoundingClientRect).
+        const offset = (el: HTMLElement) => {
+          let x = 0;
+          let y = 0;
+          for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) {
+            x += e.offsetLeft;
+            y += e.offsetTop;
+          }
+          return { x, y };
+        };
+        // Scroll at which the hero has fully left the screen.
+        const heroEnd = () => (section ? offset(section).y + section.offsetHeight : 1);
+
+        const mm = gsap.matchMedia();
+        let shrinking = false;
+        if (section) {
+          mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+            shrinking = true;
+            gsap.fromTo(
+              section,
+              { scale: 1, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
+              {
+                scale: SHRINK_TO,
+                borderTopLeftRadius: 40,
+                borderTopRightRadius: 40,
+                ease: "none",
+                transformOrigin: "50% 100%",
+                scrollTrigger: { start: 0, end: () => heroEnd(), scrub: true, invalidateOnRefresh: true },
+              },
+            );
+            return () => {
+              shrinking = false;
+            };
+          });
+        }
         // How far you scroll before the wordmark lands in the bar.
         const dist = () => Math.round(Math.min(window.innerHeight * 0.45, 400));
-        // Where the bar's logo sits, relative to the wordmark at that scroll.
+        // Where the wordmark must be (in the hero's own, unscaled frame) so
+        // that, after the hero's shrink at that scroll, it sits exactly on the
+        // bar's logo.
         const target = () => {
           const nav = document.querySelector<HTMLElement>("[data-nav-logo]");
-          const w = wrap.getBoundingClientRect();
-          if (!nav || !w.width) return { x: 0, y: 0, s: 1 };
+          const W = wrap.offsetWidth;
+          if (!nav || !W) return { x: 0, y: 0, s: 1 };
           const n = nav.getBoundingClientRect();
           const navW = n.width || (n.height * VB_W) / FULL_H;
-          const s = navW / w.width;
-          const docTop = w.top + window.scrollY;
           // The wordmark's top edge is VB_Y down the bar logo's frame.
           const navTop = n.top + (VB_Y * n.height) / FULL_H;
+          const D = dist();
+          let k = 1;
+          let ox = 0;
+          let oy = 0;
+          if (shrinking && section) {
+            const sp = offset(section);
+            k = 1 - (1 - SHRINK_TO) * Math.min(1, D / heroEnd());
+            ox = sp.x + section.offsetWidth / 2;
+            oy = sp.y + section.offsetHeight - D;
+          }
+          const lx = ox + (n.left - ox) / k;
+          const ly = oy + (navTop - oy) / k;
+          const wp = offset(wrap);
           // y is the eased part only; `hold` cancels the page scroll.
-          return { x: n.left - w.left, y: navTop - docTop, s };
+          return { x: lx - wp.x, y: ly - wp.y, s: navW / (k * W) };
         };
 
         const landed = (p: number) => {
@@ -151,6 +207,7 @@ export function HeroWordmark({ className }: { className?: string }) {
           lockWatch?.disconnect();
           if (tick) gsap.ticker.remove(tick);
           lenis?.destroy();
+          mm.revert();
         };
       })
       // If the scripts fail to load, give the bar its logo back.
