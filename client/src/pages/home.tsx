@@ -244,13 +244,14 @@ export default function Home() {
         </section>
       </FadeInSection>
 
-      {/* Buy / Rent (2 Dec redesign): two big text links between hairlines,
-          no boxes or photos, so the page breathes between the services
-          photo panel above and the dark "how it works" band below. */}
+      {/* Buy / Rent (2 Dec redesign): two big text links, no boxes or
+          photos, so the page breathes between the services photo panel above
+          and the dark "how it works" band below. No lines (4 Dec, user's
+          call; the divider also landed on the outer edge in Arabic). */}
       <FadeInSection>
         <section className="py-10 md:py-16">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <div className="grid md:grid-cols-2 border-y border-primary/15 md:divide-x md:rtl:divide-x-reverse divide-primary/15">
+            <div className="grid md:grid-cols-2 md:gap-10">
               {[
                 { href: L("/buy"), icon: Coins, eyebrow: T ? T.buy.eyebrow : "Buying", title: T ? T.buy.title : "Buy an office", desc: T ? T.buy.desc : "Units direct from developers, resale offices and leased offices that pay rent.", cta: T ? T.buy.cta : "Browse offices for sale" },
                 { href: L("/rent"), icon: Building2, eyebrow: T ? T.rent.eyebrow : "Renting", title: T ? T.rent.title : "Rent an office", desc: T ? T.rent.desc : "Every office available to rent, with a broker on your side for free.", cta: T ? T.rent.cta : "Browse offices for rent" },
@@ -258,7 +259,7 @@ export default function Home() {
                 <Link
                   key={d.href}
                   href={d.href}
-                  className={`group relative flex items-end justify-between gap-6 py-8 md:py-12 ${i === 0 ? "md:pe-10 border-b md:border-b-0 border-primary/15" : "md:ps-10"}`}
+                  className={`group relative flex items-end justify-between gap-6 py-8 md:py-12 ${i === 0 ? "md:pe-6" : "md:ps-6"}`}
                 >
                   <div>
                     <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
