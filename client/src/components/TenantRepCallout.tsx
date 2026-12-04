@@ -16,11 +16,13 @@ export function TenantRepCallout({ variant = "rent", className = "", lang = "en"
   const ar = lang === "ar";
   return (
     <aside className={`overflow-hidden rounded-3xl bg-primary text-white ${className}`}>
-      <div className="grid lg:grid-cols-[1.4fr_1fr]">
+      {/* grid-cols-1 = minmax(0,1fr): a wide button can no longer stretch the column past the card on phones (4 Dec). */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr]">
         <div className="p-6 md:p-10">
           <h2 className="text-2xl md:text-3xl font-serif font-bold leading-tight tracking-[-0.02em] text-white">{c.title}</h2>
-          <p className="mt-2 text-base md:text-lg text-white/70">{c.lead}</p>
-          <ul className="mt-6 space-y-3">
+          {/* Phones: title + three points say it; the lead line shows from md up. */}
+          <p className="hidden md:block mt-2 text-lg text-white/70">{c.lead}</p>
+          <ul className="mt-5 md:mt-6 space-y-3">
             {c.points.map((p) => (
               <li key={p} className="flex items-start gap-3 text-white/90">
                 <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
@@ -34,13 +36,13 @@ export function TenantRepCallout({ variant = "rent", className = "", lang = "en"
         <div className="flex flex-col justify-center bg-white/[0.05] p-6 md:px-10 md:py-8 lg:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:flex-col lg:items-start lg:justify-center">
             <div>
-              <p className="font-serif text-5xl md:text-6xl font-bold leading-none tracking-[-0.03em] text-white">{ar ? "0 ج.م" : "EGP 0"}</p>
-              <p className="mt-3 text-sm md:text-base text-white/70">{ar ? "للمستأجر. المالك هو من يدفع أتعابنا." : "for tenants. The landlord pays our fee."}</p>
+              <p className="font-serif text-4xl md:text-6xl font-bold leading-none tracking-[-0.03em] text-white">{ar ? "0 ج.م" : "EGP 0"}</p>
+              <p className="mt-2 md:mt-3 text-sm md:text-base text-white/70">{ar ? "للمستأجر. المالك هو من يدفع أتعابنا." : "for tenants. The landlord pays our fee."}</p>
             </div>
-            <div className="flex flex-col items-start gap-4">
+            <div className="flex w-full md:w-auto flex-col items-start gap-4">
               <RequirementsTrigger config={{ intent: "rent", pageName: c.formPage }} fallbackHref="/contact">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-semibold px-6 h-12 text-base">
-                  {ar ? "أرسل طلبك" : "Send us your requirements"} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
+                <Button size="lg" className="w-full md:w-auto justify-center bg-accent hover:bg-accent/90 text-white font-semibold px-6 h-12 text-base">
+                  {ar ? "أرسل طلبك" : <><span className="md:hidden">Send your requirements</span><span className="hidden md:inline">Send us your requirements</span></>} <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
                 </Button>
               </RequirementsTrigger>
               <Link
