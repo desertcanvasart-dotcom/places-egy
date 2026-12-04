@@ -135,13 +135,16 @@ export default function Home() {
               headline sits on the left and the intro line + buttons on the
               right; phones stack them. */}
           <HeroWordmark className="mb-auto w-full text-white lg:hidden" />
-          <div className="mt-6 max-w-3xl text-white lg:mt-10 lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
+          {/* Desktop (4 Dec): with no wordmark above it, the text block sits
+              in the middle of the photo (auto margins), the numbers stay on
+              the bottom edge, so there's no big empty band at the top. */}
+          <div className="mt-6 max-w-3xl text-white lg:my-auto lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
             <div>
               <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                 {T ? T.heroEyebrow : "Office real estate broker in Cairo"}
               </p>
-              <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
+              <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
                 {T ? (
                   <>
                     {T.h1.before}
