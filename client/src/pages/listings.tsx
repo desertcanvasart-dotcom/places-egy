@@ -24,7 +24,7 @@ import { useDocumentMeta } from "@/lib/use-document-meta";
 import { arabicListingTitle, furnishingAr } from "@/lib/listing-text-ar";
 import { LISTINGS_AR } from "@/lib/listings-browse-ar";
 import { Button } from "@/components/ui/button";
-import { Search, LayoutGrid, List, Map as MapIcon } from "lucide-react";
+import { Search, LayoutGrid, List, Map as MapIcon, ArrowUpDown } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -437,7 +437,9 @@ export default function ListingsPage() {
               )}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Phones (4 Dec): one row, Map on one side and Sort on the other,
+              short labels; desktop keeps the full labels and grid/list switch. */}
+          <div className="flex items-center justify-between md:justify-start gap-2">
             <div className="hidden md:flex items-center gap-1 bg-white border border-border/60 rounded-full p-1">
               <button
                 onClick={() => setViewMode("grid")}
@@ -459,17 +461,19 @@ export default function ListingsPage() {
                 onClick={() => (isDesktop ? setDesktopMapHidden((h) => !h) : setViewMode((v) => (v === "map" ? "grid" : "map")))}
                 aria-label={A ? (mapOpen ? A.hideMap : A.showMap) : mapOpen ? "Hide map" : "Show map"}
                 aria-pressed={mapOpen}
-                className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border text-sm font-medium transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1.5 h-10 px-4 rounded-full border text-sm font-medium transition-colors ${
                   mapOpen ? "bg-primary text-white border-primary" : "bg-white text-primary border-border/60 hover:border-primary/40"
                 }`}
               >
                 <MapIcon className="w-4 h-4" />
-                {A ? (mapOpen ? A.hideMap : A.showMap) : mapOpen ? "Hide map" : "Show map"}
+                <span className="md:hidden">{A ? "الخريطة" : "Map"}</span>
+                <span className="hidden md:inline">{A ? (mapOpen ? A.hideMap : A.showMap) : mapOpen ? "Hide map" : "Show map"}</span>
               </button>
             )}
             <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)} dir={A ? "rtl" : "ltr"}>
-              <SelectTrigger aria-label={A ? A.sortAria : "Sort listings"} className="w-auto h-10 px-4 gap-1.5 rounded-full bg-white border-border/60 text-sm">
-                <span className="text-muted-foreground">{A ? A.sortLabel : "Sort:"}</span>
+              <SelectTrigger aria-label={A ? A.sortAria : "Sort listings"} className="w-auto min-w-0 h-10 px-4 gap-1.5 rounded-full bg-white border-border/60 text-sm shadow-none">
+                <ArrowUpDown className="md:hidden w-4 h-4 shrink-0 text-muted-foreground" aria-hidden />
+                <span className="max-md:sr-only text-muted-foreground">{A ? A.sortLabel : "Sort:"}</span>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
