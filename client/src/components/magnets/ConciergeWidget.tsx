@@ -304,10 +304,10 @@ export function ConciergeWidget() {
       // pinned under the navbar). Book-a-Meeting is desktop-only, and the
       // PDF magnet never shows at the same time (magnet-coord).
       // Desktop: top-right, below the navbar, sliding down on entry.
-      className={`fixed left-4 bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] md:bottom-auto md:top-24 ${
-        // Desktop: top corner opposite the reading start (right in English,
-        // left in Arabic) so it never sits on the hero text (3 Dec).
-        isRtl ? "md:left-6 md:right-auto" : "md:left-auto md:right-6"
+      className={`fixed bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] md:bottom-auto md:top-24 ${
+        // Corner where lines end, not where they start (right in English,
+        // left in Arabic), on phones and desktop, so it covers less text.
+        isRtl ? "left-4 md:left-6 md:right-auto" : "right-4 md:left-auto md:right-6"
       } z-40 max-w-[calc(100vw-2rem)] transition-all duration-400 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-8 md:-translate-y-8 opacity-0 pointer-events-none"
       }`}
@@ -577,16 +577,26 @@ export function ConciergeWidget() {
         // 3 Dec redesign: a slim cream pill (brand background colour: stands out on
         // the dark hero without stark white) with a real advisor's photo (no
         // "online" dot: replies aren't live), instead of a big white card with a pulsing
-        // red circle. Phones keep the small red "How can we help?" pill.
+        // red circle. Phones (4 Dec): just a round advisor photo with a small red
+        // chat badge, like a chat launcher; the wide red pill sat on content.
         <button
           type="button"
           onClick={openForm}
           aria-label={isRtl ? "نساعدك؟" : "How can we help?"}
-          className="group relative flex items-center gap-2 md:gap-3 rounded-full bg-accent md:bg-[#F5F0EA] text-white md:text-primary shadow-lg shadow-black/25 md:shadow-[0_18px_44px_-14px_rgba(17,17,17,0.45)] md:ring-1 md:ring-primary/10 ps-1.5 pe-4 py-1.5 md:ps-1.5 md:pe-2.5 md:py-1.5 transition-all duration-300 hover:-translate-y-0.5 md:hover:ring-accent/50"
+          className="group relative flex items-center md:gap-3 rounded-full md:bg-[#F5F0EA] text-primary md:shadow-[0_18px_44px_-14px_rgba(17,17,17,0.45)] md:ring-1 md:ring-primary/10 md:ps-1.5 md:pe-2.5 md:py-1.5 transition-all duration-300 hover:-translate-y-0.5 md:hover:ring-accent/50"
         >
-          {/* Phones: icon in a white circle */}
-          <span className="md:hidden relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-accent">
-            <MessageCircle className="w-4 h-4" />
+          {/* Phones: round advisor photo + small red chat badge */}
+          <span className="md:hidden relative block h-13 w-13 shrink-0">
+            <img
+              src="/images/optimized/advisors/ahmed-eslam.jpg"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="h-full w-full rounded-full object-cover ring-[3px] ring-white bg-[#2a2826] shadow-[0_10px_28px_-8px_rgba(17,17,17,0.55)]"
+            />
+            <span className="absolute -top-0.5 -end-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white ring-2 ring-white" aria-hidden="true">
+              <MessageCircle className="h-3 w-3" />
+            </span>
           </span>
           {/* Desktop: one of the PLACES advisors */}
           <span className="relative hidden md:block h-11 w-11 shrink-0">
@@ -600,10 +610,6 @@ export function ConciergeWidget() {
                 className="h-full w-full object-cover object-[50%_0%] scale-[1.9] origin-[50%_4%]"
               />
             </span>
-          </span>
-
-          <span className={`md:hidden text-[13px] font-semibold whitespace-nowrap ${isRtl ? "text-right" : "text-left"}`}>
-            {isRtl ? "نساعدك؟" : "How can we help?"}
           </span>
 
           <span className={`hidden md:block min-w-0 ${isRtl ? "text-right" : "text-left"}`}>
