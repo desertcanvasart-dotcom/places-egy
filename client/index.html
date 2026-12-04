@@ -159,6 +159,19 @@
       gtag('config', 'G-V2FVS9XZ5D', { send_page_view: false });
     </script>
 
+    <!-- Google Tag Manager (GTM-MJLD9Z5Q), added 4 Dec 2026. Google's standard
+         snippet. It sits after the consent defaults above, so every tag in the
+         container follows the same consent (analytics on outside the EEA/UK/CH,
+         ad storage off until "Accept all"). GA4 is already sent directly by
+         gtag above: do not add a GA4 tag for G-V2FVS9XZ5D inside the container,
+         or page views and events are counted twice. -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MJLD9Z5Q');</script>
+    <!-- End Google Tag Manager -->
+
     <!-- Microsoft Clarity — session recordings, heatmaps, click tracking.
          Only loads after the user accepts cookies (respects the same
          cookie_consent localStorage flag GA4 uses). CookieBanner.tsx also
@@ -192,6 +205,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Cairo:wght@300..900&display=swap" rel="stylesheet">
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MJLD9Z5Q" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <!--
       Crawlable skip-nav — anchors to the site's key pages, present in the
       raw pre-JS HTML so search engines and AI answer engines that don't

@@ -28,6 +28,7 @@ if (process.env.NODE_ENV === "production") {
             "'self'",
             "'unsafe-inline'",
             "https://www.googletagmanager.com",
+            "https://tagassistant.google.com",
             "https://www.google-analytics.com",
             "https://maps.googleapis.com",
             "https://maps.gstatic.com",
@@ -39,6 +40,10 @@ if (process.env.NODE_ENV === "production") {
           "connect-src": [
             "'self'",
             "https://www.google-analytics.com",
+            // Google Tag Manager (GTM-MJLD9Z5Q, 4 Dec) + GA4 regional collect endpoints.
+            "https://www.googletagmanager.com",
+            "https://*.google-analytics.com",
+            "https://*.analytics.google.com",
             "https://*.supabase.co",
             "https://basemaps.cartocdn.com",
             "https://*.basemaps.cartocdn.com",
@@ -60,7 +65,8 @@ if (process.env.NODE_ENV === "production") {
             "https://assets.calendly.com",
           ],
           "font-src": ["'self'", "https://fonts.gstatic.com", "data:"],
-          "frame-src": ["'self'", "https://calendly.com", "https://*.calendly.com"],
+          // googletagmanager.com: GTM's noscript frame and its Preview/debug mode.
+          "frame-src": ["'self'", "https://calendly.com", "https://*.calendly.com", "https://www.googletagmanager.com", "https://tagassistant.google.com"],
           "frame-ancestors": ["'none'"],
         },
       },
