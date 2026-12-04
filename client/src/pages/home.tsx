@@ -126,25 +126,23 @@ export default function Home() {
           <div className="absolute inset-0 bg-linear-to-b from-[#111111]/65 via-[#111111]/45 to-[#111111]/85" />
         </div>
 
-        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(calc(100svh-1rem),940px)] flex-col justify-end pt-24 lg:pt-28 pb-6 md:pb-10">
+        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(calc(100svh-1rem),940px)] flex-col justify-end pt-24 lg:pt-[5.5rem] pb-6 md:pb-10">
           {/* The big PLACES wordmark (4 Dec): phones and tablets only. Letters
               rise on load, then it shrinks into the menu bar's logo spot as
               you scroll. Desktop has no wordmark (4 Dec, user's call): the
               bar keeps its logo and the whole hero shrinks into a rounded
-              card as it scrolls away (in HeroWordmark). On desktop the
-              headline sits on the left and the intro line + buttons on the
-              right; phones stack them. */}
+              card as it scrolls away (in HeroWordmark). */}
           <HeroWordmark className="mb-auto w-full text-white lg:hidden" />
-          {/* Desktop (4 Dec): with no wordmark above it, the text block sits
-              in the middle of the photo (auto margins), the numbers stay on
-              the bottom edge, so there's no big empty band at the top. */}
-          <div className="mt-6 max-w-3xl text-white lg:my-auto lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
+          {/* Desktop (4 Dec, back to how it was): one stacked column at the
+              bottom of the photo - label, headline, intro, buttons - starting
+              on the left in English and the right in Arabic. */}
+          <div className="mt-6 max-w-3xl text-white lg:mt-0">
             <div>
               <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                 {T ? T.heroEyebrow : "Office real estate broker in Cairo"}
               </p>
-              <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
+              <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl lg:text-[5.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
                 {T ? (
                   <>
                     {T.h1.before}
@@ -159,7 +157,7 @@ export default function Home() {
               </h1>
             </div>
             <div>
-              <p className="mt-5 lg:mt-0 max-w-xl text-base md:text-xl text-white/85 leading-relaxed">
+              <p className="mt-5 max-w-xl text-base md:text-xl text-white/85 leading-relaxed">
                 <span className="sm:hidden">{T ? T.subShort : "Cairo offices, advice you can trust."}</span>
                 <span className="hidden sm:inline">
                   {T ? T.subLong : "Browse offices across Egypt's top business districts with a specialist office real estate broker on your side."}
