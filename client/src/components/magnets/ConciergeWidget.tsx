@@ -158,8 +158,8 @@ export function ConciergeWidget() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorText, setErrorText] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
-  // Homepage on desktop: the pill sits top-right, right on the big PLACES
-  // wordmark, so it waits until the wordmark has moved into the menu bar.
+  // Homepage on desktop: it would sit on the hero (its buttons and intro
+  // line), so it waits until the big wordmark has moved into the menu bar.
   // Phones keep it (bottom corner, clear of the wordmark).
   const heroLogoBig = useHeroLogoBig();
 
@@ -308,14 +308,16 @@ export function ConciergeWidget() {
       // so it never sits on the headline or breadcrumb (it used to be
       // pinned under the navbar). Book-a-Meeting is desktop-only, and the
       // PDF magnet never shows at the same time (magnet-coord).
-      // Desktop: top-right, below the navbar, sliding down on entry.
-      className={`fixed bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] md:bottom-auto md:top-24 ${
+      // Desktop: bottom corner too (4 Dec), sliding up on entry. It used to
+      // sit top-right under the navbar, where it covered filters, search
+      // bars and page headings.
+      className={`fixed bottom-[calc(var(--bottom-bar-offset,4.5rem)+env(safe-area-inset-bottom))] md:bottom-6 ${
         // Corner where lines end, not where they start (right in English,
         // left in Arabic), on phones and desktop, so it covers less text.
         isRtl ? "left-4 md:left-6 md:right-auto" : "right-4 md:left-auto md:right-6"
       } z-40 max-w-[calc(100vw-2rem)] transition-all duration-400 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-8 md:-translate-y-8 opacity-0 pointer-events-none"
-      } ${heroLogoBig && !expanded ? "md:-translate-y-8 md:opacity-0 md:pointer-events-none" : ""}`}
+        visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0 pointer-events-none"
+      } ${heroLogoBig && !expanded ? "md:translate-y-8 md:opacity-0 md:pointer-events-none" : ""}`}
     >
       {expanded ? (
         // ── Expanded form card ──────────────────────────────────────────
@@ -327,7 +329,7 @@ export function ConciergeWidget() {
         <div
           // Phones: anchored above the bottom bar, so leave room for the
           // navbar (5rem) and the bar offset (4.5rem) plus breathing space.
-          className="w-[min(24rem,calc(100vw-2rem))] max-h-[calc(100dvh-11rem)] md:max-h-[calc(100dvh-6rem)] bg-white rounded-2xl shadow-2xl border border-primary/10 overflow-hidden flex flex-col"
+          className="w-[min(24rem,calc(100vw-2rem))] max-h-[calc(100dvh-11rem)] md:max-h-[calc(100dvh-8rem)] bg-white rounded-2xl shadow-2xl border border-primary/10 overflow-hidden flex flex-col"
         >
           <div className="bg-primary px-5 py-4 relative shrink-0">
             <button
