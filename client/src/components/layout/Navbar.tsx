@@ -473,13 +473,13 @@ function AdminOfficesMenuContent() {
             <Link
               key={item.href}
               href={href(item.href)}
-              className="group flex flex-col select-none rounded-lg no-underline outline-none bg-white border border-border/40 px-3 py-3 transition-all hover:border-accent/60 hover:bg-accent/[0.03] hover:-translate-y-0.5 hover:shadow-sm focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
+              className="group/card flex flex-col select-none rounded-lg no-underline outline-none bg-white border border-border/40 px-3 py-3 transition-all hover:border-accent/60 hover:bg-accent/[0.03] hover:-translate-y-0.5 hover:shadow-sm focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
             >
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0 transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0 transition-colors group-hover/card:bg-accent group-hover/card:text-accent-foreground">
                   <Icon className="h-3.5 w-3.5" strokeWidth={2.2} />
                 </div>
-                <div className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors leading-none">
+                <div className="text-sm font-semibold text-foreground leading-none">
                   {text.title}
                 </div>
               </div>
@@ -493,10 +493,10 @@ function AdminOfficesMenuContent() {
       <div className="mt-3 pt-3 border-t border-primary/10">
         <Link
           href={href("/admin")}
-          className="group flex items-center justify-between px-1 py-1 text-xs font-semibold text-primary hover:text-accent transition-colors"
+          className="group/all flex items-center justify-between px-1 py-1 text-xs font-semibold text-primary hover:text-accent transition-colors"
         >
           <span>{t.viewAllAdmin}</span>
-          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/all:translate-x-0.5 rtl:rotate-180 rtl:group-hover/all:-translate-x-0.5" />
         </Link>
       </div>
     </div>
