@@ -10,6 +10,7 @@ import {
   onPopupChange,
   setConciergeOnScreen,
 } from "@/lib/magnet-coord";
+import { useHeroLogoBig } from "@/lib/hero-logo";
 
 // Concierge widget — a friendly bottom-LEFT chat-bubble prompt asking
 // visitors what they're looking for. Positioned opposite the PDF market-
@@ -157,6 +158,10 @@ export function ConciergeWidget() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorText, setErrorText] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  // Homepage on desktop: the pill sits top-right, right on the big PLACES
+  // wordmark, so it waits until the wordmark has moved into the menu bar.
+  // Phones keep it (bottom corner, clear of the wordmark).
+  const heroLogoBig = useHeroLogoBig();
 
   // Shown only on pages the rules in magnet-coord give it, and never while the
   // market report popup is on screen. Leaving for a research page hides it
@@ -310,7 +315,7 @@ export function ConciergeWidget() {
         isRtl ? "left-4 md:left-6 md:right-auto" : "right-4 md:left-auto md:right-6"
       } z-40 max-w-[calc(100vw-2rem)] transition-all duration-400 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-8 md:-translate-y-8 opacity-0 pointer-events-none"
-      }`}
+      } ${heroLogoBig && !expanded ? "md:-translate-y-8 md:opacity-0 md:pointer-events-none" : ""}`}
     >
       {expanded ? (
         // ── Expanded form card ──────────────────────────────────────────

@@ -132,8 +132,11 @@ export default function Home() {
               on phones; on desktop at most 80% wide (4 Dec, less crowded) and as wide as fits, so the whole hero sits
               inside the screen with a cream gap under it (same 16px as the
               sides). On desktop the headline sits on the left and the intro
-              line + buttons on the right; phones stack them as before. */}
-          <HeroWordmark className="mb-auto w-full text-white lg:mx-auto lg:w-[min(80%,max(20rem,calc((100svh-35rem)*4.36)))] xl:w-[min(80%,max(24rem,calc((100svh-33rem)*4.36)))]" />
+              line + buttons on the right; phones stack them as before.
+              It starts on the same edge as the headline (left in English,
+              right in Arabic), not centred: centred, it lined up with
+              nothing and looked off. */}
+          <HeroWordmark className="mb-auto w-full text-white lg:w-[min(80%,max(20rem,calc((100svh-35rem)*4.36)))] xl:w-[min(80%,max(24rem,calc((100svh-33rem)*4.36)))]" />
           <div className="mt-6 max-w-3xl text-white lg:mt-10 lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
             <div>
               <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
