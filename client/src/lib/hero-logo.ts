@@ -28,3 +28,27 @@ export const heroLogo = {
 export function useHeroLogoBig() {
   return useSyncExternalStore(heroLogo.subscribe, heroLogo.get, () => false);
 }
+
+/**
+ * Desktop homepage (4 Dec): true while the hero still fills the screen, so
+ * the "Looking for an office?" pill doesn't land on the hero's buttons.
+ */
+let cover = false;
+const coverSubs = new Set<() => void>();
+export const heroCover = {
+  get: () => cover,
+  set(v: boolean) {
+    if (cover === v) return;
+    cover = v;
+    coverSubs.forEach((f) => f());
+  },
+  subscribe(f: () => void) {
+    coverSubs.add(f);
+    return () => {
+      coverSubs.delete(f);
+    };
+  },
+};
+export function useHeroCovering() {
+  return useSyncExternalStore(heroCover.subscribe, heroCover.get, () => false);
+}

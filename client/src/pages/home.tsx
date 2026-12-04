@@ -127,19 +127,14 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(calc(100svh-1rem),940px)] flex-col justify-end pt-24 lg:pt-28 pb-6 md:pb-10">
-          {/* The big PLACES wordmark (4 Dec): letters rise on load, then it
-              shrinks into the menu bar's logo spot as you scroll. Full width
-              on phones; on desktop at most 80% wide (4 Dec, less crowded) and as wide as fits, so the whole hero sits
-              inside the screen with a cream gap under it (same 16px as the
-              sides). On desktop the headline sits on the left and the intro
-              line + buttons on the right; phones stack them as before.
-              It starts on the same edge as the headline (left in English,
-              right in Arabic), not centred: centred, it lined up with
-              nothing and looked off. The letters sit 2.2% inside their box
-              (82 of 3750 units), so the box is pulled out by that much and
-              the P's stem lines up with the headline (the S's edge in
-              Arabic). */}
-          <HeroWordmark className="mb-auto w-full text-white lg:[--wm-w:min(80%,max(20rem,calc((100svh-35rem)*4.36)))] xl:[--wm-w:min(80%,max(24rem,calc((100svh-33rem)*4.36)))] lg:w-(--wm-w) lg:ms-[calc(var(--wm-w)*-0.0219)] lg:rtl:ms-[calc(var(--wm-w)*-0.0223)]" />
+          {/* The big PLACES wordmark (4 Dec): phones and tablets only. Letters
+              rise on load, then it shrinks into the menu bar's logo spot as
+              you scroll. Desktop has no wordmark (4 Dec, user's call): the
+              bar keeps its logo and the whole hero shrinks into a rounded
+              card as it scrolls away (in HeroWordmark). On desktop the
+              headline sits on the left and the intro line + buttons on the
+              right; phones stack them. */}
+          <HeroWordmark className="mb-auto w-full text-white lg:hidden" />
           <div className="mt-6 max-w-3xl text-white lg:mt-10 lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
             <div>
               <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">

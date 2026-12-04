@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import { heroLogo } from "@/lib/hero-logo";
+import { heroCover, heroLogo } from "@/lib/hero-logo";
 
 /*
  * The homepage hero's big PLACES wordmark (4 Dec).
@@ -12,7 +12,9 @@ import { heroLogo } from "@/lib/hero-logo";
  * locked to the scroll (GSAP ScrollTrigger), then hands over to the bar's own
  * logo (lib/hero-logo.ts). Lenis smooths wheel scrolling on this page only,
  * on mouse/trackpad devices; phones keep native scrolling.
- * Desktop: the whole hero also shrinks into a rounded card as it scrolls away.
+ * Phones and tablets only (4 Dec): on desktop (1024px+) there is no big
+ * wordmark; the bar shows its own logo and the whole hero just shrinks into a
+ * rounded card as it scrolls away.
  * Less motion: no rise, travel or shrink; the bar's logo comes back once the
  * wordmark has scrolled away.
  *
@@ -36,16 +38,24 @@ const VB_Y = 130;
 const VB_H = 860;
 // How small the hero gets on desktop as it scrolls away.
 const SHRINK_TO = 0.9;
+// The big wordmark and its move into the bar: below 1024px only.
+const SMALL = "(max-width: 1023px)";
+const DESKTOP = "(min-width: 1024px)";
 
 export function HeroWordmark({ className }: { className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const holdRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
-  // Hide the bar's small logo before the first paint.
+  // Phones: hide the bar's small logo before the first paint. Desktop keeps
+  // it (no big wordmark there) but holds the pill until you scroll.
   useLayoutEffect(() => {
-    heroLogo.set(true);
-    return () => heroLogo.set(false);
+    heroLogo.set(window.matchMedia(SMALL).matches);
+    heroCover.set(window.matchMedia(DESKTOP).matches);
+    return () => {
+      heroLogo.set(false);
+      heroCover.set(false);
+    };
   }, []);
 
   useEffect(() => {
@@ -88,7 +98,7 @@ export function HeroWordmark({ className }: { className?: string }) {
         // Desktop (4 Dec): the whole hero shrinks into a rounded card as it
         // scrolls away (scale from its bottom edge, so it stays attached to
         // the section below; the top corners round off too). Phones and
-        // less-motion keep the hero as it is.
+        // less-motion keep the hero as it is. No wordmark on desktop.
         const section = wrap.closest("section") as HTMLElement | null;
         // Layout position (ignores CSS transforms, unlike getBoundingClientRect).
         const offset = (el: HTMLElement) => {
@@ -103,11 +113,11 @@ export function HeroWordmark({ className }: { className?: string }) {
         // Scroll at which the hero has fully left the screen.
         const heroEnd = () => (section ? offset(section).y + section.offsetHeight : 1);
 
+        // How far you scroll before the wordmark lands in the bar.
+        const dist = () => Math.round(Math.min(window.innerHeight * 0.45, 400));
         const mm = gsap.matchMedia();
-        let shrinking = false;
         if (section) {
-          mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-            shrinking = true;
+          mm.add(`${DESKTOP} and (prefers-reduced-motion: no-preference)`, () => {
             gsap.fromTo(
               section,
               { scale: 1, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
@@ -120,16 +130,21 @@ export function HeroWordmark({ className }: { className?: string }) {
                 scrollTrigger: { start: 0, end: () => heroEnd(), scrub: true, invalidateOnRefresh: true },
               },
             );
-            return () => {
-              shrinking = false;
-            };
           });
         }
-        // How far you scroll before the wordmark lands in the bar.
-        const dist = () => Math.round(Math.min(window.innerHeight * 0.45, 400));
-        // Where the wordmark must be (in the hero's own, unscaled frame) so
-        // that, after the hero's shrink at that scroll, it sits exactly on the
-        // bar's logo.
+        // Desktop: the pill waits until you've scrolled into the page.
+        mm.add(DESKTOP, () => {
+          heroLogo.set(false);
+          ScrollTrigger.create({
+            start: 0,
+            end: () => dist(),
+            onUpdate: (self) => heroCover.set(self.progress < 1),
+            onRefresh: (self) => heroCover.set(self.progress < 1),
+          });
+          return () => heroCover.set(false);
+        });
+        // Where the wordmark must be so it sits exactly on the bar's logo
+        // (phones: the hero doesn't shrink there).
         const target = () => {
           const nav = document.querySelector<HTMLElement>("[data-nav-logo]");
           const W = wrap.offsetWidth;
@@ -138,21 +153,9 @@ export function HeroWordmark({ className }: { className?: string }) {
           const navW = n.width || (n.height * VB_W) / FULL_H;
           // The wordmark's top edge is VB_Y down the bar logo's frame.
           const navTop = n.top + (VB_Y * n.height) / FULL_H;
-          const D = dist();
-          let k = 1;
-          let ox = 0;
-          let oy = 0;
-          if (shrinking && section) {
-            const sp = offset(section);
-            k = 1 - (1 - SHRINK_TO) * Math.min(1, D / heroEnd());
-            ox = sp.x + section.offsetWidth / 2;
-            oy = sp.y + section.offsetHeight - D;
-          }
-          const lx = ox + (n.left - ox) / k;
-          const ly = oy + (navTop - oy) / k;
           const wp = offset(wrap);
           // y is the eased part only; `hold` cancels the page scroll.
-          return { x: lx - wp.x, y: ly - wp.y, s: navW / (k * W) };
+          return { x: n.left - wp.x, y: navTop - wp.y, s: navW / W };
         };
 
         const landed = (p: number) => {
@@ -161,39 +164,45 @@ export function HeroWordmark({ className }: { className?: string }) {
           svg.style.visibility = big ? "" : "hidden";
         };
 
-        let tl: gsap.core.Timeline | null = null;
-        let trigger: ScrollTrigger;
-        if (reduce) {
-          trigger = ScrollTrigger.create({
-            start: 0,
-            end: () => wrap.getBoundingClientRect().bottom + window.scrollY - 80,
-            onUpdate: (self) => heroLogo.set(self.progress < 1),
-            onRefresh: (self) => heroLogo.set(self.progress < 1),
-          });
-        } else {
-          let t = target();
-          gsap.set(svg, { transformOrigin: "0 0" });
-          tl = gsap.timeline({
-            scrollTrigger: {
+        // Phones and tablets: the wordmark's move into the bar. Built inside
+        // the media query so it's undone if the window grows past 1024px.
+        mm.add(SMALL, () => {
+          heroLogo.set(true);
+          if (reduce) {
+            ScrollTrigger.create({
               start: 0,
-              end: () => dist(),
-              scrub: true,
-              invalidateOnRefresh: true,
-              onRefreshInit: () => {
-                t = target();
+              end: () => wrap.getBoundingClientRect().bottom + window.scrollY - 80,
+              onUpdate: (self) => heroLogo.set(self.progress < 1),
+              onRefresh: (self) => heroLogo.set(self.progress < 1),
+            });
+          } else {
+            let t = target();
+            gsap.set(svg, { transformOrigin: "0 0" });
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                start: 0,
+                end: () => dist(),
+                scrub: true,
+                invalidateOnRefresh: true,
+                onRefreshInit: () => {
+                  t = target();
+                },
+                onUpdate: (self) => landed(self.progress),
+                onRefresh: (self) => landed(self.progress),
               },
-              onUpdate: (self) => landed(self.progress),
-              onRefresh: (self) => landed(self.progress),
-            },
-          });
-          // `hold` moves down exactly as far as the page scrolls, so the
-          // wordmark stays put on screen; the SVG then shrinks first and rises
-          // late, so it never crosses the menu labels at full size.
-          tl.fromTo(hold, { y: 0 }, { y: () => dist(), ease: "none" }, 0)
-            .fromTo(svg, { x: 0, scale: 1 }, { x: () => t.x, scale: () => t.s, ease: "power2.out" }, 0)
-            .fromTo(svg, { y: 0 }, { y: () => t.y, ease: "power2.in" }, 0);
-          trigger = tl.scrollTrigger!;
-        }
+            });
+            // `hold` moves down exactly as far as the page scrolls, so the
+            // wordmark stays put on screen; the SVG then shrinks first and rises
+            // late, so it never crosses the menu labels at full size.
+            tl.fromTo(hold, { y: 0 }, { y: () => dist(), ease: "none" }, 0)
+              .fromTo(svg, { x: 0, scale: 1 }, { x: () => t.x, scale: () => t.s, ease: "power2.out" }, 0)
+              .fromTo(svg, { y: 0 }, { y: () => t.y, ease: "power2.in" }, 0);
+          }
+          return () => {
+            heroLogo.set(false);
+            svg.style.visibility = "";
+          };
+        });
         // Fonts and the photo can shift the layout after load.
         const refresh = () => ScrollTrigger.refresh();
         window.addEventListener("load", refresh);
@@ -201,8 +210,6 @@ export function HeroWordmark({ className }: { className?: string }) {
 
         cleanup = () => {
           window.removeEventListener("load", refresh);
-          trigger.kill();
-          tl?.kill();
           gsap.set([hold, svg], { clearProps: "transform,visibility" });
           lockWatch?.disconnect();
           if (tick) gsap.ticker.remove(tick);
@@ -211,7 +218,10 @@ export function HeroWordmark({ className }: { className?: string }) {
         };
       })
       // If the scripts fail to load, give the bar its logo back.
-      .catch(() => heroLogo.set(false));
+      .catch(() => {
+        heroLogo.set(false);
+        heroCover.set(false);
+      });
 
     return () => {
       alive = false;
