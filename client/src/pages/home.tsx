@@ -247,7 +247,9 @@ export default function Home() {
       {/* Buy / Rent (2 Dec redesign): two big text links, no boxes or
           photos, so the page breathes between the services photo panel above
           and the dark "how it works" band below. No lines (4 Dec, user's
-          call; the divider also landed on the outer edge in Arabic). */}
+          call; the divider also landed on the outer edge in Arabic). Text is
+          top-aligned so both titles sit on one line even when one description
+          wraps longer; the arrows line up along the bottom. */}
       <FadeInSection>
         <section className="py-10 md:py-16">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
@@ -259,7 +261,7 @@ export default function Home() {
                 <Link
                   key={d.href}
                   href={d.href}
-                  className={`group relative flex items-end justify-between gap-6 py-8 md:py-12 ${i === 0 ? "md:pe-6" : "md:ps-6"}`}
+                  className={`group relative flex items-start justify-between gap-6 py-8 md:py-12 ${i === 0 ? "md:pe-6" : "md:ps-6"}`}
                 >
                   <div>
                     <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
@@ -275,7 +277,7 @@ export default function Home() {
                   </div>
                   <span
                     aria-hidden
-                    className="flex h-14 w-14 md:h-16 md:w-16 shrink-0 items-center justify-center rounded-full border border-primary/20 text-primary transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:-rotate-45 rtl:group-hover:rotate-45"
+                    className="self-end flex h-14 w-14 md:h-16 md:w-16 shrink-0 items-center justify-center rounded-full border border-primary/20 text-primary transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:-rotate-45 rtl:group-hover:rotate-45"
                   >
                     <ArrowRight className="h-6 w-6 rtl:rotate-180" />
                   </span>
