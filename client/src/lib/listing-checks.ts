@@ -271,7 +271,7 @@ export function listingIssues(l: CheckableListing): ListingIssue[] {
       field: "title",
       current: title,
       conflicting: "",
-      fix: "Fill in the missing part (usually the size) or use Generate title",
+      fix: "Fill in the missing part (usually the size) or use the standard title",
       severity: "block",
     });
   }
@@ -345,8 +345,11 @@ function displayName(raw: string): string {
   return raw.length <= 4 ? raw.toUpperCase() : raw.replace(/\b([a-z])/g, (m) => m.toUpperCase());
 }
 
-// Title built from the structured fields, so title and fields can't disagree:
-// "Office for Rent in Mivida The Place | 114 SQM | Finished"
+// Title built from the structured fields, so title and fields can't disagree.
+// The admin form writes every title this way (4 Dec), so the same unit can't
+// come in twice under differently typed titles:
+// "Office for Rent in Silver Star – 68 SQM | Finished"
+export const TITLE_EXAMPLE = "Office for Rent in Silver Star – 68 SQM | Finished";
 export function suggestedTitle(l: {
   transaction_type?: string | null;
   project?: string | null;
@@ -360,11 +363,24 @@ export function suggestedTitle(l: {
     : l.transaction_type === "sale" ? "Office for Sale"
     : "Office for Rent";
   const place = displayName(l.project?.trim() || l.location_area?.trim() || l.location?.trim() || "");
-  return [
-    place ? `${deal} in ${place}` : deal,
-    l.area_sqm ? `${Number(l.area_sqm).toLocaleString("en-US")} SQM` : null,
-    l.furnishing ? TITLE_CONDITION[l.furnishing] ?? null : null,
-  ]
-    .filter(Boolean)
-    .join(" | ");
+  let title = place ? `${deal} in ${place}` : deal;
+  if (l.area_sqm) title += ` – ${Number(l.area_sqm).toLocaleString("en-US")} SQM`;
+  const condition = l.furnishing ? TITLE_CONDITION[l.furnishing] : undefined;
+  if (condition) title += ` | ${condition}`;
+  return title;
+}
+
+/** What the admin form still needs before it can write the title. */
+export function titleGaps(l: {
+  transaction_type?: string | null;
+  project?: string | null;
+  area_sqm?: number | null;
+  furnishing?: string | null;
+}): string[] {
+  const gaps: string[] = [];
+  if (!l.transaction_type) gaps.push("Transaction Type");
+  if (!l.project?.trim()) gaps.push("Project / building");
+  if (!l.area_sqm) gaps.push("Area (SQM)");
+  if (!l.furnishing || !TITLE_CONDITION[l.furnishing]) gaps.push("Furnishing");
+  return gaps;
 }

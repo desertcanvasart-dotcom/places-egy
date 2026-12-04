@@ -31,7 +31,7 @@ import { humanizeError } from "@/lib/error-messages";
 
 import { adminFetch } from "@/lib/admin-fetch";
 import { rentedLabel } from "@/lib/listing-text";
-import { listingIssues, suggestedTitle } from "@/lib/listing-checks";
+import { listingIssues, suggestedTitle, titleGaps, TITLE_EXAMPLE } from "@/lib/listing-checks";
 
 import {
   DEVELOPER_OPTIONS,
@@ -293,16 +293,33 @@ function ListingFormDialog({
   const queryClient = useQueryClient();
   const [form, setForm] = useState<ListingForm>(EMPTY_FORM);
   const [uploading, setUploading] = useState(false);
+  // Titles are written by the form, not typed (4 Dec): the same unit can't come
+  // in twice under two spellings. New listings are always auto; an existing
+  // listing is auto when its title already matches the format, otherwise it
+  // keeps its old title (and URL) until someone clicks "Use the standard title".
+  const [autoTitle, setAutoTitle] = useState(true);
+  const builtTitle = suggestedTitle(form);
+  const shownTitle = autoTitle ? builtTitle : form.title;
+  const gaps = autoTitle ? titleGaps(form) : [];
   const [issuesChecked, setIssuesChecked] = useState(false);
-  const issues = useMemo(() => listingIssues(form), [form]);
+  const issues = useMemo(() => listingIssues({ ...form, title: shownTitle }), [form, shownTitle]);
   // New listings only: editing an existing copy shouldn't nag on every save.
-  const sameUnit = useMemo(() => (form.id ? [] : sameUnitMatches(form, existing)), [form, existing]);
+  // A new listing whose written title matches another listing's counts too:
+  // same deal, project, size and finishing is almost always the same unit.
+  const sameUnit = useMemo(() => {
+    if (form.id) return [];
+    const key = titleKey(shownTitle);
+    const byTitle = key ? existing.filter((l) => titleKey(l.title) === key) : [];
+    const byFields = sameUnitMatches(form, existing);
+    return [...byFields, ...byTitle.filter((l) => !byFields.some((m) => m.id === l.id))];
+  }, [form, existing, shownTitle]);
   const [differentUnit, setDifferentUnit] = useState(false);
   const blocking = issues.filter((i) => i.severity === "block");
 
   useEffect(() => {
     setIssuesChecked(false);
     setDifferentUnit(false);
+    setAutoTitle(!listing || !listing.title?.trim() || listing.title.trim() === suggestedTitle(listing));
     if (listing) {
       setForm(listing);
     } else {
@@ -408,26 +425,39 @@ function ListingFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="col-span-2 space-y-1.5">
-              <Label className="text-sm font-medium text-primary">Title <span className="text-accent">*</span></Label>
-              <div className="flex gap-2">
-                <Input value={form.title} onChange={(e) => set("title", e.target.value)} className="bg-white" />
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="shrink-0"
-                  onClick={() => set("title", suggestedTitle(form))}
-                  title={`Build the title from the fields: ${suggestedTitle(form)}`}
-                >
-                  Generate title
-                </Button>
+              <Label className="text-sm font-medium text-primary">Title (written for you from the fields below)</Label>
+              <div
+                className="min-h-10 rounded-md border border-input bg-muted/40 px-3 py-2 text-sm text-primary"
+                aria-live="polite"
+                data-testid="listing-title"
+              >
+                {(autoTitle ? form.transaction_type && shownTitle : shownTitle) || <span className="text-muted-foreground">Fill in the fields below</span>}
               </div>
+              <p className="text-xs text-muted-foreground">
+                Format: <span className="font-medium">Office for Rent / Office for Sale / Income Property for Sale in [Project] – [Area] SQM | [Finishing]</span>
+                <br />
+                Example: <span className="font-medium">{TITLE_EXAMPLE}</span>. To change the title, change the Transaction Type, Project, Area or Furnishing.
+              </p>
+              {!autoTitle && (
+                <div className="flex flex-wrap items-center gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
+                  <span>This listing has an older title. The standard one would be: <span className="font-medium">{builtTitle}</span></span>
+                  <Button type="button" size="sm" variant="outline" className="h-7" onClick={() => setAutoTitle(true)}>
+                    Use the standard title
+                  </Button>
+                </div>
+              )}
+              {gaps.length > 0 && (
+                <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-md px-2.5 py-1.5">
+                  To write the title, fill in: {gaps.join(", ")}.
+                </p>
+              )}
               {(() => {
-                const key = titleKey(form.title);
+                const key = titleKey(shownTitle);
                 const matches = key ? existing.filter((l) => l.id !== form.id && titleKey(l.title) === key) : [];
                 return matches.length > 0 ? (
                   <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
                     Another listing already has this title ({matches.map((m) => `#${m.id}`).join(", ")}).
-                    If it's a different unit, make the title more specific; if it's the same unit, edit that one instead.
+                    If it's the same unit, edit that one instead of adding it again.
                   </p>
                 ) : null;
               })()}
@@ -494,7 +524,7 @@ function ListingFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-primary">Project</Label>
+              <Label className="text-sm font-medium text-primary">Project / building (used in the title)</Label>
               <Input value={form.project} onChange={(e) => set("project", e.target.value)} className="bg-white" />
             </div>
 
@@ -748,7 +778,7 @@ function ListingFormDialog({
           {sameUnit.length > 0 && (
             <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
               <p className="font-semibold">This may be a unit that's already listed</p>
-              <p className="mt-1 text-xs">Same project, deal type, size and floor (or the same photo) as:</p>
+              <p className="mt-1 text-xs">Same title, the same project, deal type, size and floor, or the same photo as:</p>
               <ul className="mt-2 space-y-1 text-xs">
                 {sameUnit.slice(0, 5).map((m) => (
                   <li key={m.id}>
@@ -773,10 +803,11 @@ function ListingFormDialog({
               Cancel
             </Button>
             <Button
-              onClick={() => saveMutation.mutate(form)}
+              onClick={() => saveMutation.mutate(autoTitle ? { ...form, title: builtTitle } : form)}
               disabled={
                 saveMutation.isPending ||
-                !form.title.trim() ||
+                !shownTitle.trim() ||
+                gaps.length > 0 ||
                 form.price == null ||
                 blocking.length > 0 ||
                 (issues.length > 0 && !issuesChecked) ||
