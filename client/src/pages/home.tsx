@@ -126,13 +126,14 @@ export default function Home() {
           <div className="absolute inset-0 bg-linear-to-b from-[#111111]/65 via-[#111111]/45 to-[#111111]/85" />
         </div>
 
-        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(100svh,940px)] flex-col justify-end pt-24 lg:pt-28 pb-6 md:pb-10">
+        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(calc(100svh-1rem),940px)] flex-col justify-end pt-24 lg:pt-28 pb-6 md:pb-10">
           {/* The big PLACES wordmark (4 Dec): letters rise on load, then it
               shrinks into the menu bar's logo spot as you scroll. Full width
-              on every screen. On desktop the headline sits on the left and
-              the intro line + buttons on the right, so it all fits a laptop
-              screen; phones stack them as before. */}
-          <HeroWordmark className="mb-auto w-full text-white" />
+              on phones; on desktop as wide as fits, so the whole hero sits
+              inside the screen with a cream gap under it (same 16px as the
+              sides). On desktop the headline sits on the left and the intro
+              line + buttons on the right; phones stack them as before. */}
+          <HeroWordmark className="mb-auto w-full text-white lg:mx-auto lg:w-[min(100%,max(20rem,calc((100svh-35rem)*4.36)))] xl:w-[min(100%,max(24rem,calc((100svh-33rem)*4.36)))]" />
           <div className="mt-6 max-w-3xl text-white lg:mt-10 lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
             <div>
               <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
