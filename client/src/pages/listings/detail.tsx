@@ -21,7 +21,8 @@ import { useScrollDepth } from "@/lib/use-scroll-depth";
 import { ViewingRequestModal } from "@/components/ViewingRequestModal";
 import { rankSimilar } from "@/lib/similar-listings";
 import { DEALS, eligibleLandingPages } from "@/lib/landing-pages";
-import { cleanListingTitle, districtName, listingPageTitle, listingSnippet, placeName, rentedLabel } from "@/lib/listing-text";
+import { cleanListingTitle, districtName, listingSnippet, placeName, rentedLabel } from "@/lib/listing-text";
+import { listingPageTitleFor } from "@/lib/listing-page-title";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { TenantRepCallout } from "@/components/TenantRepCallout";
@@ -35,7 +36,6 @@ import { dealHeadingAr } from "@/lib/landing-pages-ar";
 import {
   DETAIL_AR,
   arabicFallbackDescription,
-  arabicListingPageTitle,
   arabicTitleOf,
   extraAreaLabelAr,
   extraAreaShortAr,
@@ -235,9 +235,17 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
   useEffect(() => {
     if (!listing) return;
 
-    const title = isAr
-      ? arabicListingPageTitle(arabicTitleOf(listing))
-      : listingPageTitle(listing.title ?? "", listing);
+    // The server works out every listing's title together (so different units
+    // never share one) and hands it over in the HTML; use it on a direct visit.
+    // In-site navigation has no server title for this page: same rules, minus
+    // the tie-breakers that need the other listings (lib/listing-page-title.ts).
+    const serverTitle = document.head.querySelector<HTMLMetaElement>('meta[name="places:page-title"]');
+    const samePage = (p?: string) => {
+      try { return !!p && decodeURI(p) === decodeURI(window.location.pathname); } catch { return false; }
+    };
+    const title = serverTitle && samePage(serverTitle.dataset.path)
+      ? serverTitle.content
+      : listingPageTitleFor(listing, isAr ? "ar" : "en");
     const description = isAr
       ? listingSnippet(listing.description_ar ?? "") || arabicFallbackDescription(listing)
       : listingSnippet(listing.description ?? "") ||

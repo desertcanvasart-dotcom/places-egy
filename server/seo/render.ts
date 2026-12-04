@@ -52,6 +52,7 @@ const SERVICE_LINKS = [
 
 const LOCATIONS = Object.values(LOCATION_CONTENT);
 import { arabicSkipNav, esc, injectBody, injectJsonLd, injectMeta, prerenderInner, type PageMeta } from "./html";
+import { uniqueListingPageTitles } from "../../client/src/lib/listing-page-title";
 import { arabicListingPath, getInventory, hasArabic, type SeoListing } from "./data";
 import { DEVELOPER_DISPLAY_NAMES, PROJECTS } from "../../client/src/lib/projects";
 import { developerNameAr } from "../../client/src/lib/developers-ar";
@@ -656,6 +657,23 @@ function descriptionParagraphs(markdown: string): string {
   return paras.map((p) => `<p>${esc(p)}</p>`).join("");
 }
 
+// Page <title>s for every listing, worked out together so that different units
+// never share one (client/src/lib/listing-page-title.ts). Recomputed when the
+// inventory reloads (getInventory returns the same array while it is cached).
+let pageTitleCache: { rows: SeoListing[]; en: Map<number, string>; ar: Map<number, string> } | null = null;
+async function listingPageTitles() {
+  const rows = await getInventory();
+  if (pageTitleCache?.rows !== rows) {
+    pageTitleCache = { rows, en: uniqueListingPageTitles(rows, "en"), ar: uniqueListingPageTitles(rows, "ar") };
+  }
+  return pageTitleCache;
+}
+
+/** Hands the server's title to the page, which uses it instead of recomputing (detail.tsx). */
+function withPageTitleMeta(html: string, title: string, path: string): string {
+  return html.replace("</head>", `<meta name="places:page-title" content="${esc(title)}" data-path="${esc(path)}" />\n</head>`);
+}
+
 export async function renderListing(l: SeoListing): Promise<string> {
   const all = await getInventory();
   const title = listingTitle(l);
@@ -665,7 +683,7 @@ export async function renderListing(l: SeoListing): Promise<string> {
   const url = `${SITE}${l.path}`;
 
   const meta: PageMeta = {
-    title: listingPageTitle(title, l),
+    title: (await listingPageTitles()).en.get(l.id) ?? listingPageTitle(title, l),
     description:
       listingSnippet(l.description ?? "") ||
       `${title}: ${[l.location, l.area_sqm ? `${l.area_sqm} m²` : null, formatPrice(l)].filter(Boolean).join(", ")}.`,
@@ -706,7 +724,7 @@ export async function renderListing(l: SeoListing): Promise<string> {
     (similar.length ? `<h2>Check out similar units</h2>${listingLinks(similar)}` : "") +
     `<p><a href="/listings">Browse all listings</a></p>`;
 
-  return injectBody(injectJsonLd(injectMeta(shell(), meta), listingSchema({ ...l, title })), body);
+  return withPageTitleMeta(injectBody(injectJsonLd(injectMeta(shell(), meta), listingSchema({ ...l, title })), body), meta.title, l.path);
 }
 
 // ── Arabic listing pages (29 Nov) ───────────────────────────────────────────
@@ -837,7 +855,7 @@ export async function renderListingAr(l: SeoListing): Promise<string> {
   const url = `${SITE}${arabicListingPath(l)}`;
   const descriptionAr = l.description_ar?.trim() ?? "";
   const meta: PageMeta = {
-    title: listingPageTitleAr(l),
+    title: (await listingPageTitles()).ar.get(l.id) ?? listingPageTitleAr(l),
     description: listingSnippet(descriptionAr) || `${title}، ${factsAr(l)}.`,
     url,
     image: photo,
@@ -886,7 +904,7 @@ export async function renderListingAr(l: SeoListing): Promise<string> {
     ...(descriptionAr ? { description: listingSnippet(descriptionAr, 5000) } : {}),
     ...(en.image ? { image: en.image.map((i) => ({ ...i, caption: title })) } : {}),
   };
-  let html = arabicSkipNav(injectMeta(shell(), meta, { lang: "ar" }));
+  let html = withPageTitleMeta(arabicSkipNav(injectMeta(shell(), meta, { lang: "ar" })), meta.title, arabicListingPath(l));
   html = injectJsonLd(html, schema);
   html = injectJsonLd(
     html,
