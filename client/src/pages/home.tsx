@@ -11,6 +11,7 @@ import { ServicesExplorer } from "@/components/ServicesExplorer";
 import { DeveloperStrip } from "@/components/DeveloperStrip";
 import { DealAnnouncementCarousel } from "@/components/DealAnnouncementCarousel";
 import { HomeListingCard } from "@/components/listings/HomeListingCard";
+import { HeroWordmark } from "@/components/home/HeroWordmark";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Building2, ClipboardList, BarChart3, ShieldCheck, CheckCircle2, Coins } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase, type Listing } from "@/lib/supabase";
@@ -125,50 +126,60 @@ export default function Home() {
           <div className="absolute inset-0 bg-linear-to-b from-[#111111]/65 via-[#111111]/45 to-[#111111]/85" />
         </div>
 
-        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(88vh,860px)] flex-col justify-end pt-28 pb-6 md:pb-10">
-          <div className="max-w-3xl text-white animate-in fade-in slide-in-from-bottom-6 duration-1000">
-            <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-              {T ? T.heroEyebrow : "Office real estate broker in Cairo"}
-            </p>
-            <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
-              {T ? (
-                <>
-                  {T.h1.before}
-                  <span className="text-accent">{T.h1.accent}</span>
-                  {T.h1.after}
-                </>
-              ) : (
-                <>
-                  Find <span className="text-accent">your office</span> in Egypt
-                </>
-              )}
-            </h1>
-            <p className="mt-5 max-w-xl text-base md:text-xl text-white/85 leading-relaxed">
-              <span className="sm:hidden">{T ? T.subShort : "Cairo offices, advice you can trust."}</span>
-              <span className="hidden sm:inline">
-                {T ? T.subLong : "Browse offices across Egypt's top business districts with a specialist office real estate broker on your side."}
-              </span>
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link href={findHref}>
-                <Button size="lg" className="bg-accent text-white hover:bg-accent/90 font-semibold px-7 h-13 text-base md:h-14 md:px-9 md:text-lg shadow-[0_14px_36px_-12px_rgba(232,64,74,0.75)] transition-transform hover:-translate-y-0.5">
-                  {T ? T.ctaFind : "Find an office"} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
-                </Button>
-              </Link>
-              <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): hero" : "Home: hero" }} fallbackHref={L("/contact")}>
-                <span className="group inline-flex items-center gap-1.5 text-base font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-white hover:decoration-accent">
-                  {T ? T.heroTalkLink : "or talk to an advisor"}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
+        <div className="container mx-auto px-6 md:px-10 max-w-7xl flex min-h-[min(78svh,720px)] md:min-h-[min(100svh,940px)] flex-col justify-end pt-24 lg:pt-28 pb-6 md:pb-10">
+          {/* The big PLACES wordmark (4 Dec): letters rise on load, then it
+              shrinks into the menu bar's logo spot as you scroll. Full width
+              on every screen. On desktop the headline sits on the left and
+              the intro line + buttons on the right, so it all fits a laptop
+              screen; phones stack them as before. */}
+          <HeroWordmark className="mb-auto w-full text-white" />
+          <div className="mt-6 max-w-3xl text-white lg:mt-10 lg:grid lg:max-w-none lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+                {T ? T.heroEyebrow : "Office real estate broker in Cairo"}
+              </p>
+              <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
+                {T ? (
+                  <>
+                    {T.h1.before}
+                    <span className="text-accent">{T.h1.accent}</span>
+                    {T.h1.after}
+                  </>
+                ) : (
+                  <>
+                    Find <span className="text-accent">your office</span> in Egypt
+                  </>
+                )}
+              </h1>
+            </div>
+            <div>
+              <p className="mt-5 lg:mt-0 max-w-xl text-base md:text-xl text-white/85 leading-relaxed">
+                <span className="sm:hidden">{T ? T.subShort : "Cairo offices, advice you can trust."}</span>
+                <span className="hidden sm:inline">
+                  {T ? T.subLong : "Browse offices across Egypt's top business districts with a specialist office real estate broker on your side."}
                 </span>
-              </RequirementsTrigger>
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link href={findHref}>
+                  <Button size="lg" className="bg-accent text-white hover:bg-accent/90 font-semibold px-7 h-13 text-base md:h-14 md:px-9 md:text-lg shadow-[0_14px_36px_-12px_rgba(232,64,74,0.75)] transition-transform hover:-translate-y-0.5">
+                    {T ? T.ctaFind : "Find an office"} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
+                  </Button>
+                </Link>
+                <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): hero" : "Home: hero" }} fallbackHref={L("/contact")}>
+                  <span className="group inline-flex items-center gap-1.5 text-base font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-white hover:decoration-accent">
+                    {T ? T.heroTalkLink : "or talk to an advisor"}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
+                  </span>
+                </RequirementsTrigger>
+              </div>
             </div>
           </div>
 
           {/* The numbers: one slim line under a hairline, inside the photo.
               Hover: the number turns red and grows a little. */}
-          <dl className="mt-10 md:mt-16 grid grid-cols-2 md:flex md:flex-wrap gap-x-4 gap-y-3 md:gap-x-14 border-t border-white/15 pt-5 md:pt-6 text-white">
+          <dl className="mt-10 md:mt-12 grid grid-cols-2 md:flex md:flex-wrap gap-x-4 gap-y-3 md:gap-x-14 border-t border-white/15 pt-5 md:pt-6 text-white">
             {[
               { end: 50, suffix: "+", label: T ? T.stats.developers : "developers" },
               { end: 1000, suffix: "+", label: T ? T.stats.listings : "listings" },

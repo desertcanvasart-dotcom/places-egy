@@ -685,3 +685,19 @@
 :lang(ar) {
   letter-spacing: normal !important;
 }
+
+/* Homepage hero wordmark (4 Dec): the letters of PLACES rise from their
+   baseline one after another; the whole thing is over in ~1.2 s. The SVG
+   clips them at the baseline (see HeroWordmark). No movement for people who
+   ask for less motion. */
+@keyframes wordmarkRise {
+  from { transform: translateY(108%); }
+}
+.hero-wordmark path {
+  transform-box: fill-box;
+  animation: wordmarkRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 50ms + 60ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wordmark path { animation: none; }
+}

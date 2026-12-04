@@ -1,4 +1,5 @@
 import { Link, useLocation } from "wouter";
+import { useHeroLogoBig } from "@/lib/hero-logo";
 import { Menu, X, Building2, TrendingUp, Handshake, Repeat, Coins, MessageCircle, ChevronDown, ArrowRight, Newspaper, HelpCircle, BookOpen, Compass, Sparkles, Key } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -106,7 +107,10 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
     enLocation.startsWith("/developers/") ||
     /^\/locations\/[^/]+$/.test(enLocation) ||
     /^\/admin\/[^/]+$/.test(enLocation);
-  const useSolid = solid || !hasHero || scrolled;
+  // Homepage (4 Dec): while the hero's big wordmark is up, the bar stays
+  // see-through and hides its own logo; the wordmark flies into that spot.
+  const heroLogoBig = useHeroLogoBig();
+  const useSolid = solid || !hasHero || (scrolled && !heroLogoBig);
 
   // The bar takes the colour of the section behind it (2 Dec): cream/white
   // sections get a light bar with dark text, dark bands and photos the dark
@@ -178,7 +182,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
       )}>
         {/* Logo (start of the bar) */}
         <Link href={href("/")} className="flex items-center gap-2 shrink-0">
-          <img src="/images/places-logo.png" alt="PLACES" className={cn("h-10 w-auto brightness-0 shrink-0 transition-[filter] duration-500", !light && "invert")} />
+          <img data-nav-logo src="/images/places-logo.png" alt="PLACES" width={130} height={40} className={cn("h-10 w-auto brightness-0 shrink-0 transition-[filter] duration-500", !light && "invert", heroLogoBig && !isMobileMenuOpen && "opacity-0")} />
         </Link>
 
         {/* Menu, right after the logo */}
