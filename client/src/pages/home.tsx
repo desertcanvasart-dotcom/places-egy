@@ -75,7 +75,7 @@ export default function Home() {
     T
       ? { title: T.title, description: T.description, url: "https://places-egy.com/ar" }
       : {
-          title: "PLACES | Office Real Estate Broker in Cairo, Egypt",
+          title: "Office Real Estate Broker in Cairo, Egypt | PLACES",
           description:
             "PLACES is an office real estate broker in Egypt. Rent, buy or resell administrative offices in New Cairo, Sheikh Zayed, 6th October, Downtown and Maadi.",
           url: "https://places-egy.com/",
