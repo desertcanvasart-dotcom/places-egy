@@ -97,6 +97,8 @@ const WealthPage = lazy(() => import("@/pages/developers/wealth"));
 const Locations = lazy(() => import("@/pages/locations"));
 const ProjectsPage = lazy(() => import("@/pages/projects"));
 const ProjectDetailPage = lazy(() => import("@/pages/project-detail"));
+const CustomerStoriesPage = lazy(() => import("@/pages/resources/customer-stories"));
+const CustomerStoryPage = lazy(() => import("@/pages/resources/customer-story"));
 const LocationDetail = lazy(() => import("@/pages/locations/detail"));
 // Arabic office-type pages (29 Nov).
 const AdminOfficesAr = lazy(() => import("@/pages/admin/ar/index"));
@@ -335,6 +337,8 @@ function Router() {
       <Route path="/faqs" component={FAQIndexPage} />
       <Route path="/faqs/:slug" component={FAQSectionPage} />
       <Route path="/resources/market-report" component={MarketReportPage} />
+      <Route path="/customer-stories" component={CustomerStoriesPage} />
+      <Route path="/customer-stories/:slug" component={CustomerStoryPage} />
       {/* Guides — long-form evergreen SEO content. Hub + 5 initial guides.
           Note: index route must be listed AFTER specific /guides/:slug
           routes so wouter matches the specific ones first. */}
@@ -453,6 +457,8 @@ function Router() {
       <Route path="/ar/locations" component={Locations} />
       <Route path="/ar/locations/:slug" component={LocationDetail} />
       <Route path="/ar/resources/market-report" component={MarketReportPage} />
+      <Route path="/ar/customer-stories" component={CustomerStoriesPage} />
+      <Route path="/ar/customer-stories/:slug" component={CustomerStoryPage} />
       <Route path="/ar/saved" component={SavedListingsPage} />
       <Route path="/ar/privacy-policy" component={PrivacyPolicyAr} />
       <Route path="/ar/terms-of-service" component={TermsOfServiceAr} />

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { CustomerStoriesBand } from "@/components/CustomerStoryCards";
 import { Link, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ChevronRight, MapPin, MessageCircle } from "lucide-react";
@@ -299,6 +300,8 @@ export default function ProjectDetailPage() {
             )}
           </div>
         </section>
+
+        <CustomerStoriesBand filter={{ project: project.name }} className="pt-0" />
 
         <CtaBand
           title={isAr ? `تبحث عن مكتب في ${name}؟` : `Looking for an office in ${project.name}?`}

@@ -3,6 +3,7 @@ import { COMPANY_PROFILE_DOWNLOAD_NAME, COMPANY_PROFILE_HREF } from "@/lib/compa
 import { Facebook, Instagram, Linkedin, Phone, Mail, MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/lib/ui-text";
+import { STORIES_HUB, storiesLive } from "@/lib/customer-stories";
 
 const SOCIAL_LINKS = [
   { name: "Instagram", href: "https://www.instagram.com/places.egy", icon: Instagram },
@@ -195,6 +196,7 @@ export function Footer() {
               <li><Link href={isAr ? "/ar/blog" : "/blog"} className="hover:text-white transition-colors">{t.blog}</Link></li>
               <li><Link href={isAr ? "/blog" : "/ar/blog"} lang={isAr ? "en" : "ar"} className="hover:text-white transition-colors">{t.otherBlog}</Link></li>
               <li><Link href={href("/guides")} className="hover:text-white transition-colors">{t.guides}</Link></li>
+              {storiesLive(import.meta.env.DEV) && <li><Link href={href(STORIES_HUB)} className="hover:text-white transition-colors">{t.stories}</Link></li>}
               {!isAr && <li><Link href={href("/faqs")} className="hover:text-white transition-colors">{t.faqs}</Link></li>}
               {!isAr && <li><Link href={href("/glossary")} className="hover:text-white transition-colors">{t.glossary}</Link></li>}
             </ul>

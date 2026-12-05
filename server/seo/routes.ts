@@ -3,6 +3,7 @@ import { listingAlternates, renderDealHub, renderDealHubAr, renderProject, rende
 import { findBlogPost, getBlogData, renderBlogHub, renderBlogPost, type BlogLang } from "./blog";
 import { getListingById, hasArabic } from "./data";
 import { registerSitemapRoutes } from "./sitemap";
+import { renderStoriesHub, renderStory } from "./customer-stories";
 import { ensureAlternates } from "./html";
 import { alternatesFor } from "../../client/src/lib/i18n";
 
@@ -118,6 +119,25 @@ export function registerSeoRoutes(app: Express, distPath: string): void {
     app.get(route, async (req, res, next) => {
       try {
         const html = await render(String(req.params.slug));
+        res.setHeader("Cache-Control", "no-cache");
+        if (html === null) return res.status(404).type("html").send(renderNotFound("404", lang));
+        res.type("html").send(ensureAlternates(html, alternatesFor(req.path)));
+      } catch (err) {
+        console.warn(`[seo] render failed for ${req.path}:`, err);
+        next();
+      }
+    });
+  }
+  // Customer Stories (5 Dec): only published stories; none → a real 404.
+  for (const [route, render, lang] of [
+    ["/customer-stories", () => Promise.resolve(renderStoriesHub("en")), "en"],
+    ["/ar/customer-stories", () => Promise.resolve(renderStoriesHub("ar")), "ar"],
+    ["/customer-stories/:slug", (slug: string) => renderStory(slug, "en"), "en"],
+    ["/ar/customer-stories/:slug", (slug: string) => renderStory(slug, "ar"), "ar"],
+  ] as const) {
+    app.get(route, async (req, res, next) => {
+      try {
+        const html = await render(String((req.params as Record<string, string>).slug ?? ""));
         res.setHeader("Cache-Control", "no-cache");
         if (html === null) return res.status(404).type("html").send(renderNotFound("404", lang));
         res.type("html").send(ensureAlternates(html, alternatesFor(req.path)));

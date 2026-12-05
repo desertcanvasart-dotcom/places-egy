@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useHeroLogoBig } from "@/lib/hero-logo";
-import { Menu, X, Building2, TrendingUp, Handshake, Repeat, Coins, MessageCircle, ChevronDown, ArrowRight, Newspaper, HelpCircle, BookOpen, Compass, Sparkles, Key } from "lucide-react";
+import { Menu, X, Building2, TrendingUp, Handshake, Repeat, Coins, MessageCircle, ChevronDown, ArrowRight, Newspaper, HelpCircle, BookOpen, Compass, Sparkles, Key, Quote } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
@@ -17,11 +17,13 @@ import { NavbarFavoriteButton } from "@/components/NavbarFavoriteButton";
 import { LanguagePicker, LanguagePickerInline } from "@/components/layout/LanguagePicker";
 import { useLang } from "@/lib/ui-text";
 import { englishPath } from "@/lib/i18n";
+import { STORIES_HUB, storiesLive } from "@/lib/customer-stories";
 
 // Titles come from UI (lib/ui-text.ts) so the menu follows the page language.
 const RESOURCES = [
   { key: "blog", href: "/blog", icon: Newspaper },
   { key: "guides", href: "/guides", icon: Compass },
+  { key: "stories", href: STORIES_HUB, icon: Quote },
   { key: "faqs", href: "/faqs", icon: HelpCircle },
   { key: "glossary", href: "/glossary", icon: BookOpen },
 ] as const;
@@ -92,7 +94,11 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
   const { t, href, isAr } = useLang();
   // No Arabic FAQ section or glossary (29 Nov): Arabic menus leave them out.
-  const resources = isAr ? RESOURCES.filter((r) => r.key !== "faqs" && r.key !== "glossary") : RESOURCES;
+  // Customer Stories (5 Dec): in the menu only once enough stories are live
+  // (always in the local preview).
+  const resources = RESOURCES.filter(
+    (r) => !(isAr && (r.key === "faqs" || r.key === "glossary")) && (r.key !== "stories" || storiesLive(import.meta.env.DEV)),
+  );
   // Menu text: Arabic gets its own size and weight (Cairo reads larger than
   // Plus Jakarta at the same px; semibold is how Arabic menus usually look).
   const navText = isAr ? "text-[15px] font-semibold px-2 xl:px-3" : "text-[15px] font-medium px-2 xl:px-3";

@@ -41,9 +41,11 @@ export interface DocumentMeta {
   image?: string;
   /** og:type — defaults to "website" */
   type?: string;
+  /** e.g. "noindex, follow" for pages not ready for Google; restored on unmount. */
+  robots?: string;
 }
 
-export function useDocumentMeta({ title, description: rawDescription, url, image: ownImage, type = "website" }: DocumentMeta) {
+export function useDocumentMeta({ title, description: rawDescription, url, image: ownImage, type = "website", robots }: DocumentMeta) {
   // Pages with their own hero photo share it (page-meta.ts PAGE_IMAGE).
   const image = ownImage ?? pageImageFor(url);
   // Snippet length rule: ≤160 characters, cut at a sentence/comma (meta-text.ts).
@@ -65,8 +67,17 @@ export function useDocumentMeta({ title, description: rawDescription, url, image
     setMetaTag("twitter:description", description);
     if (image) setMetaTag("twitter:image", image);
 
+    const robotsEl = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const previousRobots = robotsEl?.getAttribute("content") ?? null;
+    if (robots) setMetaTag("robots", robots);
+
     return () => {
       document.title = previousTitle;
+      if (robots) {
+        const el = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+        if (previousRobots == null) el?.remove();
+        else el?.setAttribute("content", previousRobots);
+      }
     };
-  }, [title, description, url, image, type]);
+  }, [title, description, url, image, type, robots]);
 }

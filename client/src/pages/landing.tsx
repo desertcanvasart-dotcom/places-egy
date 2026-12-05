@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { CustomerStoriesBand } from "@/components/CustomerStoryCards";
 import { Link, useLocation, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Building2, ChevronRight, HelpCircle, MapPin } from "lucide-react";
@@ -340,6 +341,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      {loc && <CustomerStoriesBand filter={{ area: loc.slug }} />}
 
       <Footer />
     </div>

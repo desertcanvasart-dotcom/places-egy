@@ -14,6 +14,10 @@ import { isRedirectedPath } from "../redirects";
 import { builtFile, listingAlternates, SITE } from "./render";
 import { DEAL_SLUGS, eligibleLandingPages, hubRows, landingRows } from "../../client/src/lib/landing-pages";
 import { projectPageCounts } from "../../client/src/lib/project-pages";
+import { STORIES_HUB, publishedStories, storiesLive, storyPath } from "../../client/src/lib/customer-stories";
+
+// Customer Stories (5 Dec): listed only once enough stories are published (indexable).
+const storyPaths = (): string[] => (storiesLive() ? [STORIES_HUB, ...publishedStories().map(storyPath)] : []);
 import { AR_LIVE, alternatesFor, arabicPath } from "../../client/src/lib/i18n";
 
 const XML_HEAD = `<?xml version="1.0" encoding="UTF-8"?>\n`;
@@ -53,7 +57,7 @@ async function arPagesXml(): Promise<string> {
   const isArea = (p: string) => /^\/(rent|buy|income-property)\/[^/]+$/.test(p);
   // Project pages (2 Dec): every project with offices listed right now.
   const projects = AR_LIVE.includes("/projects") ? Array.from(projectPageCounts(inventory).keys()).map((slug) => `/projects/${slug}`) : [];
-  return [...AR_LIVE.filter((en) => !isArea(en) || liveLanding.has(en)), ...projects].map((en) => {
+  return [...AR_LIVE.filter((en) => !isArea(en) || liveLanding.has(en)), ...projects, ...storyPaths()].map((en) => {
     const block = url(`${SITE}${arabicPath(en)}`, null, "weekly", "0.8");
     return block.replace(/(<\/loc>\n)/, `$1${xhtmlLinks(en)}`);
   }).join("\n");
@@ -124,7 +128,8 @@ async function landingXml(): Promise<string> {
   });
   // Project pages (2 Dec): only projects with offices listed right now.
   const projects = Array.from(projectPageCounts(inventory).keys()).map((slug) => url(`${SITE}/projects/${slug}`, null, "weekly", "0.8"));
-  return hubs.join("\n") + "\n" + (projects.length ? projects.join("\n") + "\n" : "") + eligibleLandingPages(inventory)
+  const stories = storyPaths().map((p) => url(`${SITE}${p}`, null, "monthly", "0.7"));
+  return hubs.join("\n") + "\n" + (projects.length ? projects.join("\n") + "\n" : "") + (stories.length ? stories.join("\n") + "\n" : "") + eligibleLandingPages(inventory)
     .map((p) => {
       const rows = landingRows(inventory, p.deal, p.loc.name);
       const latest = rows.reduce<string | null>((m, l) => ((l.updated_at ?? "") > (m ?? "") ? l.updated_at : m), null);

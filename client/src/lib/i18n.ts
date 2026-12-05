@@ -12,6 +12,8 @@
 //   - The Arabic blog (/ar/blog/*) has its own pairing via WordPress and is not
 //     handled here.
 
+import { STORIES_HUB, publishedStories, storyBySlug } from "./customer-stories";
+
 export type Lang = "en" | "ar";
 
 export const SITE_ORIGIN = "https://places-egy.com";
@@ -135,9 +137,23 @@ const LISTING_PAGE = /^\/listings(?:\/page\/\d+|\/\d+(?:-[^/]*)?)?$/;
 // so every project page has its Arabic twin while "/projects" is live.
 const PROJECT_PAGE = /^\/projects\/[a-z0-9-]+$/;
 
+// Customer Stories (5 Dec): every story is written in both languages, so the
+// hub and each published story always have their Arabic twin.
+const STORY_PAGE = /^\/customer-stories\/([a-z0-9-]+)$/;
+function isLiveStoryPage(p: string): boolean {
+  if (p === STORIES_HUB) return publishedStories().length > 0;
+  const m = STORY_PAGE.exec(p);
+  return !!m && !!storyBySlug(m[1]);
+}
+
 export function hasArabicTwin(path: string): boolean {
   const p = englishPath(path.split(/[?#]/)[0].replace(/\/+$/, "") || "/");
-  return AR_LIVE.includes(p) || (AR_LIVE.includes("/listings") && LISTING_PAGE.test(p)) || (AR_LIVE.includes("/projects") && PROJECT_PAGE.test(p));
+  return (
+    AR_LIVE.includes(p) ||
+    (AR_LIVE.includes("/listings") && LISTING_PAGE.test(p)) ||
+    (AR_LIVE.includes("/projects") && PROJECT_PAGE.test(p)) ||
+    isLiveStoryPage(p)
+  );
 }
 
 /** The same page in the other language, or null when there is no twin. */

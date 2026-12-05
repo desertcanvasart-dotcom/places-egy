@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { CustomerStoriesBand } from "@/components/CustomerStoryCards";
 import { ArrowRight, Briefcase, Building2, Handshake } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -372,6 +373,9 @@ export default function TenantRepresentation() {
           <SectionHead title={A ? A.buyTitle : "Buying instead of renting?"} />
           <RelatedServices current="/services/tenant-representation" order={["/services/primary-property", "/services/property-resale", "/services/income-generating-property", "/services/investment-consultation"]} />
         </Band>
+
+        {/* Customer Stories (5 Dec): appears once the section is live. */}
+        <CustomerStoriesBand />
 
         <CtaBand
           title={A ? A.ctaTitle : "Ready to find your next office?"}

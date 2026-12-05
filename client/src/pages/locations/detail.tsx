@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { CustomerStoriesBand } from "@/components/CustomerStoryCards";
 import { Link, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
@@ -650,6 +651,8 @@ export default function LocationDetail() {
           </div>
         </div>
       </section>
+
+      <CustomerStoriesBand filter={{ area: content.slug }} />
 
       <Footer />
     </div>

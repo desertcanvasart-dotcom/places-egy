@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { CustomerStoriesBand } from "@/components/CustomerStoryCards";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Building2, HelpCircle } from "lucide-react";
@@ -181,6 +182,7 @@ export function DeveloperInventory({ slug }: { slug: string }) {
           </div>
         </section>
       )}
+      <CustomerStoriesBand filter={{ developer: slug }} />
     </>
   );
 }

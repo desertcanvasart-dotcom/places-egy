@@ -21,7 +21,7 @@ export const UI = {
     viewAllAdmin: "View all admin offices",
     switchTo: "العربية",
     switchToLabel: "اقرأ هذه الصفحة بالعربية",
-    resourcesItems: { blog: "Blog", guides: "Guides", faqs: "FAQs", glossary: "Glossary" },
+    resourcesItems: { blog: "Blog", guides: "Guides", stories: "Customer Stories", faqs: "FAQs", glossary: "Glossary" },
     servicesItems: {
       tenantRep: "Tenant Representation",
       primary: "Primary Property",
@@ -59,6 +59,7 @@ export const UI = {
       blog: "Blog",
       otherBlog: "Arabic blog",
       guides: "Guides",
+      stories: "Customer Stories",
       faqs: "FAQs",
       glossary: "Glossary",
       rights: "All rights reserved.",
@@ -83,7 +84,7 @@ export const UI = {
     viewAllAdmin: "كل المكاتب الإدارية",
     switchTo: "English",
     switchToLabel: "Read this page in English",
-    resourcesItems: { blog: "المدونة", guides: "الأدلة", faqs: "الأسئلة الشائعة", glossary: "قاموس المصطلحات" },
+    resourcesItems: { blog: "المدونة", guides: "الأدلة", stories: "قصص العملاء", faqs: "الأسئلة الشائعة", glossary: "قاموس المصطلحات" },
     servicesItems: {
       tenantRep: "وسيط عقاري للشركات",
       primary: "الشراء من المطور",
@@ -121,6 +122,7 @@ export const UI = {
       blog: "المدونة",
       otherBlog: "المدونة بالإنجليزية",
       guides: "الأدلة",
+      stories: "قصص العملاء",
       faqs: "الأسئلة الشائعة",
       glossary: "قاموس المصطلحات",
       rights: "جميع الحقوق محفوظة",
