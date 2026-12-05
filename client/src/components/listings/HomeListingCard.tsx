@@ -47,7 +47,7 @@ export function HomeListingCard({ listing, lang }: { listing: Listing; lang: "en
     <Link
       href={href}
       aria-label={title}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-primary/[0.07] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(17,17,17,0.4)] hover:ring-primary/15"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(17,17,17,0.4)] hover:ring-primary/15"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <img

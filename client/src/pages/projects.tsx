@@ -274,7 +274,7 @@ export default function ProjectsPage() {
       {/* Filter bar */}
       <section className="pb-4">
         <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-         <div className="rounded-2xl bg-white p-3 md:p-4 ring-1 ring-primary/[0.07] space-y-3">
+         <div className="rounded-2xl bg-surface p-3 md:p-4 space-y-3">
           {/* Search + clear */}
           <div className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">

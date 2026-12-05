@@ -318,7 +318,7 @@ export function ListingCard({ listing, compact = false, hideSubtype = false, lis
 
   const isRent = listing.transaction_type?.toLowerCase() === "rent";
   const featureCard = (
-    <article className="group relative bg-white rounded-3xl border border-border/50 p-2 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.25)] hover:shadow-[0_16px_40px_-16px_rgba(15,23,42,0.3)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
+    <article className="group relative bg-surface rounded-3xl p-2 hover:shadow-[0_16px_40px_-16px_rgba(15,23,42,0.3)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
       <div
         className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
         onTouchStart={hasMultiple ? handleTouchStart : undefined}

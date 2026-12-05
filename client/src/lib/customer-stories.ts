@@ -29,6 +29,8 @@ export interface StoryText {
   industry: string;
   /** How long it took, e.g. "9 weeks from first call to signing". */
   timeline: string;
+  /** Short form for the big numbers band, e.g. "9 weeks". */
+  timelineShort?: string;
   situation: string;
   needs: string[];
   search: string;
@@ -108,6 +110,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
       result: "SAMPLE. Signed below the asking rent with a fit-out period included",
       industry: "Software",
       timeline: "SAMPLE. 10 weeks from first call to signing",
+      timelineShort: "10 weeks",
       situation:
         "SAMPLE TEXT, REPLACE WITH THE CLIENT'S STORY. The team had outgrown its office in Nasr City and was hiring fast. The lease was ending within six months, and the company wanted one headquarters in New Cairo, close to where most of its people live.",
       needs: [
@@ -135,6 +138,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
       result: "نموذج. توقيع العقد بإيجار أقل من المطلوب مع فترة تجهيز",
       industry: "البرمجيات",
       timeline: "نموذج. 10 أسابيع من أول اتصال حتى التوقيع",
+      timelineShort: "10 أسابيع",
       situation:
         "نص نموذجي يُستبدل بقصة العميل. كان فريق الشركة قد تجاوز مساحة مكتبه في مدينة نصر مع توظيف سريع، وكان العقد ينتهي خلال ستة أشهر، فأرادت الشركة مقرًا واحدًا في القاهرة الجديدة قريبًا من سكن معظم الموظفين.",
       needs: [

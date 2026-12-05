@@ -518,7 +518,7 @@ export default function ListingsPage() {
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="rounded-3xl border border-border/40 bg-white p-2 animate-pulse">
+              <div key={i} className="rounded-3xl bg-surface p-2 animate-pulse">
                 <div className="aspect-[4/3] bg-muted rounded-2xl" />
                 <div className="p-3 space-y-3">
                   <div className="h-6 w-1/2 bg-muted rounded" />

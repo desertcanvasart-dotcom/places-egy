@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ChevronRight, Quote } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Quote } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
@@ -91,11 +91,17 @@ export default function CustomerStoryPage() {
   const link = "font-semibold text-primary underline decoration-primary/25 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors";
   const locationHref = href(`/locations/${story.area}`);
 
+  const stats: Array<{ label: string; value: React.ReactNode }> = [
+    { label: isAr ? "المساحة" : "Size", value: <bdi>{sizeLabel(story, lang)}</bdi> },
+    { label: isAr ? "المدة" : "Timeline", value: text.timelineShort ?? text.timeline },
+    { label: isAr ? "المنطقة" : "Area", value: area },
+    { label: isAr ? "الصفقة" : "Deal", value: dealLabel(story, lang) },
+  ];
+
   const facts: Array<{ label: string; value: React.ReactNode }> = [
     { label: isAr ? "العميل" : "Client", value: client },
     { label: isAr ? "القطاع" : "Industry", value: text.industry },
     { label: isAr ? "الهدف" : "Need", value: NEED_LABELS[story.need][lang] },
-    { label: isAr ? "المساحة" : "Size", value: <bdi>{sizeLabel(story, lang)}</bdi> },
     {
       label: isAr ? "الموقع" : "Location",
       value: (
@@ -110,9 +116,7 @@ export default function CustomerStoryPage() {
         </>
       ),
     },
-    { label: isAr ? "نوع الصفقة" : "Deal", value: dealLabel(story, lang) },
-    { label: isAr ? "المدة" : "Timeline", value: text.timeline },
-    { label: isAr ? "النتيجة" : "Result", value: text.result },
+    ...(text.timelineShort ? [{ label: isAr ? "المدة بالتفصيل" : "Timeline in full", value: text.timeline }] : []),
   ];
 
   const sections: Array<{ h: string; body: React.ReactNode }> = [
@@ -120,9 +124,12 @@ export default function CustomerStoryPage() {
     {
       h: isAr ? "ما كانت تحتاجه الشركة" : "What they needed",
       body: (
-        <ul className="list-disc space-y-1.5 ps-5 marker:text-accent">
+        <ul className="divide-y divide-primary/10 border-y border-primary/10">
           {text.needs.map((n) => (
-            <li key={n}>{n}</li>
+            <li key={n} className="flex gap-4 py-4">
+              <Check className="mt-1.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+              <span className="text-primary">{n}</span>
+            </li>
           ))}
         </ul>
       ),
@@ -159,78 +166,115 @@ export default function CustomerStoryPage() {
       <SchemaMarkup schema={storySchema(story, lang, SITE)} />
       <Navbar />
       <main className="flex-1">
-        <section className="pt-24 md:pt-28 pb-10 md:pb-14">
-          <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <nav className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground mb-5 md:mb-7" aria-label={isAr ? "مسار التنقل" : "Breadcrumb"}>
+        {/* Hero: the office photo full width, the headline set on it. */}
+        <section className="pt-24 md:pt-28">
+          <div className="container mx-auto px-4 md:px-10 max-w-[90rem]">
+            <nav className="px-2 md:px-0 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground mb-5" aria-label={isAr ? "مسار التنقل" : "Breadcrumb"}>
               <Link href={href("/")} className="hover:text-primary transition-colors">{isAr ? "الرئيسية" : "Home"}</Link>
               <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />
               <Link href={href(STORIES_HUB)} className="hover:text-primary transition-colors">{HUB_COPY[lang].eyebrow}</Link>
               <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />
               <span className="text-primary font-medium" aria-current="page">{client}</span>
             </nav>
-            <div className="grid lg:grid-cols-[1fr_1.1fr] gap-6 lg:gap-14 items-end">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
-                  {HUB_COPY[lang].eyebrow} · {area}
+            <div className="relative isolate overflow-hidden rounded-[1.75rem] md:rounded-[2.25rem] bg-primary min-h-[34rem] md:min-h-[38rem] lg:min-h-[min(44rem,78vh)] flex items-end">
+              {story.image && (
+                <img src={story.image} alt={isAr ? `مكتب ${client}` : `${client} office, ${area}`} className="absolute inset-0 -z-10 h-full w-full object-cover" fetchPriority="high" decoding="async" />
+              )}
+              <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/45 to-black/5" />
+              <div className="w-full p-6 sm:p-10 lg:p-14">
+                <p className="text-sm text-white/80">
+                  <span className="font-semibold text-white">{NEED_LABELS[story.need][lang]}</span>
+                  <span className="mx-2 text-white/40" aria-hidden>/</span>
+                  {story.project ? (
+                    <>
+                      <bdi>{story.project}</bdi>
+                      {isAr ? "، " : ", "}
+                    </>
+                  ) : null}
+                  {area}
                 </p>
-                <h1 className="mt-3 text-[2.1rem] md:text-5xl font-serif font-bold text-primary leading-[1.05] tracking-[-0.03em] text-balance">{text.h1}</h1>
-                <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">{text.result}</p>
+                <h1 className="mt-4 max-w-4xl text-[2.2rem] sm:text-5xl lg:text-[4.25rem] font-serif font-semibold text-white leading-[1.02] tracking-[-0.035em] text-balance">
+                  {text.h1}
+                </h1>
                 {story.client.logo && (
-                  <img src={story.client.logo} alt={client} className="mt-6 h-10 w-auto max-w-[160px] object-contain" loading="eager" decoding="async" />
+                  <span className="mt-7 inline-flex h-12 items-center rounded-xl bg-white/95 px-3">
+                    <img src={story.client.logo} alt={client} className="h-8 w-auto max-w-[150px] object-contain" loading="eager" decoding="async" />
+                  </span>
                 )}
               </div>
-              {story.image && (
-                <div className="order-first lg:order-none aspect-[2/1] lg:aspect-[16/10] lg:max-h-[46vh] w-full overflow-hidden rounded-2xl md:rounded-3xl bg-muted">
-                  <img src={story.image} alt={isAr ? `مكتب ${client}` : `${client} office, ${area}`} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
-                </div>
-              )}
             </div>
           </div>
         </section>
 
-        {/* At a glance + the story */}
-        <section className="pb-14 md:pb-20">
-          <div className="container mx-auto px-6 md:px-10 max-w-7xl grid gap-10 lg:grid-cols-[320px_1fr] lg:gap-16">
-            <aside className="lg:sticky lg:top-28 self-start rounded-2xl bg-white p-6 ring-1 ring-primary/[0.07]">
-              <h2 className="text-lg font-serif font-bold text-primary">{isAr ? "نظرة سريعة" : "At a glance"}</h2>
-              <dl className="mt-4 divide-y divide-primary/10">
+        {/* The numbers: big, in a row, no boxes. */}
+        <section className="pt-14 md:pt-20 pb-6">
+          <div className="container mx-auto px-6 md:px-10 max-w-7xl">
+            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-10">
+              {stats.map((st, i) => (
+                <div key={st.label} className={`pe-6 ${i % 2 === 1 ? "ps-6 border-s border-primary/15" : ""} ${i >= 2 ? "lg:ps-6 lg:border-s lg:border-primary/15" : ""}`}>
+                  <dt className="text-sm text-muted-foreground">{st.label}</dt>
+                  <dd className="mt-2 font-serif text-[1.7rem] sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.03em] text-primary">{st.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-12 md:mt-16 max-w-4xl font-serif text-2xl md:text-[2.1rem] leading-[1.25] tracking-[-0.02em] text-primary text-balance">
+              <span className="text-accent">{isAr ? "النتيجة. " : "The result. "}</span>
+              {text.result}
+            </p>
+          </div>
+        </section>
+
+        {/* The story: one roomy reading column, small facts on the side. */}
+        <section className="py-16 md:py-24">
+          <div className="container mx-auto px-6 md:px-10 max-w-7xl grid gap-12 lg:grid-cols-[14rem_1fr] lg:gap-24">
+            <aside className="self-start lg:sticky lg:top-28">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-1">
                 {facts.map((f) => (
-                  <div key={f.label} className="py-3 first:pt-0 last:pb-0">
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{f.label}</dt>
-                    <dd className="mt-1 text-[15px] text-primary">{f.value}</dd>
+                  <div key={f.label}>
+                    <dt className="text-sm text-muted-foreground">{f.label}</dt>
+                    <dd className="mt-1 text-base font-medium text-primary">{f.value}</dd>
                   </div>
                 ))}
               </dl>
             </aside>
-            <article className="max-w-2xl text-[17px] leading-relaxed text-primary/85">
-              {sections.map((s) => (
-                <div key={s.h} className="mb-10 last:mb-0">
-                  <h2 className="mb-3 text-2xl md:text-[1.75rem] font-serif font-bold text-primary">{s.h}</h2>
-                  {s.body}
+            <article className="max-w-[42rem] text-lg md:text-[1.2rem] leading-[1.75] text-primary/80">
+              {sections.map((sec, i) => (
+                <div key={sec.h} className="mb-16 md:mb-20 last:mb-0">
+                  <p className="font-serif text-sm font-semibold text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                  <h2 className="mt-2 mb-5 text-3xl md:text-[2.4rem] font-serif font-semibold leading-[1.1] tracking-[-0.025em] text-primary">{sec.h}</h2>
+                  {sec.body}
                 </div>
               ))}
-              {text.quote && (
-                <figure className="mt-12 rounded-2xl bg-primary p-7 md:p-9 text-white">
-                  <Quote className="h-7 w-7 text-accent rtl:-scale-x-100" aria-hidden />
-                  <blockquote className="mt-4 font-serif text-xl md:text-2xl leading-snug">{text.quote.text}</blockquote>
-                  <figcaption className="mt-5 text-sm text-white/75">
-                    <span className="font-semibold text-white">{text.quote.name}</span>, {text.quote.role}, {client}
-                  </figcaption>
-                </figure>
-              )}
               {story.advisor && (
-                <p className="mt-8 text-sm text-muted-foreground">
-                  {isAr ? "تولّى الصفقة" : "Deal handled by"} {story.advisor}
+                <p className="mt-14 text-base text-muted-foreground">
+                  {isAr ? "تولّى الصفقة" : "Deal handled by"} <span className="font-medium text-primary">{story.advisor}</span>
                 </p>
               )}
             </article>
           </div>
         </section>
 
+        {/* The quote: dark band, large type. */}
+        {text.quote && (
+          <section className="bg-primary text-white">
+            <figure className="container mx-auto px-6 md:px-10 max-w-6xl py-20 md:py-28">
+              <Quote className="h-10 w-10 md:h-12 md:w-12 text-accent rtl:-scale-x-100" aria-hidden />
+              <blockquote className="mt-8 font-serif text-[1.9rem] sm:text-4xl lg:text-[3.2rem] font-medium leading-[1.15] tracking-[-0.03em] text-balance">
+                {text.quote.text}
+              </blockquote>
+              <figcaption className="mt-10 text-base text-white/65">
+                <span className="font-semibold text-white">{text.quote.name}</span>
+                <span className="mx-2 text-white/30" aria-hidden>/</span>
+                {text.quote.role}, {client}
+              </figcaption>
+            </figure>
+          </section>
+        )}
+
         {similar.length > 0 && (
-          <section className="pb-14 md:pb-20">
+          <section className="pt-20 md:pt-28 pb-6">
             <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-              <h2 className="mb-6 text-2xl md:text-3xl font-serif font-bold text-primary">
+              <h2 className="mb-10 max-w-2xl text-3xl md:text-[2.6rem] font-serif font-semibold leading-[1.08] tracking-[-0.02em] text-primary text-balance">
                 {isAr ? `مكاتب مشابهة متاحة الآن في ${area}` : `Similar offices available now in ${area}`}
               </h2>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -242,14 +286,14 @@ export default function CustomerStoryPage() {
           </section>
         )}
 
-        <section className="pb-16 md:pb-24">
+        <section className="pt-20 md:pt-28 pb-20 md:pb-28">
           <div className="container mx-auto px-6 md:px-10 max-w-7xl">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary">{isAr ? "تابع الاستكشاف" : "Keep exploring"}</h2>
-            <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
+            <h2 className="text-3xl md:text-[2.6rem] font-serif font-semibold leading-[1.08] tracking-[-0.02em] text-primary">{isAr ? "تابع الاستكشاف" : "Keep exploring"}</h2>
+            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12">
               {explore.map((l) => (
-                <Link key={l.href} href={l.href} className="group flex items-start justify-between gap-4 border-t border-primary/10 py-5">
+                <Link key={l.href} href={l.href} className="group flex items-start justify-between gap-4 border-t border-primary/15 py-6">
                   <span>
-                    <span className="block font-serif text-lg font-bold text-primary group-hover:text-accent transition-colors">{l.title}</span>
+                    <span className="block font-serif text-xl font-semibold tracking-[-0.01em] text-primary group-hover:text-accent transition-colors">{l.title}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{l.desc}</span>
                   </span>
                   <ArrowRight className="mt-1.5 h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
@@ -258,8 +302,8 @@ export default function CustomerStoryPage() {
             </div>
             {others.length > 0 && (
               <>
-                <h3 className="mt-12 text-xl font-serif font-bold text-primary">{isAr ? "قصص عملاء أخرى" : "More customer stories"}</h3>
-                <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <h3 className="mt-20 md:mt-28 text-3xl md:text-[2.6rem] font-serif font-semibold leading-[1.08] tracking-[-0.02em] text-primary">{isAr ? "قصص عملاء أخرى" : "More customer stories"}</h3>
+                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {others.map((s) => (
                     <CustomerStoryCard key={s.slug} story={s} />
                   ))}

@@ -262,7 +262,7 @@ export default function BlogIndexPage({ lang = "en" }: { lang?: BlogLang }) {
                 </div>
 
                 {list.length === 0 ? (
-                  <p className="rounded-2xl bg-white p-8 text-muted-foreground">{t.none}</p>
+                  <p className="rounded-2xl bg-surface p-8 text-muted-foreground">{t.none}</p>
                 ) : (
                   <>
                     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -298,7 +298,7 @@ export default function BlogIndexPage({ lang = "en" }: { lang?: BlogLang }) {
                 <ul className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-5 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" dir="ltr">
                   {GUIDES.map((g) => (
                     <li key={g.slug} className="w-60 shrink-0 snap-start md:w-auto">
-                      <Link href={`/guides/${g.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white">
+                      <Link href={`/guides/${g.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface">
                         <span className="relative block aspect-[16/10] overflow-hidden bg-muted">
                           {g.imageUrl && (
                             <img src={g.imageUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />

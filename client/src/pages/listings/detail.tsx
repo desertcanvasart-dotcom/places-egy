@@ -892,7 +892,7 @@ function DetailView({ id, idSlug }: { id: number; idSlug: string }) {
                   <Link
                     key={l.id}
                     href={tileHref}
-                    className="group block bg-white border border-border/40 rounded-xl overflow-hidden hover:border-accent hover:shadow-sm transition-all"
+                    className="group block bg-surface rounded-xl overflow-hidden hover:border-accent hover:shadow-sm transition-all"
                   >
                     <div className="relative aspect-[4/3] bg-muted overflow-hidden">
                       <img
@@ -953,7 +953,7 @@ function DetailRow({
 }) {
   if (value == null || value === "") return null;
   return (
-    <div className="flex items-start gap-3 p-4 rounded-xl bg-white border border-border/40">
+    <div className="flex items-start gap-3 p-4 rounded-xl bg-surface">
       <span className="w-9 h-9 shrink-0 rounded-full bg-accent/10 flex items-center justify-center text-accent">
         <Icon className="w-4 h-4" />
       </span>

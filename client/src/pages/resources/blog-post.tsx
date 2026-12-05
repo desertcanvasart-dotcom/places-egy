@@ -451,7 +451,7 @@ export default function BlogPostPage({ lang = "en" }: { lang?: BlogLang }) {
             {toc.length >= 3 && (
               <aside className="hidden lg:block">
                 <div className="sticky top-28 space-y-6">
-                  <nav className="rounded-2xl bg-white p-3" aria-label={t.inThis}>
+                  <nav className="rounded-2xl bg-surface p-3" aria-label={t.inThis}>
                     <p className="px-3 pt-2 pb-2 text-sm font-semibold text-primary">{t.inThis}</p>
                     {tocList()}
                   </nav>
@@ -462,7 +462,7 @@ export default function BlogPostPage({ lang = "en" }: { lang?: BlogLang }) {
 
             <article ref={articleRef} className={`min-w-0 max-w-[720px] ${toc.length >= 3 ? "" : "mx-auto w-full"}`}>
               {toc.length >= 3 && (
-                <div className="lg:hidden mb-8 rounded-2xl bg-white">
+                <div className="lg:hidden mb-8 rounded-2xl bg-surface">
                   <button
                     type="button"
                     onClick={() => setTocOpen((o) => !o)}
@@ -483,7 +483,7 @@ export default function BlogPostPage({ lang = "en" }: { lang?: BlogLang }) {
 
               {/* Lead capture where the reader finishes. The WhatsApp text names
                   the post so leads can be traced to it. */}
-              <div className="mt-12 rounded-2xl bg-white p-6 md:p-8">
+              <div className="mt-12 rounded-2xl bg-surface p-6 md:p-8">
                 <h2 className={`text-xl md:text-2xl font-bold text-primary ${serif}`}>{t.inlineHeading}</h2>
                 <p className="mt-2 text-muted-foreground leading-relaxed">{t.inlineBody}</p>
                 <div className="mt-5 flex flex-col sm:flex-row gap-3">

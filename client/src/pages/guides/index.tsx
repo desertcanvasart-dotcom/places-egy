@@ -39,7 +39,7 @@ function GuideCard({ guide }: { guide: Guide }) {
   return (
     <Link
       href={L(`/guides/${guide.slug}`)}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         {guide.imageUrl && (

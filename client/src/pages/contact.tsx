@@ -178,7 +178,7 @@ export default function Contact() {
               {/* Primary action: the brief. Many company tenants won't call or
                   WhatsApp a broker cold but will send a brief. Same leads
                   table, admin notification and welcome email as other forms. */}
-              <div id="requirements" className="lg:col-span-6 rounded-3xl border border-border/50 bg-white text-primary p-6 md:p-8 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.25)]">
+              <div id="requirements" className="lg:col-span-6 rounded-3xl bg-surface text-primary p-6 md:p-8">
                 <h2 className="text-xl md:text-2xl font-serif font-bold">
                   {A ? A.formTitle : "Send us your requirements"}
                 </h2>

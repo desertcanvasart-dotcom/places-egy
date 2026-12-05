@@ -133,14 +133,14 @@ function SideBySide({ left, right, rows }: { left: string; right: string; rows: 
     <>
       <div className="md:hidden space-y-3">
         {rows.map((r) => (
-          <div key={r.label} className="rounded-2xl bg-white p-5">
+          <div key={r.label} className="rounded-2xl bg-surface p-5">
             <h3 className="font-bold text-primary mb-3">{r.label}</h3>
             <p className="text-sm mb-2"><span className="font-semibold text-primary">{left}:</span> <span className="text-muted-foreground">{r.a}</span></p>
             <p className="text-sm"><span className="font-semibold text-primary">{right}:</span> <span className="text-muted-foreground">{r.b}</span></p>
           </div>
         ))}
       </div>
-      <div className="hidden md:block overflow-hidden rounded-2xl bg-white">
+      <div className="hidden md:block overflow-hidden rounded-2xl bg-surface">
         <table className="w-full text-[15px]">
           <thead>
             <tr>

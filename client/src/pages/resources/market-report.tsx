@@ -130,7 +130,7 @@ export default function MarketReportPage() {
             </div>
 
             {/* Right — form card */}
-            <div className="bg-white rounded-2xl border border-border/40 shadow-lg p-6 md:p-8 sticky top-24">
+            <div className="bg-surface rounded-2xl p-6 md:p-8 sticky top-24">
               <h2 className="text-xl font-serif font-bold text-primary mb-1">
                 {A ? A.formTitle : "Get the report"}
               </h2>

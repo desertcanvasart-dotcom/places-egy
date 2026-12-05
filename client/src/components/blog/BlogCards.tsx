@@ -44,7 +44,7 @@ export function PostCard({ post, lang, basePath }: { post: BlogPost; lang: BlogL
   return (
     <Link
       href={`${basePath}/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <div className="relative aspect-[1.91/1] overflow-hidden bg-muted">
         {post.featuredImage && (
@@ -76,7 +76,7 @@ export function FeaturedPost({ post, lang, basePath }: { post: BlogPost; lang: B
   return (
     <Link
       href={`${basePath}/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <div className="relative aspect-[1.91/1] overflow-hidden bg-muted">
         {post.featuredImage && (
@@ -111,7 +111,7 @@ export function PostRow({ post, lang, basePath }: { post: BlogPost; lang: BlogLa
   return (
     <Link
       href={`${basePath}/${post.slug}`}
-      className="group flex items-center gap-4 rounded-2xl bg-white p-3 pe-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group flex items-center gap-4 rounded-2xl bg-surface p-3 pe-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <span className="relative aspect-[1.91/1] w-32 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-44">
         {post.featuredImage && (

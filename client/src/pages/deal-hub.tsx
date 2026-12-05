@@ -173,7 +173,7 @@ export default function DealHubPage() {
                 <li key={a.slug} className="flex">
                   <Link
                     href={L(a.path)}
-                    className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-2xl bg-white p-4 md:p-6 min-h-[7.5rem] md:min-h-[10rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-2xl bg-surface p-4 md:p-6 min-h-[7.5rem] md:min-h-[10rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <img
                       src={areaPhoto(a.slug).image}
@@ -208,7 +208,7 @@ export default function DealHubPage() {
                         project cards on the area pages). */}
                     <Link
                       href={a.path}
-                      className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-2xl bg-white p-4 md:p-6 min-h-[7.5rem] md:min-h-[10rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-2xl bg-surface p-4 md:p-6 min-h-[7.5rem] md:min-h-[10rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <img
                         src={photo.image}
@@ -238,7 +238,7 @@ export default function DealHubPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-[8.5rem] md:h-[10rem] rounded-2xl bg-white animate-pulse" />
+                <div key={i} className="h-[8.5rem] md:h-[10rem] rounded-2xl bg-surface animate-pulse" />
               ))}
             </div>
           )}
@@ -260,7 +260,7 @@ export default function DealHubPage() {
               screen readers so the listings still have a section heading. */}
           <h2 className="sr-only">{isAr ? copyAr?.listHeading ?? heading : copy?.listHeading ?? heading}</h2>
           {failed ? (
-            <div className="rounded-2xl border border-border/40 bg-white p-8 text-center">
+            <div className="rounded-2xl bg-surface p-8 text-center">
               <p className="text-muted-foreground mb-4">
                 {isAr ? "تعذر تحميل الوحدات. تحقق من الاتصال وحاول مرة أخرى." : "We couldn't load the offices. Check your connection and try again."}
               </p>
@@ -271,7 +271,7 @@ export default function DealHubPage() {
           ) : isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="rounded-2xl border border-border/40 bg-white h-80 animate-pulse" />
+                <div key={i} className="rounded-2xl bg-surface h-80 animate-pulse" />
               ))}
             </div>
           ) : (
@@ -321,7 +321,7 @@ export default function DealHubPage() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="group flex h-full items-center justify-between gap-3 rounded-xl bg-white px-5 py-4 text-base font-semibold text-primary hover:text-accent transition-colors"
+                  className="group flex h-full items-center justify-between gap-3 rounded-xl bg-surface px-5 py-4 text-base font-semibold text-primary hover:text-accent transition-colors"
                 >
                   <span>{l.label}</span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden />

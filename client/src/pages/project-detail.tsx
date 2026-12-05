@@ -254,7 +254,7 @@ export default function ProjectDetailPage() {
                 )}
               </>
             ) : (
-              <div className="rounded-2xl bg-white p-8 text-center ring-1 ring-primary/[0.07]">
+              <div className="rounded-2xl bg-surface p-8 text-center">
                 <p className="text-lg font-serif font-bold text-primary">{copy.emptyTitle}</p>
                 <p className="mt-2 text-muted-foreground">{copy.emptyText}</p>
               </div>

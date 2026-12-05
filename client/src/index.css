@@ -21,6 +21,10 @@
   --color-background: #F5F0EA;
   --color-foreground: #111111;
 
+  /* 5 Dec: soft panel tone for cards and boxes (replaces stark white boxes
+     site-wide; white stays for inputs, menus, pop-ups and modals). */
+  --color-surface: #EEE8E0;
+
   --color-card: #FFFFFF;
   --color-card-foreground: #111111;
 

@@ -62,7 +62,7 @@ export function ChecklistCard({ guideSlug, className = "" }: { guideSlug?: strin
   const { isAr } = useLang();
   const A = isAr ? CARDS_AR : null;
   return (
-    <div className={`rounded-3xl bg-white p-6 md:p-8 ${className}`}>
+    <div className={`rounded-3xl bg-surface p-6 md:p-8 ${className}`}>
       <div className="flex flex-col gap-6">
         <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
@@ -103,7 +103,7 @@ export function SurveyCard({ guideSlug, className = "" }: { guideSlug?: string; 
   const { isAr } = useLang();
   const A = isAr ? CARDS_AR : null;
   return (
-    <div className={`rounded-2xl bg-white p-5 ${className}`}>
+    <div className={`rounded-2xl bg-surface p-5 ${className}`}>
       <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-accent">
         <FileText className="h-5 w-5" aria-hidden />
       </span>
@@ -115,7 +115,7 @@ export function SurveyCard({ guideSlug, className = "" }: { guideSlug?: string; 
           trackEvent("developer_survey_open", { variant: "card", guide_slug: guideSlug ?? null });
           openDeveloperSurvey({ source: "card", guide_slug: guideSlug ?? null });
         }}
-        className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
+        className="mt-4 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
       >
         {A ? A.surveyCta : "Get the free survey"} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
       </button>
@@ -311,7 +311,7 @@ export function GuideLayout({ guide: guideEn, wordCount, children }: Props) {
             {toc.length > 0 && (
               <aside className="hidden lg:block">
                 <div className="sticky top-28 space-y-4">
-                  <div className="rounded-2xl bg-white p-4">
+                  <div className="rounded-2xl bg-surface p-4">
                     <p className="px-3 pb-2 font-serif text-base font-bold text-primary">{A ? A.contents : "In this guide"}</p>
                     {tocList()}
                   </div>
@@ -323,7 +323,7 @@ export function GuideLayout({ guide: guideEn, wordCount, children }: Props) {
             <div className="min-w-0">
               {/* Phones / tablets: contents as a collapsible menu */}
               {toc.length > 0 && (
-                <div className="lg:hidden mb-8 rounded-2xl bg-white">
+                <div className="lg:hidden mb-8 rounded-2xl bg-surface">
                   <button
                     type="button"
                     onClick={() => setTocOpen((o) => !o)}
@@ -371,7 +371,7 @@ export function GuideLayout({ guide: guideEn, wordCount, children }: Props) {
                   <Link
                     href={guidePath(g.slug)}
                     onClick={() => trackEvent("guide_next_click", { from_slug: guide.slug, to_slug: g.slug })}
-                    className="group flex h-full overflow-hidden rounded-2xl bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="group flex h-full overflow-hidden rounded-2xl bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {g.imageUrl && (
                       <div className="w-[38%] shrink-0 overflow-hidden bg-muted">

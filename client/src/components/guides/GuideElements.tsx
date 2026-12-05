@@ -143,7 +143,7 @@ export function KeyInsight({
     // promotional magnet CTA now). Instead: subtle top border in accent,
     // slightly warmer background so it reads as a "note in the margin"
     // moment rather than a promotional block.
-    <aside className="not-prose my-6 md:my-8 rounded-2xl bg-white border border-primary/10 p-5 sm:p-6 md:p-7 shadow-sm relative overflow-hidden">
+    <aside className="not-prose my-6 md:my-8 rounded-2xl bg-surface p-5 sm:p-6 md:p-7 relative overflow-hidden">
       <div className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-accent via-accent/70 to-accent/30" />
       <div className="flex items-start gap-2.5 mb-2">
         <span className="inline-flex items-center justify-center h-5 w-5 rounded-full bg-accent/10 text-accent shrink-0 mt-0.5">
@@ -217,7 +217,7 @@ export function PriceRangeBar({
   const span = globalMax - globalMin || 1;
 
   return (
-    <div className="not-prose my-6 md:my-8 rounded-2xl border border-border/60 bg-white p-4 sm:p-6 md:p-7 shadow-sm">
+    <div className="not-prose my-6 md:my-8 rounded-2xl bg-surface p-4 sm:p-6 md:p-7">
       <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
         <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-primary/60">
           {isAr ? "نطاق الإيجار · حسب المنطقة" : "Rental range · by district"}
@@ -403,7 +403,7 @@ export function BudgetBreakdown({
   const palette = ["#E8404A", "#171717", "#4A4A4A", "#8A6C50", "#B8956B", "#6B7A88", "#A85A66"];
   const { isAr } = useLang();
   return (
-    <div className="not-prose my-6 md:my-8 rounded-2xl border border-border/60 bg-white p-4 sm:p-6 md:p-7 shadow-sm">
+    <div className="not-prose my-6 md:my-8 rounded-2xl bg-surface p-4 sm:p-6 md:p-7">
       <div className="flex items-baseline justify-between gap-3 mb-4 flex-wrap">
         <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-primary/60">
           {isAr ? "توزيع الميزانية" : "Budget breakdown"}

@@ -200,7 +200,7 @@ export default function SavedListingsPage() {
           </div>
 
           {favoriteIds.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-border/40 p-12 text-center">
+            <div className="bg-surface rounded-2xl p-12 text-center">
               <Heart className="w-12 h-12 text-primary/20 mx-auto mb-4" />
               <p className="text-muted-foreground mb-6">
                 {A ? A.empty : "Your saved list is empty."}

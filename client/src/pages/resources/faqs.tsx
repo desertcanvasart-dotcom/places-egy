@@ -193,7 +193,7 @@ export default function FAQIndexPage() {
                 <Link
                   key={`${item.sectionId}-${item.slug}`}
                   href={`/faqs/${item.sectionId}#${item.slug}`}
-                  className="block p-5 rounded-2xl bg-white border border-border/40 hover:border-accent hover:shadow-md transition-all group"
+                  className="block p-5 rounded-2xl bg-surface hover:border-accent hover:shadow-md transition-all group"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-[11px] font-bold uppercase tracking-widest text-accent">
@@ -223,7 +223,7 @@ export default function FAQIndexPage() {
                 return (
                   <div
                     key={section.id}
-                    className="group relative flex flex-col h-full p-7 rounded-2xl bg-white border border-border/40 hover:border-primary hover:shadow-xl transition-all duration-300"
+                    className="group relative flex flex-col h-full p-7 rounded-2xl bg-surface hover:border-primary hover:shadow-xl transition-all duration-300"
                   >
                     <div className="flex items-center justify-between mb-4">
                       <span className="inline-flex w-10 h-10 items-center justify-center rounded-full bg-accent/10 text-accent">

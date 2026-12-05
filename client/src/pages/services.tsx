@@ -212,7 +212,7 @@ export default function Services() {
 {!A && (
           <Link
             href={L("/faqs")}
-            className="mt-10 group flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-2xl bg-white p-7 md:p-10 border border-primary/10 hover:border-accent transition-colors"
+            className="mt-10 group flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-2xl bg-surface p-7 md:p-10 hover:border-accent transition-colors"
           >
             <div>
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary group-hover:text-accent transition-colors">

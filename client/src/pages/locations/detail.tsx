@@ -600,7 +600,7 @@ export default function LocationDetail() {
                         ? L(`/admin/${subtype}`)
                         : `/listings?location=${content.slug}&type=${encodeURIComponent(property_type)}&subtype=${encodeURIComponent(subtype)}`
                     }
-                    className="group flex items-center gap-4 bg-white rounded-xl border border-border/40 border-s-4 border-s-accent px-5 py-4 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                    className="group flex items-center gap-4 bg-surface rounded-xl border-s-4 border-s-accent px-5 py-4 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
                       <Icon className="w-5 h-5" />

@@ -140,7 +140,7 @@ export function DeveloperInventory({ slug }: { slug: string }) {
               )}
             </>
           ) : (
-            <div className="rounded-2xl border border-border/60 bg-white p-6 md:p-8 max-w-3xl">
+            <div className="rounded-2xl bg-surface p-6 md:p-8 max-w-3xl">
               <Link
                 href={L("/contact")}
                 className="inline-flex items-center rounded-full bg-accent hover:bg-accent/90 text-white font-bold px-6 h-11 text-sm transition-colors"

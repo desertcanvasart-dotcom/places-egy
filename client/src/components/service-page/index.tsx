@@ -236,7 +236,7 @@ export function ComparisonTable({
           filled ticks; the other side stays muted. */}
       <div className="md:hidden space-y-3">
         {rows.map((r) => (
-          <div key={r.label} className="overflow-hidden rounded-2xl bg-white">
+          <div key={r.label} className="overflow-hidden rounded-2xl bg-surface">
             <h3 className="px-5 pt-4 pb-3 font-bold text-primary">{r.label}</h3>
             <p className="flex items-start gap-2.5 border-s-4 border-accent bg-accent/[0.07] px-4 py-3 text-sm text-primary">
               <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-white">
@@ -251,7 +251,7 @@ export function ComparisonTable({
           </div>
         ))}
       </div>
-      <div className="hidden md:block overflow-hidden rounded-2xl bg-white">
+      <div className="hidden md:block overflow-hidden rounded-2xl bg-surface">
         <table className="w-full text-[15px]">
           <thead>
             <tr>
@@ -496,7 +496,7 @@ export function AudienceTabs({ items, label }: { items: Audience[]; label: strin
               aria-label={isAr ? `${i + 1} من ${items.length}: ${it.title}` : `${i + 1} of ${items.length}: ${it.title}`}
               className={`flex w-[84%] sm:w-[60%] shrink-0 snap-start lg:w-auto lg:h-full ${i === active ? "" : "lg:hidden"}`}
             >
-              <div className="flex w-full flex-col overflow-hidden rounded-2xl bg-white lg:grid lg:grid-cols-[0.95fr_1.05fr] lg:min-h-[17rem]">
+              <div className="flex w-full flex-col overflow-hidden rounded-2xl bg-surface lg:grid lg:grid-cols-[0.95fr_1.05fr] lg:min-h-[17rem]">
                 <div className="relative aspect-[16/10] lg:aspect-auto bg-muted overflow-hidden">
                   <img src={it.image} alt={it.imageAlt} width={960} height={540} loading="lazy" decoding="async" className="w-full h-full object-cover lg:absolute lg:inset-0" />
                 </div>
@@ -573,7 +573,7 @@ export function ServiceCards({ items }: { items: ServiceCardItem[] }) {
         <Link
           key={s.href}
           href={s.href}
-          className={`group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_12px_32px_-20px_rgba(17,17,17,0.35)] transition-shadow hover:shadow-[0_20px_44px_-20px_rgba(17,17,17,0.45)] ${
+          className={`group flex flex-col overflow-hidden rounded-2xl bg-surface  transition-shadow hover:shadow-[0_20px_44px_-20px_rgba(17,17,17,0.45)] ${
             i === 0 ? "sm:col-span-2 lg:col-span-2" : ""
           }`}
         >
@@ -702,7 +702,7 @@ export function AreaTiles({ items, columns = 3, slim = false }: { items: AreaTil
     <ul className={`grid grid-cols-2 ${columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-3 md:gap-5`}>
       {items.map((a) => (
         <li key={a.href} className="flex">
-          <Link href={a.href} className="group flex w-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_12px_32px_-22px_rgba(17,17,17,0.4)]">
+          <Link href={a.href} className="group flex w-full flex-col overflow-hidden rounded-2xl bg-surface">
             <div className="relative aspect-[4/3] overflow-hidden bg-muted">
               <img
                 src={a.image}
