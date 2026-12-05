@@ -136,13 +136,13 @@ export default function Home() {
           {/* Desktop (4 Dec, back to how it was): one stacked column at the
               bottom of the photo - label, headline, intro, buttons - starting
               on the left in English and the right in Arabic. */}
-          <div className="mt-6 max-w-3xl text-white lg:mt-0">
+          <div className="mt-6 max-w-3xl text-white lg:mt-0 xl:max-w-4xl">
             <div>
-              <p className="inline-flex items-center gap-2 text-[11px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
+              <p className="inline-flex items-center gap-2 text-[11px] md:text-sm xl:text-[15px] font-semibold uppercase tracking-[0.1em] md:tracking-[0.18em] text-white/85">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                 {T ? T.heroEyebrow : "Office real estate broker in Cairo"}
               </p>
-              <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl lg:text-[5.25rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
+              <h1 className="mt-4 font-serif text-[2.6rem] sm:text-6xl lg:text-[5.5rem] xl:text-[6.4rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance">
                 {T ? (
                   <>
                     {T.h1.before}
@@ -157,7 +157,7 @@ export default function Home() {
               </h1>
             </div>
             <div>
-              <p className="mt-5 max-w-xl text-base md:text-xl text-white/85 leading-relaxed">
+              <p className="mt-5 max-w-xl text-base md:text-xl xl:max-w-2xl xl:text-[1.45rem] text-white/85 leading-relaxed">
                 <span className="sm:hidden">{T ? T.subShort : "Cairo offices, advice you can trust."}</span>
                 <span className="hidden sm:inline">
                   {T ? T.subLong : "Browse offices across Egypt's top business districts with a specialist office real estate broker on your side."}
@@ -171,7 +171,7 @@ export default function Home() {
                   </Button>
                 </Link>
                 <RequirementsTrigger config={{ intent: "rent", pageName: isAr ? "Home (AR): hero" : "Home: hero" }} fallbackHref={L("/contact")}>
-                  <span className="group inline-flex items-center gap-1.5 text-base font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-white hover:decoration-accent">
+                  <span className="group inline-flex items-center gap-1.5 text-base xl:text-lg font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-white hover:decoration-accent">
                     {T ? T.heroTalkLink : "or talk to an advisor"}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
                   </span>
