@@ -79,7 +79,7 @@ export function CookieBanner() {
     } catch {}
     trackEvent("cookie_consent", { decision: "rejected" });
     const gtag = getGtag();
-    if (typeof gtag === "function") gtag("consent", "update", { analytics_storage: "denied" });
+    if (typeof gtag === "function") gtag("consent", "update", { ad_storage: "denied", ad_user_data: "denied", analytics_storage: "denied" });
     setConsent("rejected");
   };
 

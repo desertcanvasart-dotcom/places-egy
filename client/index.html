@@ -118,9 +118,10 @@
 
       // Consent is asked for only where the law requires opt-in (EEA, UK,
       // Switzerland), detected from the browser's time zone. Everyone else
-      // (almost all visitors, in Egypt and the Gulf) gets anonymous analytics
-      // by default so GA4 and Clarity see real lead clicks; ad storage stays
-      // denied until "Accept all". A saved "Reject" is always honoured.
+      // (almost all visitors, in Egypt and the Gulf) gets analytics and ad
+      // measurement by default, so GA4, Clarity and Google Ads conversion
+      // tracking see real lead clicks. Ad personalisation stays denied until
+      // "Accept all". A saved "Reject" is always honoured.
       // CookieBanner.tsx reads window.__consentRequired to decide whether to show.
       window.__consentRequired = (function () {
         try {
@@ -135,9 +136,12 @@
       window.__analyticsAllowed =
         saved === 'accepted' || (!window.__consentRequired && saved !== 'rejected');
 
+      // ad_storage + ad_user_data are what Google Ads needs to attribute a
+      // conversion to the click (gclid cookie). Without them, conversions in
+      // the Ads account are only modelled, not measured.
       gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
+        ad_storage: window.__analyticsAllowed ? 'granted' : 'denied',
+        ad_user_data: window.__analyticsAllowed ? 'granted' : 'denied',
         ad_personalization: 'denied',
         analytics_storage: window.__analyticsAllowed ? 'granted' : 'denied',
         wait_for_update: 500
