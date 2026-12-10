@@ -19,6 +19,15 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}): 
   if (typeof gtag === "function") {
     gtag("event", name, params);
   }
+  // Also push a plain data layer event so Google Tag Manager (GTM-MJLD9Z5Q)
+  // Custom Event triggers can see it. gtag('event', …) alone is not visible
+  // to GTM triggers; this is what the Google Ads conversion tags fire on
+  // (e.g. "contact_form_submit").
+  if (typeof window !== "undefined") {
+    const w = window as unknown as { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: name, ...params });
+  }
 }
 
 // Source labels for click events — keeps GA4 reports consistent so you can
